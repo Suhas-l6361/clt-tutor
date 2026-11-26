@@ -1719,6 +1719,58 @@ textarea {
   border: 0;
 }
 
+.branch-card__embed--map {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  background:
+    linear-gradient(145deg, rgba(255, 204, 0, 0.22) 0%, rgba(255, 255, 255, 0.9) 48%, rgba(15, 23, 42, 0.06) 100%),
+    repeating-linear-gradient(
+      -12deg,
+      transparent,
+      transparent 10px,
+      rgba(15, 23, 42, 0.035) 10px,
+      rgba(15, 23, 42, 0.035) 11px
+    );
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.branch-card__map-panel {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: 0.85rem;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+  color: var(--black);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.branch-card__map-panel i {
+  font-size: 1.35rem;
+  color: #c2410c;
+}
+
+.branch-card__embed--map:hover .branch-card__map-panel {
+  background: #fff;
+  border-color: rgba(0, 0, 0, 0.14);
+}
+
+.branch-card__embed--map:focus-visible {
+  outline: 2px solid var(--black);
+  outline-offset: 3px;
+}
+
+.branch-card__map-btn--ghost {
+  background: #fff;
+  color: var(--black);
+}
+
 .file-protocol-banner {
   padding: 0.55rem 1rem;
   font-size: 0.8rem;
@@ -1760,6 +1812,10 @@ textarea {
 }
 
 .branch-card__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
   margin-top: 0.35rem;
   padding-top: 0.35rem;
 }

@@ -12,6 +12,8 @@
     'clat-coaching-yelahanka.html',
     'clat-coaching-malleshwaram.html',
     'clat-coaching-jayanagar.html',
+    'clat-coaching-whitefield.html',
+    'clat-coaching-indiranagar.html',
   ];
 
   function pathBasename() {

@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="css/demo-class-widget.css" />
   <link rel="stylesheet" href="css/index.css" />
   <link rel="stylesheet" href="css/courses.css" />
+  <link rel="stylesheet" href="css/one-to-one.css" />
   <script src="js/site-protection.js" data-protection-mode="public"></script>
   <script src="js/branch-home.js"></script>
 </head>
@@ -69,6 +70,13 @@
               <span class="courses-tab__hint">11th or 12th Grade</span>
             </span>
           </button>
+          <button type="button" class="courses-tab" role="tab" id="tab-oto" aria-selected="false" aria-controls="panel-oto" data-panel="panel-oto" tabindex="-1">
+            <span class="courses-tab__icon-wrap" aria-hidden="true"><i class="fa-solid fa-user-graduate"></i></span>
+            <span class="courses-tab__text">
+              <span class="courses-tab__label">1-to-1 Coaching</span>
+              <span class="courses-tab__hint">Personalised · Flexible</span>
+            </span>
+          </button>
         </div>
         <p class="courses-tabs-note">Looking for classroom batches? <a href="offline-centers.html">Browse offline centers</a></p>
       </aside>
@@ -117,6 +125,10 @@
               <li><span class="courses-check" aria-hidden="true"><img src="image/green%20check%20mark.png" alt="" width="18" height="18" loading="lazy" /></span><span>Access to online portal</span></li>
             </ul>
           </div>
+        </section>
+
+        <section class="courses-panel" role="tabpanel" id="panel-oto" aria-labelledby="tab-oto" hidden>
+          <div id="oto-online-root"></div>
         </section>
       </div>
     </div>
@@ -245,6 +257,18 @@
   <script src="js/friendly-popup.js"></script>
   <script src="js/demo-class-widget.js"></script>
   <script src="js/main-dropdown.js"></script>
+  <script src="js/one-to-one-panel.js"></script>
   <script src="js/courses-page.js"></script>
+  <script>
+    (function () {
+      var root = document.getElementById('oto-online-root');
+      if (root && window.ClatutorOneToOne) {
+        root.innerHTML = window.ClatutorOneToOne.bodyHtml({
+          admissionHref: 'html_files/admission.html',
+          contextLabel: 'Available online with flexible scheduling, subject to faculty availability.',
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

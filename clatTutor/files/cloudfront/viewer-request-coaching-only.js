@@ -20,7 +20,9 @@ function handler(event) {
   var coachingOnly = [
     "/clat-coaching-jayanagar",
     "/clat-coaching-malleshwaram",
-    "/clat-coaching-yelahanka"
+    "/clat-coaching-yelahanka",
+    "/clat-coaching-whitefield",
+    "/clat-coaching-indiranagar"
   ];
 
   if (coachingOnly.indexOf(uri) !== -1) {

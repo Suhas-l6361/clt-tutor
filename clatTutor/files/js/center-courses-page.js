@@ -22,8 +22,19 @@
     },
     whitefield: {
       name: 'Whitefield',
-      area: 'East Bangalore · ITPL corridor',
-      map: 'https://www.google.com/maps/search/?api=1&query=Whitefield+Bengaluru',
+      area: 'East Bangalore · ITPL · Above SuperTails',
+      map: 'https://maps.app.goo.gl/mBpdcuKJh9aZGgHd6',
+      address:
+        'CLATutor Shubhta Towers, Site No. 10, Prashant Layout ITPL, 4th Floor, Whitefield Main Rd, Bengaluru, Karnataka 560066',
+      landmark: 'Above SuperTails',
+    },
+    indiranagar: {
+      name: 'Indiranagar',
+      area: 'East Bangalore · CMH Road · Opp A2B',
+      map: 'https://share.google/g5JPjxM630RXT6wr0',
+      address:
+        'CLATutor Pillar Number 70, Metro Station, 191, 2nd Floor, 9th Cross, Chinmaya Mission Hospital Rd, Indiranagar, Bengaluru, Karnataka 560038',
+      landmark: 'Opp A2B',
     },
   };
 
@@ -438,11 +449,38 @@
     }),
   };
 
+  /* Indiranagar — same programme details as Whitefield */
+  var INDIRANAGAR = {
+    'we-2028': offlineProgramme({
+      year: '2028',
+      exam: 'DECEMBER 2027',
+      centerName: 'Indiranagar',
+      scheduleLabel: 'Weekend Batch',
+      scheduleSlots: [
+        { day: 'Saturday', time: '3 PM to 5 PM' },
+        { day: 'Sunday', time: '10 AM to 2 PM' },
+      ],
+      sessionLine: SESSION_LINES['we-2028'],
+    }),
+    'we-2029': offlineProgramme({
+      year: '2029',
+      exam: 'DECEMBER 2028',
+      centerName: 'Indiranagar',
+      scheduleLabel: 'Weekend Batch',
+      scheduleSlots: [
+        { day: 'Saturday', time: '5 PM to 7 PM' },
+        { day: 'Sunday', time: '12 PM to 2 PM' },
+      ],
+      sessionLine: SESSION_LINES['we-2029'],
+    }),
+  };
+
   /* Add Repeater / PRO batch on every centre */
   JAYANAGAR['rep-2028'] = repeaterProgramme('Jayanagar');
   MALLESHWARAM['rep-2028'] = repeaterProgramme('Malleshwaram');
   YELAHANKA['rep-2028'] = repeaterProgramme('Yelahanka');
   WHITEFIELD['rep-2028'] = repeaterProgramme('Whitefield');
+  INDIRANAGAR['rep-2028'] = repeaterProgramme('Indiranagar');
 
   /* Force identical Program Highlights on every branch (from design flyers) */
   function syncHighlights(pack) {
@@ -468,20 +506,31 @@
   syncHighlights(MALLESHWARAM);
   syncHighlights(YELAHANKA);
   syncHighlights(WHITEFIELD);
+  syncHighlights(INDIRANAGAR);
 
   var CENTER_CONTENT = {
     jayanagar: JAYANAGAR,
     malleshwaram: MALLESHWARAM,
     yelahanka: YELAHANKA,
     whitefield: WHITEFIELD,
+    indiranagar: INDIRANAGAR,
   };
 
   /* Which product tabs each center shows */
   var CENTER_PRODUCT_IDS = {
-    jayanagar: ['wd-2028', 'wd-2029', 'we-2028', 'we-2029', 'rep-2028'],
-    malleshwaram: ['wd-2028', 'wd-2029', 'we-2028', 'we-2029', 'rep-2028'],
-    yelahanka: ['we-2028', 'we-2029', 'rep-2028'],
-    whitefield: ['we-2028', 'we-2029', 'rep-2028'],
+    jayanagar: ['wd-2028', 'wd-2029', 'we-2028', 'we-2029', 'rep-2028', 'oto'],
+    malleshwaram: ['wd-2028', 'wd-2029', 'we-2028', 'we-2029', 'rep-2028', 'oto'],
+    yelahanka: ['we-2028', 'we-2029', 'rep-2028', 'oto'],
+    whitefield: ['we-2028', 'we-2029', 'rep-2028', 'oto'],
+    indiranagar: ['we-2028', 'we-2029', 'rep-2028', 'oto'],
+  };
+
+  var OTO_DEF = {
+    id: 'oto',
+    label: '1-to-1 Coaching',
+    hint: 'Personalised · Flexible',
+    icon: 'fa-user-graduate',
+    mode: 'one-to-one',
   };
 
   function defaultContent(def, center) {
@@ -534,9 +583,11 @@
     var ids = CENTER_PRODUCT_IDS[centerKey] || PRODUCT_DEFS.map(function (d) {
       return d.id;
     });
-    return PRODUCT_DEFS.filter(function (def) {
+    var list = PRODUCT_DEFS.filter(function (def) {
       return ids.indexOf(def.id) !== -1;
     });
+    if (ids.indexOf('oto') !== -1) list.push(OTO_DEF);
+    return list;
   }
 
   function esc(s) {
@@ -630,6 +681,7 @@
     if (!center || !root) return;
 
     var products = productsForCenter(centerKey).map(function (def) {
+      if (def.id === 'oto') return def;
       return resolveProduct(def, centerKey, center);
     });
 
@@ -666,6 +718,36 @@
 
     var panels = products
       .map(function (p, i) {
+        var crumb =
+          '<nav class="cp-bc" aria-label="Breadcrumb">' +
+          '<a href="index.html">Home</a><span>›</span>' +
+          '<a href="offline-centers.html">Offline Centers</a><span>›</span>' +
+          '<span>' +
+          esc(center.name) +
+          '</span>' +
+          '</nav>';
+
+        if (p.id === 'oto') {
+          if (window.ClatutorOneToOne && typeof window.ClatutorOneToOne.panelHtml === 'function') {
+            return window.ClatutorOneToOne.panelHtml({
+              id: 'panel-oto',
+              tabId: 'tab-oto',
+              hidden: i !== 0,
+              breadcrumbHtml: crumb,
+              admissionHref: 'html_files/admission.html',
+              contextLabel: 'Available at CLATutor ' + center.name + ' (and online, subject to faculty availability).',
+            });
+          }
+          return (
+            '<section class="courses-panel" role="tabpanel" id="panel-oto" aria-labelledby="tab-oto"' +
+            (i === 0 ? '' : ' hidden') +
+            '>' +
+            crumb +
+            '<p><a href="one-to-one-coaching.html">Open 1-to-1 Personalised Coaching details →</a></p>' +
+            '</section>'
+          );
+        }
+
         return (
           '<section class="courses-panel" role="tabpanel" id="panel-' +
           p.id +
@@ -674,13 +756,7 @@
           '"' +
           (i === 0 ? '' : ' hidden') +
           '>' +
-          '<nav class="cp-bc" aria-label="Breadcrumb">' +
-          '<a href="index.html">Home</a><span>›</span>' +
-          '<a href="offline-centers.html">Offline Centers</a><span>›</span>' +
-          '<span>' +
-          esc(center.name) +
-          '</span>' +
-          '</nav>' +
+          crumb +
           '<div class="cp-hero">' +
           '<div class="cp-title-row">' +
           '<h2 class="cp-title">' +
@@ -757,6 +833,26 @@
       })
       .join('');
 
+    var locBlock = '';
+    if (center.address || center.map) {
+      locBlock =
+        '<div class="courses-rail__loc">' +
+        (center.address
+          ? '<p class="courses-rail__addr"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> ' +
+            esc(center.address) +
+            '</p>'
+          : '') +
+        (center.landmark
+          ? '<p class="courses-rail__landmark">Landmark: ' + esc(center.landmark) + '</p>'
+          : '') +
+        (center.map
+          ? '<a class="courses-rail__map" href="' +
+            esc(center.map) +
+            '" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Get directions</a>'
+          : '') +
+        '</div>';
+    }
+
     root.innerHTML =
       '<div class="courses-page-bg" aria-hidden="true"></div>' +
       '<div class="courses-shell">' +
@@ -768,6 +864,7 @@
       '<p class="courses-rail__sub">Choose the right course for your CLAT journey at ' +
       esc(center.name) +
       '</p>' +
+      locBlock +
       '</div>' +
       '<div class="courses-tabs" role="tablist" aria-label="CLAT programs" aria-describedby="courses-tabs-hint">' +
       tabs +

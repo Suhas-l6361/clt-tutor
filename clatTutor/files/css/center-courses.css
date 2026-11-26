@@ -120,3 +120,45 @@
     font-size: 0.9rem;
   }
 }
+
+.page-center-courses .courses-rail__loc {
+  margin-top: 0.85rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: 12px;
+  background: #fff8ef;
+  border: 1px solid #f3d7ba;
+}
+
+.page-center-courses .courses-rail__addr {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: #1a1a1a;
+}
+
+.page-center-courses .courses-rail__addr i {
+  color: #c2410c;
+  margin-right: 0.25rem;
+}
+
+.page-center-courses .courses-rail__landmark {
+  margin: 0.35rem 0 0;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #5b4636;
+}
+
+.page-center-courses .courses-rail__map {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.55rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #9a3412;
+  text-decoration: none;
+}
+
+.page-center-courses .courses-rail__map:hover {
+  text-decoration: underline;
+}

@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="../css/demo-class-widget.css" />
 
   <link rel="stylesheet" href="../css/index.css" />
-  <link rel="stylesheet" href="../css/clatgkck.css" />
+  <link rel="stylesheet" href="../css/clatgkck.css?v=20261118date3" />
   <script src="../js/site-protection.js" data-protection-mode="public"></script>
   <script src="../js/branch-home.js"></script>
 </head>
@@ -115,6 +115,23 @@
             <div class="gk-empty__card">
               <h2>Choose month → choose date</h2>
               <p>Select a month from the left, then pick a date to open that day’s notes/questions from our Current Affairs library.</p>
+            </div>
+          </div>
+
+          <div class="gk-date-screen" id="gk-date-screen" hidden>
+            <div class="gk-date-screen__card">
+              <div class="gk-date-screen__head">
+                <div>
+                  <p class="gk-date-screen__eyebrow">Select date</p>
+                  <h2 class="gk-date-screen__title" id="gk-date-screen-title">Pick a day</h2>
+                  <p class="gk-date-screen__lead">Choose a date to open that day’s notes and questions.</p>
+                </div>
+                <button type="button" class="gk-date-screen__back" id="gk-date-screen-back" aria-label="Back to months">
+                  <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Months
+                </button>
+              </div>
+              <div class="gk-date-screen__grid" id="gk-date-screen-grid" role="list"></div>
+              <p class="gk-date-screen__empty" id="gk-date-screen-empty" hidden>No dated files for this month yet.</p>
             </div>
           </div>
 
@@ -278,9 +295,36 @@
       var dateBoxClose = document.getElementById("gk-datebox-close");
       var emptyState = document.getElementById("gk-empty");
       var daysRoot = document.getElementById("gk-days-root");
+      var dateScreen = document.getElementById("gk-date-screen");
+      var dateScreenTitle = document.getElementById("gk-date-screen-title");
+      var dateScreenGrid = document.getElementById("gk-date-screen-grid");
+      var dateScreenEmpty = document.getElementById("gk-date-screen-empty");
+      var dateScreenBack = document.getElementById("gk-date-screen-back");
+      var selectedYm = null;
 
       function closeDateBox() {
         if (dateBox) dateBox.hidden = true;
+      }
+
+      function hideDateScreen() {
+        if (dateScreen) dateScreen.hidden = true;
+        selectedYm = null;
+        if (monthsEl) {
+          Array.prototype.slice.call(monthsEl.querySelectorAll(".gk-month-link")).forEach(function (b) {
+            b.classList.remove("is-active");
+            b.removeAttribute("aria-current");
+          });
+        }
+      }
+
+      function showDateScreen() {
+        if (emptyState) emptyState.hidden = true;
+        if (dateScreen) dateScreen.hidden = false;
+        if (daysRoot) {
+          Array.prototype.slice.call(daysRoot.children || []).forEach(function (c) {
+            c.hidden = true;
+          });
+        }
       }
 
       /** On narrow viewports the picker sits above the resource card — scroll to VIEW / DOWNLOAD / OPEN after picking a date. */
@@ -658,15 +702,68 @@
           btn.setAttribute("data-ym", ym);
           btn.innerHTML = "<strong>" + escapeHtml(label) + "</strong><span>Pick a date</span>";
           btn.addEventListener("click", function () {
-            showEmpty();
+            selectedDate = null;
+            selectedYm = ym;
+            Array.prototype.slice.call(monthsEl.querySelectorAll(".gk-month-link")).forEach(function (b) {
+              var on = b.getAttribute("data-ym") === ym;
+              b.classList.toggle("is-active", on);
+              if (on) b.setAttribute("aria-current", "true");
+              else b.removeAttribute("aria-current");
+            });
             renderDatesForYm(ym);
+            showDateScreen();
+            try {
+              if (dateScreen && dateScreen.scrollIntoView) {
+                dateScreen.scrollIntoView({ behavior: "smooth", block: "start" });
+              }
+            } catch (_) {}
           });
           monthsEl.appendChild(btn);
         });
       }
 
+      function makeDateChip(d, onPick) {
+        var dt = new Date(d + "T12:00:00");
+        var label = dt.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "gk-datechip";
+        btn.setAttribute("data-date-pick", d);
+        btn.setAttribute("role", "listitem");
+        btn.setAttribute("aria-pressed", selectedDate === d ? "true" : "false");
+        if (selectedDate === d) btn.classList.add("is-active");
+        btn.innerHTML =
+          '<span class="gk-datechip__day">' +
+          escapeHtml(String(dt.getDate())) +
+          '</span><span class="gk-datechip__label">' +
+          escapeHtml(label) +
+          "</span>";
+        btn.addEventListener("click", function () {
+          onPick(d, btn);
+        });
+        return btn;
+      }
+
+      function pickDate(d) {
+        selectedDate = d;
+        Array.prototype.slice
+          .call(document.querySelectorAll(".gk-datechip[data-date-pick]"))
+          .forEach(function (chip) {
+            var on = chip.getAttribute("data-date-pick") === d;
+            chip.classList.toggle("is-active", on);
+            chip.setAttribute("aria-pressed", on ? "true" : "false");
+          });
+        if (yearEl) {
+          var y = d.slice(0, 4);
+          if (yearEl.querySelector('option[value="' + y + '"]')) yearEl.value = y;
+        }
+        if (dateScreen) dateScreen.hidden = true;
+        if (emptyState) emptyState.hidden = true;
+        applyFilters();
+        scrollSelectedDayIntoViewForSmallScreens();
+      }
+
       function renderDatesForYm(ym) {
-        if (!dateBox || !datesWrap) return;
         var dates = Object.keys(caByDate)
           .filter(function (d) {
             return d.slice(0, 7) === ym;
@@ -674,39 +771,40 @@
           .sort(function (a, b) {
             return b.localeCompare(a);
           });
-        datesWrap.innerHTML = "";
-        dates.forEach(function (d) {
-          var dt = new Date(d + "T12:00:00");
-          var label = dt.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
-          var btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "gk-datechip";
-          btn.setAttribute("data-date-pick", d);
-          btn.setAttribute("aria-pressed", selectedDate === d ? "true" : "false");
-          if (selectedDate === d) btn.classList.add("is-active");
-          btn.textContent = label;
-          btn.addEventListener("click", function () {
-            selectedDate = d;
-            Array.prototype.slice.call(datesWrap.querySelectorAll(".gk-datechip")).forEach(function (chip) {
-              chip.classList.remove("is-active");
-              chip.setAttribute("aria-pressed", "false");
-            });
-            btn.classList.add("is-active");
-            btn.setAttribute("aria-pressed", "true");
-            if (yearEl) {
-              var y = d.slice(0, 4);
-              if (yearEl.querySelector('option[value="' + y + '"]')) yearEl.value = y;
-            }
-            applyFilters();
-            scrollSelectedDayIntoViewForSmallScreens();
+
+        var p = String(ym || "").split("-");
+        var monthLabel = "";
+        try {
+          monthLabel = new Date(Number(p[0]), parseInt(p[1], 10) - 1, 1).toLocaleString("en-IN", {
+            month: "long",
+            year: "numeric",
           });
-          datesWrap.appendChild(btn);
-        });
-        dateBox.hidden = dates.length === 0;
+        } catch (_) {
+          monthLabel = ym;
+        }
+        if (dateScreenTitle) dateScreenTitle.textContent = monthLabel || "Pick a day";
+
+        if (datesWrap) {
+          datesWrap.innerHTML = "";
+          dates.forEach(function (d) {
+            datesWrap.appendChild(makeDateChip(d, pickDate));
+          });
+        }
+        if (dateBox) dateBox.hidden = dates.length === 0;
+
+        if (dateScreenGrid) {
+          dateScreenGrid.innerHTML = "";
+          dates.forEach(function (d) {
+            dateScreenGrid.appendChild(makeDateChip(d, pickDate));
+          });
+        }
+        if (dateScreenEmpty) dateScreenEmpty.hidden = dates.length > 0;
       }
 
       function showEmpty() {
         selectedDate = null;
+        hideDateScreen();
+        closeDateBox();
         if (emptyState) emptyState.hidden = false;
         refreshDayCardsRef().forEach(function (c) {
           c.hidden = true;
@@ -717,6 +815,11 @@
       if (dateBoxClose) {
         dateBoxClose.addEventListener("click", function () {
           closeDateBox();
+        });
+      }
+      if (dateScreenBack) {
+        dateScreenBack.addEventListener("click", function () {
+          showEmpty();
         });
       }
 

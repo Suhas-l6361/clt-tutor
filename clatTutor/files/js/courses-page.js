@@ -8,8 +8,13 @@
   var tabs = tablist.querySelectorAll('[role="tab"]');
   var panels = document.querySelectorAll('.courses-stage > .courses-panel[role="tabpanel"]');
   var onlineTab = document.getElementById('tab-online');
+  var otoTab = document.getElementById('tab-oto');
+  var sharedOnlineIds = { 'tab-online': true, 'tab-oto': true };
   var offlineTabs = Array.prototype.filter.call(tabs, function (t) {
-    return t.id !== 'tab-online';
+    return !sharedOnlineIds[t.id];
+  });
+  var onlineTabs = Array.prototype.filter.call(tabs, function (t) {
+    return !!sharedOnlineIds[t.id];
   });
 
   function activateTab(tab) {
@@ -32,15 +37,19 @@
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');
       btn.classList.toggle('courses-mode-btn--active', on);
     });
-    if (onlineTab) onlineTab.hidden = !isOnline;
+    onlineTabs.forEach(function (t) {
+      t.hidden = !isOnline;
+    });
     offlineTabs.forEach(function (t) {
       t.hidden = isOnline;
     });
     if (isOnline && onlineTab) {
-      activateTab(onlineTab);
+      var selectedOnline = tablist.querySelector('[role="tab"][aria-selected="true"]:not([hidden])');
+      if (selectedOnline && sharedOnlineIds[selectedOnline.id]) activateTab(selectedOnline);
+      else activateTab(onlineTab);
     } else if (offlineTabs.length) {
       var selected = tablist.querySelector('[role="tab"][aria-selected="true"]:not([hidden])');
-      if (!selected || selected.id === 'tab-online') activateTab(offlineTabs[0]);
+      if (!selected || sharedOnlineIds[selected.id]) activateTab(offlineTabs[0]);
       else activateTab(selected);
     }
   }

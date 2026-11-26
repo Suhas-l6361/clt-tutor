@@ -24,6 +24,26 @@
     return;
   }
 
+  // OpenAI Ads pixel — marketing/public pages only (not CRM, student, or login).
+  if (mode === 'public') {
+    try {
+      if (!window.__clatOaiPixelQueued) {
+        window.__clatOaiPixelQueued = true;
+        var pixelSrc = 'js/oai-pixel.js';
+        try {
+          var selfScript = document.currentScript;
+          if (selfScript && selfScript.src) {
+            pixelSrc = selfScript.src.replace(/site-protection\.js(?:\?.*)?$/i, 'oai-pixel.js');
+          }
+        } catch (pixelPathErr) {}
+        var pixelEl = document.createElement('script');
+        pixelEl.src = pixelSrc;
+        pixelEl.async = true;
+        (document.head || document.documentElement).appendChild(pixelEl);
+      }
+    } catch (pixelErr) {}
+  }
+
   function getClatLogoFaviconPath() {
     var path = '';
     try {

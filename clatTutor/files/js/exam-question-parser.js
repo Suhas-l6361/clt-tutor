@@ -1120,8 +1120,10 @@
   }
 
   /**
-   * A marked paragraph may be followed by unrelated vocabulary/reasoning questions
-   * before the next section marker. Do not let that old paragraph become their context.
+   * After an *unmarked* / adopted prose block, unrelated vocabulary/reasoning stems
+   * should not inherit that old text as context.
+   * Do NOT treat normal CLAT/GK set items (e.g. "Which Indian city…") as standalone —
+   * those stay attached to the preceding (Paragraph starts)…(Paragraph ends) block.
    * Keep this deliberately prompt-shaped: broad "Who/What/How" rules would incorrectly
    * detach questions such as "Who sits..." in a seating set.
    */
@@ -1130,8 +1132,8 @@
       .replace(/^\s*\d{1,3}\.\s*/, '')
       .trim();
     if (!s || explicitlyReferencesSharedContext(s)) return false;
-    /** Keep seating / RC set questions attached: "Who sits…", "How many people sit…". */
-    return /^(?:Choose\s+the\s+word|Fill\s+in\s+the\s+blank|Identify\s+the\s+part|What\s+does\s+the\s+idiom\b|Arrange\s+the\s+sentences?\b|Pointing\s+to\b|In\s+a\s+certain\s+code\b|What\s+number\b|Statements?\s*:|Statement\s*:|Who\s+took\b|India\s+won\b|A\s+is the sister\b|A\s+city plans\b|A\s+survey found\b|All the trains\b|Ravi walks\b|In July\b|Which Indian\b|The Viksit Bharat\b|The \d+(?:st|nd|rd|th)\b|The 20th Asian\b|Justice\b)/i.test(
+    /** Keep seating / RC / GK set questions attached. */
+    return /^(?:Choose\s+the\s+word|Fill\s+in\s+the\s+blank|Identify\s+the\s+part|What\s+does\s+the\s+idiom\b|Arrange\s+the\s+sentences?\b|Pointing\s+to\b|In\s+a\s+certain\s+code\b|What\s+number\b|Statements?\s*:|Statement\s*:|Who\s+took\b|India\s+won\b|A\s+is the sister\b|A\s+city plans\b|A\s+survey found\b|All the trains\b|Ravi walks\b|In July\b|The Viksit Bharat\b|The \d+(?:st|nd|rd|th)\b|The 20th Asian\b|Justice\b)/i.test(
       s
     );
   }
@@ -1586,6 +1588,8 @@
     var globInstructions = '';
     var passageCount = 0;
     var currentPassageIndex = 0;
+    /** True only when globPara came from an explicit (Paragraph/Passage starts) marker. */
+    var explicitParagraphActive = false;
     var currentSectionName = '';
     var rawQuestions = [];
     var lastQuestionNum = 0;
@@ -1612,6 +1616,7 @@
       globPara = pendingText;
       passageCount++;
       currentPassageIndex = passageCount;
+      explicitParagraphActive = false;
     }
 
     var i = 0;
@@ -1673,6 +1678,7 @@
         globPara = pb.join('\n').trim();
         passageCount++;
         currentPassageIndex = passageCount;
+        explicitParagraphActive = !!globPara;
         continue;
       }
 
@@ -1691,6 +1697,7 @@
         globPara = '';
         globInfo = '';
         currentPassageIndex = 0;
+        explicitParagraphActive = false;
         pendingProse = [];
         i++;
         continue;
@@ -1702,6 +1709,7 @@
         globPara = '';
         globInfo = '';
         currentPassageIndex = 0;
+        explicitParagraphActive = false;
         pendingProse = [];
         i++;
         continue;
@@ -1750,7 +1758,7 @@
         if (isPassageBleedBlock(block)) {
           continue;
         }
-        if (snapPara) {
+        if (snapPara && !explicitParagraphActive) {
           var contextCheck = parseBlockBody(block);
           if (isStandaloneCompetitiveExamStem(contextCheck.stem || block)) {
             snapPara = '';

@@ -1,0 +1,227 @@
+/* CLATutor 1-to-1 Personalised Coaching panel */
+.oto {
+  --oto-ink: #0f172a;
+  --oto-muted: #64748b;
+  --oto-line: #e2e8f0;
+  --oto-accent: #0f766e;
+  --oto-accent-soft: #ccfbf1;
+  --oto-gold: #d97706;
+  --oto-gold-soft: #fff7ed;
+  color: var(--oto-ink);
+}
+
+.oto__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.75rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.oto__title {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.oto__tagline {
+  margin: 0.55rem 0 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--oto-accent);
+}
+
+.oto__lead {
+  margin: 0.85rem 0 0;
+  color: var(--oto-muted);
+  line-height: 1.65;
+  max-width: 62ch;
+}
+
+.oto__hours {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1.25rem 0 0.5rem;
+}
+
+.oto__hour {
+  text-align: center;
+  padding: 1rem 0.75rem;
+  border-radius: 16px;
+  border: 1px solid var(--oto-line);
+  background: linear-gradient(180deg, #fff, var(--oto-gold-soft));
+}
+
+.oto__hour strong {
+  display: block;
+  font-size: 2rem;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--oto-ink);
+}
+
+.oto__hour span {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--oto-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.oto__hour-note {
+  margin: 0.35rem 0 0;
+  font-size: 0.88rem;
+  color: var(--oto-muted);
+  font-weight: 600;
+}
+
+.oto__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.15rem;
+}
+
+.oto__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.75rem 1.05rem;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  text-decoration: none !important;
+  border: 1px solid transparent;
+}
+
+.oto__btn--primary {
+  background: linear-gradient(135deg, #0f766e, #0d9488);
+  color: #fff !important;
+  box-shadow: 0 10px 24px rgba(15, 118, 110, 0.22);
+}
+
+.oto__btn--ghost {
+  background: #fff;
+  color: var(--oto-ink) !important;
+  border-color: var(--oto-line);
+}
+
+.oto__section {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--oto-line);
+}
+
+.oto__section h3 {
+  margin: 0 0 0.65rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.oto__section p {
+  margin: 0;
+  color: var(--oto-muted);
+  line-height: 1.65;
+}
+
+.oto__why {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.oto__why li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.65rem;
+  align-items: start;
+  padding: 0.85rem 0.95rem;
+  border-radius: 14px;
+  border: 1px solid var(--oto-line);
+  background: #fff;
+}
+
+.oto__why i {
+  margin-top: 0.15rem;
+  color: var(--oto-accent);
+}
+
+.oto__why strong {
+  display: block;
+  font-size: 0.92rem;
+  margin-bottom: 0.15rem;
+}
+
+.oto__why span {
+  color: var(--oto-muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.oto__table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--oto-line);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.oto__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.oto__table th,
+.oto__table td {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--oto-line);
+}
+
+.oto__table th {
+  background: var(--oto-accent-soft);
+  font-weight: 800;
+  color: var(--oto-accent);
+}
+
+.oto__table tr:last-child td {
+  border-bottom: 0;
+}
+
+.oto__limited {
+  margin-top: 1.25rem;
+  padding: 1rem 1.1rem;
+  border-radius: 14px;
+  border: 1px solid #fecaca;
+  background: #fff1f2;
+}
+
+.oto__limited strong {
+  color: #9f1239;
+}
+
+.oto__close {
+  margin: 1.25rem 0 0;
+  font-weight: 800;
+  color: var(--oto-ink);
+}
+
+@media (max-width: 640px) {
+  .oto__hours {
+    grid-template-columns: 1fr;
+  }
+}

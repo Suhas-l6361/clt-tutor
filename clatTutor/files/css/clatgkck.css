@@ -221,6 +221,13 @@
   box-shadow: 0 14px 30px rgba(11, 18, 32, 0.1);
 }
 
+.page-gkck .gk-month-link.is-active,
+.page-gkck .gk-month-link[aria-current="true"] {
+  border-color: rgba(37, 99, 235, 0.45);
+  background: rgba(37, 99, 235, 0.08);
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.12);
+}
+
 .page-gkck .gk-month-link strong {
   font-size: 0.92rem;
 }
@@ -274,24 +281,142 @@
 
 .page-gkck .gk-dates {
   padding: 0.75rem 0.85rem 0.9rem;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
 }
 
 .page-gkck .gk-datechip {
   appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.15rem;
+  width: 100%;
+  min-height: 3.35rem;
   border: 1px solid rgba(37, 99, 235, 0.22);
   background: rgba(37, 99, 235, 0.08);
   color: rgba(37, 99, 235, 0.98);
-  padding: 0.45rem 0.7rem;
-  border-radius: 999px;
+  padding: 0.55rem 0.65rem;
+  border-radius: 12px;
   font: inherit;
   font-weight: 800;
+  letter-spacing: 0.02em;
+  text-align: left;
+  cursor: pointer;
+}
+
+.page-gkck .gk-datechip__day {
+  font-size: 1.05rem;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.page-gkck .gk-datechip__label {
+  font-size: 0.68rem;
+  font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.page-gkck .gk-date-screen[hidden] {
+  display: none !important;
+}
+
+.page-gkck .gk-date-screen__card {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(11, 18, 32, 0.12);
+  border-radius: 18px;
+  box-shadow: var(--gk-shadow);
+  padding: 1.15rem 1.2rem 1.35rem;
+}
+
+.page-gkck .gk-date-screen__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.page-gkck .gk-date-screen__eyebrow {
+  margin: 0;
   font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(37, 99, 235, 0.9);
+}
+
+.page-gkck .gk-date-screen__title {
+  margin: 0.25rem 0 0;
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: var(--gk-ink);
+}
+
+.page-gkck .gk-date-screen__lead {
+  margin: 0.35rem 0 0;
+  color: var(--gk-muted);
+  line-height: 1.5;
+  font-size: 0.9rem;
+}
+
+.page-gkck .gk-date-screen__back {
+  appearance: none;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid rgba(11, 18, 32, 0.14);
+  background: #fff;
+  color: var(--gk-ink);
+  border-radius: 12px;
+  padding: 0.55rem 0.8rem;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
   cursor: pointer;
+}
+
+.page-gkck .gk-date-screen__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.page-gkck .gk-date-screen__empty {
+  margin: 0.5rem 0 0;
+  color: var(--gk-muted);
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .page-gkck .gk-dates,
+  .page-gkck .gk-date-screen__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+
+  .page-gkck .gk-datechip {
+    min-height: 3rem;
+    padding: 0.45rem 0.5rem;
+  }
+
+  .page-gkck .gk-datechip__day {
+    font-size: 0.95rem;
+  }
+
+  .page-gkck .gk-datechip__label {
+    font-size: 0.6rem;
+  }
+
+  .page-gkck .gk-date-screen__head {
+    flex-direction: column;
+  }
 }
 
 .page-gkck .gk-datechip:hover {
