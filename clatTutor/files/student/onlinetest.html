@@ -1891,14 +1891,14 @@
       margin-bottom: 0.75rem;
     }
     .exam-modal__dialog--answer {
-      width: min(1040px, 96vw);
-      max-height: min(92vh, 760px);
-      max-height: min(92dvh, 760px);
+      width: min(1180px, 97vw);
+      max-height: min(94vh, 860px);
+      max-height: min(94dvh, 860px);
       overflow: hidden;
       display: grid;
       grid-template-rows: auto auto 1fr auto;
-      gap: 0.8rem;
-      padding: 1.25rem 1.25rem 1rem;
+      gap: 0.75rem;
+      padding: 1.15rem 1.2rem 0.95rem;
       background: linear-gradient(180deg, #f8fafc 0%, #ffffff 38%);
     }
     .exam-answer-lead {
@@ -1944,7 +1944,106 @@
     }
     .exam-answer-list {
       display: grid;
+      gap: 0.95rem;
+    }
+    .exam-answer-set {
+      display: grid;
+      gap: 0.65rem;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      min-height: 0;
+    }
+    .exam-answer-set--passage {
+      grid-template-columns: minmax(280px, 1.15fr) minmax(300px, 1fr);
+      align-items: stretch;
       gap: 0.75rem;
+      padding: 0.55rem;
+      border-radius: 14px;
+      border: 1px solid #c7d7ee;
+      background: linear-gradient(180deg, #f1f7ff 0%, #f8fafc 100%);
+      min-height: min(58vh, 520px);
+      max-height: min(62vh, 560px);
+    }
+    .exam-answer-passage {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      margin: 0;
+      min-height: 0;
+      height: 100%;
+      padding: 0.75rem 0.85rem 0.85rem;
+      border-radius: 12px;
+      border: 1px solid #93c5fd;
+      background: #eff6ff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+    .exam-answer-passage__label {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem 0.55rem;
+      margin: 0;
+      flex-shrink: 0;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #1d4ed8;
+    }
+    .exam-answer-passage__range {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.12rem 0.45rem;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1e3a8a;
+      font-size: 0.66rem;
+      letter-spacing: 0.02em;
+      text-transform: none;
+      font-weight: 700;
+    }
+    .exam-answer-passage__body {
+      flex: 1;
+      min-height: 0;
+      overflow: auto;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: #1e293b;
+      padding-right: 0.25rem;
+    }
+    .exam-answer-passage__info {
+      flex-shrink: 0;
+      margin: 0;
+      padding: 0.5rem 0.6rem;
+      border-radius: 10px;
+      border: 1px solid #bfdbfe;
+      background: #fff;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: #334155;
+    }
+    .exam-answer-set__qa {
+      display: grid;
+      gap: 0.65rem;
+      align-content: start;
+      min-height: 0;
+      height: 100%;
+      overflow: auto;
+      padding: 0.15rem 0.2rem 0.15rem 0.1rem;
+    }
+    @media (max-width: 900px) {
+      .exam-answer-set--passage {
+        grid-template-columns: 1fr;
+        max-height: none;
+        min-height: 0;
+      }
+      .exam-answer-passage {
+        max-height: min(38vh, 280px);
+      }
+      .exam-answer-set__qa {
+        max-height: min(48vh, 420px);
+      }
     }
     .exam-answer-item {
       border: 1px solid #e2e8f0;
@@ -2734,7 +2833,7 @@
       <div class="exam-modal__dialog exam-modal__dialog--answer" role="dialog" aria-modal="true" aria-labelledby="modal-answer-title">
         <div>
           <h2 id="modal-answer-title">Answer analysis</h2>
-          <p class="exam-answer-lead">Correct answer is marked for each question. Your choice is highlighted. Reason or solution from the answer key is shown below each question when available.</p>
+          <p class="exam-answer-lead">Correct answer is marked for each question. Your choice is highlighted. Reading paragraphs stay on the left; questions, options and reasons scroll on the right.</p>
         </div>
         <div class="exam-answer-filters" id="answer-filter-group">
           <button type="button" class="exam-answer-filter is-active" data-af="all">All</button>
@@ -4324,94 +4423,190 @@
             r.hidden = !show;
             if (show) shown++;
           }
+          var sets = answerReviewList.querySelectorAll('.exam-answer-set');
+          for (var s = 0; s < sets.length; s++) {
+            var setEl = sets[s];
+            var setRows = setEl.querySelectorAll('.exam-answer-item');
+            var setShown = 0;
+            for (var si = 0; si < setRows.length; si++) {
+              if (!setRows[si].hidden) setShown++;
+            }
+            setEl.hidden = setShown === 0;
+            var pass = setEl.querySelector('.exam-answer-passage');
+            if (pass) pass.hidden = setShown === 0;
+          }
           if (answerReviewEmpty) answerReviewEmpty.hidden = shown !== 0;
+        }
+
+        function answerReviewPassageKey(q) {
+          var para = (q && q.contextParagraph && String(q.contextParagraph).trim()) || '';
+          var info = (q && q.contextInfo && String(q.contextInfo).trim()) || '';
+          if (!para && !info) return '';
+          var pIdx = q && q.passageIndex != null ? String(q.passageIndex) : '0';
+          return pIdx + '\u0001' + info + '\u0001' + para;
+        }
+
+        function buildAnswerReviewItem(q, map) {
+          var qn = qKey(q);
+          var picked = String(answers[qn] || '').toUpperCase();
+          var keyRow = map && map[qn] ? map[qn] : null;
+          var correct = keyRow && keyRow.letter ? String(keyRow.letter).toUpperCase() : '';
+          var state = 'unanswered';
+          var badge = 'Unanswered';
+          if (!correct) {
+            state = 'wrong';
+            badge = 'No key';
+          } else if (!picked) {
+            state = 'unanswered';
+            badge = 'Unanswered';
+          } else if (picked === correct) {
+            state = 'correct';
+            badge = 'Correct';
+          } else {
+            state = 'wrong';
+            badge = 'Wrong';
+          }
+
+          var row = document.createElement('article');
+          row.className = 'exam-answer-item';
+          row.setAttribute('data-state', state);
+
+          var opts = q.options || [];
+          var optionsHtml = '';
+          for (var oi = 0; oi < opts.length; oi++) {
+            var o = opts[oi];
+            var letter = String((o && o.letter) || String.fromCharCode(65 + oi)).toUpperCase();
+            var cls = 'exam-answer-opt';
+            var tag = '';
+            if (correct && letter === correct) {
+              cls += ' is-correct';
+              tag = '<span class="exam-answer-opt__tag">Correct answer</span>';
+            } else if (picked && letter === picked && picked !== correct) {
+              cls += ' is-picked-wrong';
+              tag = '<span class="exam-answer-opt__tag">Your choice</span>';
+            }
+            optionsHtml +=
+              '<div class="' +
+              cls +
+              '"><strong>' +
+              escHtml(letter) +
+              '.</strong> ' +
+              escHtml(o && o.text != null ? String(o.text) : '').replace(/\n/g, '<br />') +
+              tag +
+              '</div>';
+          }
+
+          var reason = getAnswerSolutionFromEntry(keyRow);
+          var reasonImages = getAnswerSolutionImagesFromEntry(keyRow);
+          var reasonHtml = '';
+          if (reason || (reasonImages && reasonImages.length)) {
+            reasonHtml =
+              '<div class="exam-answer-reason" role="region" aria-label="Reason or solution">' +
+              '<span class="exam-answer-reason__label">Reason / Solution</span>' +
+              '<div class="exam-answer-reason__body">' +
+              escHtml(reason).replace(/\n/g, '<br />') +
+              renderInlineImageUrls(reasonImages) +
+              '</div></div>';
+          } else if (correct) {
+            reasonHtml =
+              '<p class="exam-answer-reason__missing">No explanation found in the answer key for this question.</p>';
+          }
+
+          row.innerHTML =
+            '<div class="exam-answer-item__head"><div class="exam-answer-item__q">Question ' +
+            escHtml(String(q.number)) +
+            '</div><span class="exam-answer-badge">' +
+            escHtml(badge) +
+            '</span></div>' +
+            '<div class="exam-answer-stem">' +
+            escHtml(q.stem || '').replace(/\n/g, '<br />') +
+            renderInlineImageUrls(q.images || []) +
+            '</div>' +
+            '<div class="exam-answer-options">' +
+            optionsHtml +
+            '</div>' +
+            reasonHtml;
+          return row;
+        }
+
+        function renderAnswerReviewPassageBlock(groupQs) {
+          var sample = groupQs[0] || {};
+          var para = (sample.contextParagraph && String(sample.contextParagraph).trim()) || '';
+          var info = (sample.contextInfo && String(sample.contextInfo).trim()) || '';
+          if (!para && !info) return null;
+
+          var firstNo = groupQs[0] && groupQs[0].number != null ? String(groupQs[0].number) : '';
+          var lastNo =
+            groupQs[groupQs.length - 1] && groupQs[groupQs.length - 1].number != null
+              ? String(groupQs[groupQs.length - 1].number)
+              : firstNo;
+          var rangeLabel =
+            firstNo && lastNo && firstNo !== lastNo
+              ? 'Questions ' + firstNo + '–' + lastNo
+              : firstNo
+                ? 'Question ' + firstNo
+                : 'Reading set';
+          var heading =
+            sample.passageIndex > 0 ? 'Passage ' + sample.passageIndex : para ? 'Paragraph' : 'Directions';
+
+          var wrap = document.createElement('div');
+          wrap.className = 'exam-answer-passage';
+          wrap.setAttribute('role', 'region');
+          wrap.setAttribute('aria-label', heading + ' for ' + rangeLabel);
+          var html =
+            '<div class="exam-answer-passage__label"><span>' +
+            escHtml(heading) +
+            '</span><span class="exam-answer-passage__range">' +
+            escHtml(rangeLabel) +
+            '</span></div>';
+          if (info) {
+            html +=
+              '<div class="exam-answer-passage__info">' +
+              escHtml(info).replace(/\n/g, '<br />') +
+              '</div>';
+          }
+          if (para) {
+            html +=
+              '<div class="exam-answer-passage__body">' +
+              escHtml(para).replace(/\n/g, '<br />') +
+              '</div>';
+          }
+          wrap.innerHTML = html;
+          return wrap;
         }
 
         function renderAnswerReview(map) {
           if (!answerReviewList) return;
           answerReviewList.innerHTML = '';
+
+          var groups = [];
+          var cur = null;
           for (var i = 0; i < qs.length; i++) {
             var q = qs[i];
-            var qn = qKey(q);
-            var picked = String(answers[qn] || '').toUpperCase();
-            var keyRow = map && map[qn] ? map[qn] : null;
-            var correct = keyRow && keyRow.letter ? String(keyRow.letter).toUpperCase() : '';
-            var state = 'unanswered';
-            var badge = 'Unanswered';
-            if (!correct) {
-              state = 'wrong';
-              badge = 'No key';
-            } else if (!picked) {
-              state = 'unanswered';
-              badge = 'Unanswered';
-            } else if (picked === correct) {
-              state = 'correct';
-              badge = 'Correct';
-            } else {
-              state = 'wrong';
-              badge = 'Wrong';
+            var key = answerReviewPassageKey(q);
+            if (!cur || cur.key !== key) {
+              cur = { key: key, items: [] };
+              groups.push(cur);
             }
+            cur.items.push(q);
+          }
 
-            var row = document.createElement('article');
-            row.className = 'exam-answer-item';
-            row.setAttribute('data-state', state);
-
-            var opts = q.options || [];
-            var optionsHtml = '';
-            for (var oi = 0; oi < opts.length; oi++) {
-              var o = opts[oi];
-              var letter = String((o && o.letter) || String.fromCharCode(65 + oi)).toUpperCase();
-              var cls = 'exam-answer-opt';
-              var tag = '';
-              if (correct && letter === correct) {
-                cls += ' is-correct';
-                tag = '<span class="exam-answer-opt__tag">Correct answer</span>';
-              } else if (picked && letter === picked && picked !== correct) {
-                cls += ' is-picked-wrong';
-                tag = '<span class="exam-answer-opt__tag">Your choice</span>';
-              }
-              optionsHtml +=
-                '<div class="' +
-                cls +
-                '"><strong>' +
-                escHtml(letter) +
-                '.</strong> ' +
-                escHtml(o && o.text != null ? String(o.text) : '').replace(/\n/g, '<br />') +
-                tag +
-                '</div>';
+          for (var g = 0; g < groups.length; g++) {
+            var group = groups[g];
+            var setEl = document.createElement('section');
+            setEl.className = 'exam-answer-set' + (group.key ? ' exam-answer-set--passage' : '');
+            var qaHost = setEl;
+            if (group.key) {
+              var passageEl = renderAnswerReviewPassageBlock(group.items);
+              if (passageEl) setEl.appendChild(passageEl);
+              qaHost = document.createElement('div');
+              qaHost.className = 'exam-answer-set__qa';
+              setEl.appendChild(qaHost);
             }
-
-            var reason = getAnswerSolutionFromEntry(keyRow);
-            var reasonImages = getAnswerSolutionImagesFromEntry(keyRow);
-            var reasonHtml = '';
-            if (reason || (reasonImages && reasonImages.length)) {
-              reasonHtml =
-                '<div class="exam-answer-reason" role="region" aria-label="Reason or solution">' +
-                '<span class="exam-answer-reason__label">Reason / Solution</span>' +
-                '<div class="exam-answer-reason__body">' +
-                escHtml(reason).replace(/\n/g, '<br />') +
-                renderInlineImageUrls(reasonImages) +
-                '</div></div>';
-            } else if (correct) {
-              reasonHtml =
-                '<p class="exam-answer-reason__missing">No explanation found in the answer key for this question.</p>';
+            for (var qi = 0; qi < group.items.length; qi++) {
+              qaHost.appendChild(buildAnswerReviewItem(group.items[qi], map));
             }
-
-            row.innerHTML =
-              '<div class="exam-answer-item__head"><div class="exam-answer-item__q">Question ' +
-              escHtml(String(q.number)) +
-              '</div><span class="exam-answer-badge">' +
-              escHtml(badge) +
-              '</span></div>' +
-              '<div class="exam-answer-stem">' +
-              escHtml(q.stem || '').replace(/\n/g, '<br />') +
-              renderInlineImageUrls(q.images || []) +
-              '</div>' +
-              '<div class="exam-answer-options">' +
-              optionsHtml +
-              '</div>' +
-              reasonHtml;
-            answerReviewList.appendChild(row);
+            answerReviewList.appendChild(setEl);
           }
           applyAnswerReviewFilter(answerReviewFilter || 'all');
         }
