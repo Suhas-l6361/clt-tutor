@@ -3259,6 +3259,45 @@ body.crm-batch-modal-open {
   width: min(100%, 560px);
   max-height: min(92vh, 720px);
 }
+.crm-blog-modal .crm-batch-modal__dialog {
+  width: min(100%, 820px);
+  max-height: min(94vh, 900px);
+}
+.crm-blog-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.crm-blog-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.crm-blog-textarea {
+  width: 100%;
+  min-height: min(52vh, 420px);
+  resize: vertical;
+  border: 1px solid #ead9a3;
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: #0f172a;
+  background: #fffdf7;
+  font-family: inherit;
+}
+.crm-blog-textarea:focus {
+  outline: 2px solid #f0c14b;
+  outline-offset: 1px;
+  border-color: #d5b14a;
+}
+.crm-blog-char-count {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #64748b;
+  text-align: right;
+}
 .crm-course-fee-form {
   grid-template-columns: 1fr 1fr;
 }

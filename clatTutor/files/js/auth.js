@@ -73,6 +73,16 @@
     'niraj.clatutor@gmail.com': {
       mailboxOrder: ['niraj.k'],
     },
+    'clatutor.malleshwaram@gmail.com': {
+      mailboxOrder: ['sandhya.s'],
+    },
+  };
+
+  /** Full DAM manage + course-fee style head-office powers — Pranab & Niraj only. */
+  const DAM_HISTORY_EMAILS = {
+    'pranab.mehta@gmail.com': true,
+    'niraj.clatutor@gmai.com': true,
+    'niraj.clatutor@gmail.com': true,
   };
 
   function normalizeEmail(value) {
@@ -321,7 +331,7 @@
       if (!s || s.role !== 'crm' || !s.user || this.isCounceler()) return false;
       const email = normalizeEmail(s.user.email);
       const login = normalizeEmail(s.user.login);
-      return !!(BUSINESS_EMAIL_ACCESS[email] || BUSINESS_EMAIL_ACCESS[login]);
+      return !!(DAM_HISTORY_EMAILS[email] || DAM_HISTORY_EMAILS[login]);
     },
 
     /** Page access — Pranab/Niraj full; counsellors + CRM staff upload-only. */

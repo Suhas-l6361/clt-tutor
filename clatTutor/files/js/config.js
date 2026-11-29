@@ -75,6 +75,8 @@ const APP_CONFIG = {
     'https://9d0v8dli3c.execute-api.ap-south-1.amazonaws.com/dev/queationFeedback',
   /** CRM / public — course fees (GET public, POST/PUT/DELETE CRM JWT). Deploy extra_quries */
   COURSES_FEE_API: 'https://9d0v8dli3c.execute-api.ap-south-1.amazonaws.com/dev/coursesFee',
+  /** CRM / public — blog posts (GET public, POST/PUT/DELETE CRM JWT). Deploy extra_quries */
+  BLOG_API: 'https://9d0v8dli3c.execute-api.ap-south-1.amazonaws.com/dev/blog',
   /** Today's birthdays (GET public). POST sends a wish and needs a CRM JWT. */
   BIRTHDAY_API: 'https://9d0v8dli3c.execute-api.ap-south-1.amazonaws.com/dev/birthdayWish',
   /** CRM — Test GPT chat (POST JSON { message, history? }). Deploy: Backend/extra_quries testGpt */
