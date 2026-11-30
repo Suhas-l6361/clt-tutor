@@ -6,7 +6,7 @@
   'use strict';
 
   var COURSES = [
-    { key: 'clat_2027_online', label: 'CLAT 2028 ONLINE (Exam Dec 2027)', hint: 'Online · Exam Dec 2027' },
+    { key: 'clat_2027_online', label: 'CLAT 2028 ONLINE', hint: 'Online' },
     { key: 'clat_2027_offline', label: 'CLAT-2027 Offline', hint: '12th Grade' },
     { key: 'clat_2028_offline', label: 'CLAT-2028 Offline', hint: '11th Grade' },
     { key: 'clat_2027_offline_crash', label: 'CLAT-2027 Offline Crash Course', hint: 'Intensive revision' },

@@ -9,7 +9,8 @@
   var panels = document.querySelectorAll('.courses-stage > .courses-panel[role="tabpanel"]');
   var onlineTab = document.getElementById('tab-online');
   var otoTab = document.getElementById('tab-oto');
-  var sharedOnlineIds = { 'tab-online': true, 'tab-oto': true };
+  var sharedOnlineIds = { 'tab-oto': true };
+  if (onlineTab) sharedOnlineIds['tab-online'] = true;
   var offlineTabs = Array.prototype.filter.call(tabs, function (t) {
     return !sharedOnlineIds[t.id];
   });
@@ -43,10 +44,11 @@
     offlineTabs.forEach(function (t) {
       t.hidden = isOnline;
     });
-    if (isOnline && onlineTab) {
+    if (isOnline) {
       var selectedOnline = tablist.querySelector('[role="tab"][aria-selected="true"]:not([hidden])');
       if (selectedOnline && sharedOnlineIds[selectedOnline.id]) activateTab(selectedOnline);
-      else activateTab(onlineTab);
+      else if (onlineTab && !onlineTab.hidden) activateTab(onlineTab);
+      else if (otoTab && !otoTab.hidden) activateTab(otoTab);
     } else if (offlineTabs.length) {
       var selected = tablist.querySelector('[role="tab"][aria-selected="true"]:not([hidden])');
       if (!selected || sharedOnlineIds[selected.id]) activateTab(offlineTabs[0]);

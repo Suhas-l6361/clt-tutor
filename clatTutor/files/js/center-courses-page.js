@@ -881,8 +881,18 @@
   function wireTabs(root) {
     var tablist = root.querySelector('.courses-tabs');
     if (!tablist) return;
-    var tabs = tablist.querySelectorAll('[role="tab"]');
-    var panels = root.querySelectorAll('.courses-stage > .courses-panel[role="tabpanel"]');
+    var stage = root.querySelector('.courses-stage');
+    var tabs = Array.prototype.slice.call(tablist.querySelectorAll('[role="tab"]'));
+    var scrollLockY = 0;
+
+    function isNarrow() {
+      return window.matchMedia('(max-width: 960px)').matches;
+    }
+
+    function panelsInStage() {
+      if (!stage) return [];
+      return Array.prototype.slice.call(stage.querySelectorAll('.courses-panel[role="tabpanel"]'));
+    }
 
     function activate(tab) {
       if (!tab) return;
@@ -892,16 +902,129 @@
         t.setAttribute('aria-selected', on ? 'true' : 'false');
         t.tabIndex = on ? 0 : -1;
       });
-      panels.forEach(function (p) {
-        p.hidden = p.id !== panelId;
+      panelsInStage().forEach(function (p) {
+        if (p.id === panelId) p.removeAttribute('hidden');
+        else p.setAttribute('hidden', '');
       });
+    }
+
+    function ensureSheet() {
+      var sheet = document.getElementById('courses-detail-sheet');
+      if (sheet) return sheet;
+      sheet = document.createElement('div');
+      sheet.id = 'courses-detail-sheet';
+      sheet.className = 'courses-detail-sheet';
+      sheet.innerHTML =
+        '<div class="courses-detail-sheet__dialog">' +
+        '<div class="courses-detail-sheet__head">' +
+        '<button type="button" class="courses-detail-sheet__back" data-courses-sheet-close>' +
+        '<i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All programs' +
+        '</button>' +
+        '<button type="button" class="courses-detail-sheet__close" data-courses-sheet-close aria-label="Close">' +
+        '<i class="fa-solid fa-xmark" aria-hidden="true"></i>' +
+        '</button>' +
+        '</div>' +
+        '<div class="courses-detail-sheet__body" data-courses-sheet-mount></div>' +
+        '</div>';
+      document.body.appendChild(sheet);
+      sheet.addEventListener('click', function (e) {
+        if (e.target && e.target.closest && e.target.closest('[data-courses-sheet-close]')) {
+          e.preventDefault();
+          closeDetail();
+        }
+      });
+      return sheet;
+    }
+
+    function lockScroll() {
+      scrollLockY = window.pageYOffset || 0;
+      document.body.classList.add('courses-detail-open');
+      document.body.style.position = 'fixed';
+      document.body.style.top = '-' + scrollLockY + 'px';
+      document.body.style.width = '100%';
+    }
+
+    function unlockScroll() {
+      document.body.classList.remove('courses-detail-open');
+      document.body.style.position = '';
+      document.body.style.top = '';
+      document.body.style.width = '';
+      window.scrollTo(0, scrollLockY);
+    }
+
+    function openMobileSheet(tab) {
+      var panelId = tab.getAttribute('data-panel');
+      var panel = document.getElementById(panelId);
+      if (!panel) return;
+      var sheet = ensureSheet();
+      var mount = sheet.querySelector('[data-courses-sheet-mount]');
+      mount.innerHTML = panel.innerHTML;
+      Array.prototype.forEach.call(mount.querySelectorAll('[hidden]'), function (el) {
+        el.removeAttribute('hidden');
+      });
+      sheet.removeAttribute('hidden');
+      sheet.style.cssText =
+        'display:flex !important; position:fixed !important; inset:0 !important; z-index:2147483000 !important; width:100% !important; height:100% !important; background:#fff !important;';
+      lockScroll();
+      try {
+        if (mount) mount.scrollTop = 0;
+      } catch (_) {}
+    }
+
+    function closeDetail() {
+      var sheet = document.getElementById('courses-detail-sheet');
+      if (sheet) {
+        sheet.setAttribute('hidden', '');
+        sheet.style.cssText = 'display:none !important;';
+        var mount = sheet.querySelector('[data-courses-sheet-mount]');
+        if (mount) mount.innerHTML = '';
+      }
+      unlockScroll();
+    }
+
+    function restoreDesktopLayout() {
+      closeDetail();
+      // Big screen: keep classic side-by-side (list + details). Never leave mobile sheet open.
+      if (!tabs.length) return;
+      var selected = tablist.querySelector('[role="tab"][aria-selected="true"]') || tabs[0];
+      activate(selected);
     }
 
     tabs.forEach(function (tab) {
       tab.addEventListener('click', function () {
+        // Desktop / big screen: original behaviour only
+        if (!isNarrow()) {
+          closeDetail();
+          activate(tab);
+          return;
+        }
+        // Mobile only: open full-screen product details
         activate(tab);
+        openMobileSheet(tab);
       });
     });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && isNarrow()) closeDetail();
+    });
+
+    window.addEventListener('resize', function () {
+      if (!isNarrow()) restoreDesktopLayout();
+    });
+
+    if (isNarrow()) {
+      // Mobile: list first until a card is tapped
+      panelsInStage().forEach(function (p) {
+        p.setAttribute('hidden', '');
+      });
+      tabs.forEach(function (t) {
+        t.setAttribute('aria-selected', 'false');
+        t.tabIndex = 0;
+      });
+    } else {
+      // Big screen: leave first program selected + panel visible (from render HTML)
+      restoreDesktopLayout();
+    }
   }
 
   var key = (document.body.getAttribute('data-center') || '').toLowerCase();

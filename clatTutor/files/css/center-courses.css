@@ -162,3 +162,108 @@
 .page-center-courses .courses-rail__map:hover {
   text-decoration: underline;
 }
+
+/* Mobile: tap a program → full-screen product details */
+body.courses-detail-open {
+  overflow: hidden !important;
+}
+
+body.courses-detail-open .site-footer,
+body.courses-detail-open .site-header {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.courses-detail-sheet {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  width: 100%;
+  height: 100%;
+  background: #fff;
+}
+
+.courses-detail-sheet[hidden] {
+  display: none !important;
+}
+
+.courses-detail-sheet__dialog {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  background: #fff;
+  overflow: hidden;
+}
+
+.courses-detail-sheet__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex: 0 0 auto;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid #f3d7ba;
+  background: #fff8ef;
+}
+
+.courses-detail-sheet__back {
+  border: 0;
+  background: transparent;
+  color: #9a3412;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0.35rem 0;
+}
+
+.courses-detail-sheet__close {
+  flex: 0 0 auto;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: #1a1a1a;
+  box-shadow: 0 0 0 1px #ead9c4;
+  cursor: pointer;
+}
+
+.courses-detail-sheet__body {
+  flex: 1 1 auto;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding: 1rem 1rem 2rem;
+  background: #fff;
+}
+
+.courses-detail-sheet__body .cp-bc {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .page-center-courses .courses-stage {
+    display: none !important;
+  }
+
+  .page-center-courses .courses-tabs {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 961px) {
+  /* Desktop must stay classic — never show the mobile product sheet */
+  .courses-detail-sheet {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+
+  .page-center-courses .courses-stage {
+    display: block !important;
+  }
+}
