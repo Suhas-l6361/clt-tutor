@@ -7,11 +7,49 @@ body.page-public {
   --accent-ink: #ffffff;
 }
 
-/* CLATutor “utor” stays yellow — nav + anywhere in header */
+/* CLATutor “utor” = same yellow as rest of site / gavel */
 body.page-public .logo__accent,
 body.page-public .site-header .logo__accent,
 body.page-public .site-nav .logo__accent {
   color: #ffcc00 !important;
+}
+
+/* Header wordmark: gavel sits on top of the final “r” */
+body.page-public .site-header .header-left {
+  overflow: visible;
+  padding-top: 0.35rem;
+}
+
+body.page-public .site-header .logo--wordmark {
+  gap: 0;
+  align-items: baseline;
+  overflow: visible;
+}
+
+body.page-public .site-header .logo--wordmark .logo__word {
+  position: relative;
+  display: inline-block;
+  line-height: 1;
+}
+
+body.page-public .site-header .logo--wordmark .logo__tail {
+  position: relative;
+  display: inline-block;
+  padding-right: 0.05em;
+}
+
+body.page-public .site-header .logo--wordmark img.logo__mark {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% - 0.12em);
+  transform: translateX(-50%);
+  height: 0.92em;
+  width: auto;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  object-fit: contain;
+  pointer-events: none;
 }
 
 body.page-public .hero-btn-animated--ghost .circle,
@@ -1660,9 +1698,9 @@ body.page-public .site-nav__close {
     letter-spacing: 0.04em;
   }
 
-  body.page-public .site-header .logo img.logo__mark {
-    height: 1.4rem;
-    max-width: 2rem;
+  body.page-public .site-header .logo--wordmark img.logo__mark {
+    height: 0.88em;
+    max-width: none;
   }
 
   body.page-public .site-header .header-right .site-header__login {
