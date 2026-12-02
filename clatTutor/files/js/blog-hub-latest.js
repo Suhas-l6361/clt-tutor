@@ -40,7 +40,10 @@
 
   function init() {
     var BC = window.BlogContent;
-    if (!BC || typeof BC.fetchLatestBlog !== 'function') return;
+    if (!BC) return;
+    var loadBlog =
+      typeof BC.fetchFeaturedBlog === 'function' ? BC.fetchFeaturedBlog : BC.fetchLatestBlog;
+    if (typeof loadBlog !== 'function') return;
 
     var card = document.getElementById('blog-hero-card');
     var image1 = document.getElementById('blog-live-image-1');
@@ -48,12 +51,16 @@
     var tableBox = document.getElementById('blog-live-table');
     if (!card) return;
 
-    BC.fetchLatestBlog()
+    // Featured = newest CRM post that has images (and its tables). Falls back to latest.
+    loadBlog()
       .then(function (row) {
         if (!row || !row.blog) return;
         var parsed = BC.parseBlogText(row.blog);
         var dateLabel = BC.formatDisplayDate(row.created_at);
-        var href = 'html_files/blog-latest.html';
+        // Direct SSR HTML (no JS) so Google / ChatGPT can read the article.
+        var href =
+          (window.APP_CONFIG && window.APP_CONFIG.BLOG_HTML_URL) ||
+          'https://9d0v8dli3c.execute-api.ap-south-1.amazonaws.com/dev/blog?format=html';
         var images = BC.normalizeImgUrl(row.img_url);
 
         card.href = href;
@@ -111,7 +118,7 @@
         }
 
         if (tableBox && typeof BC.extractTablesHtml === 'function') {
-          var tablesHtml = BC.extractTablesHtml(row.blog, 1);
+          var tablesHtml = BC.extractTablesHtml(row.blog, 1, { explicitOnly: true });
           if (tablesHtml) {
             tableBox.hidden = false;
             tableBox.innerHTML =

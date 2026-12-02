@@ -405,17 +405,47 @@
 }
 
 @media (max-width: 520px) {
+  /* Keep rail | pin | text | go so titles (with or without .oc-card__sub) share one left edge */
   .oc-card {
-    grid-template-columns: auto 1fr auto;
-    padding-left: 0;
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.9rem 0.75rem 0.9rem 0;
   }
 
   .oc-card__rail {
-    grid-row: 1 / 2;
+    grid-column: 1;
+    grid-row: 1 / -1;
+  }
+
+  .oc-card__pin {
+    grid-column: 2;
+    grid-row: 1;
+    width: 2.35rem;
+    height: 2.35rem;
+    font-size: 0.9rem;
+  }
+
+  .oc-card__text {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: stretch;
+    text-align: left;
+  }
+
+  .oc-card__go {
+    grid-column: 4;
+    grid-row: 1;
+    align-self: center;
   }
 
   .oc-card__brand {
     font-size: 0.9rem;
+  }
+
+  .oc-card__sub {
+    font-size: 0.7rem;
+    line-height: 1.3;
   }
 }
 

@@ -77,6 +77,11 @@ const APP_CONFIG = {
   COURSES_FEE_API: 'https://9d0v8dli3c.execute-api.ap-south-1.amazonaws.com/dev/coursesFee',
   /** CRM / public — blog posts (GET public, POST/PUT/DELETE CRM JWT). Deploy extra_quries */
   BLOG_API: 'https://9d0v8dli3c.execute-api.ap-south-1.amazonaws.com/dev/blog',
+  /**
+   * Server-rendered latest article (no JS). Share this with crawlers / ChatGPT
+   * or open blog-latest.html (it hydrates from this HTML).
+   */
+  BLOG_HTML_URL: 'https://9d0v8dli3c.execute-api.ap-south-1.amazonaws.com/dev/blog?format=html',
   /** Blog hero / article images (S3). Used to build public URLs from stored keys. */
   BLOG_S3_BUCKET: 'blog-image-clatutor',
   BLOG_S3_REGION: 'ap-south-1',

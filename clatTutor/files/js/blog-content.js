@@ -483,29 +483,39 @@
     return html;
   }
 
-  function pickLatestRow(rows) {
-    if (!Array.isArray(rows) || !rows.length) return null;
-    // Prefer highest id (true publish order); fall back to created_at.
-    var best = rows[0];
-    var bestId = parseInt(best && best.id, 10) || 0;
-    var bestTime = best && best.created_at ? new Date(best.created_at).getTime() : 0;
-    for (var i = 1; i < rows.length; i++) {
-      var row = rows[i];
-      var id = parseInt(row && row.id, 10) || 0;
-      var time = row && row.created_at ? new Date(row.created_at).getTime() : 0;
-      if (id > bestId || (id === bestId && time > bestTime)) {
-        best = row;
-        bestId = id;
-        bestTime = time;
-      }
-    }
-    return best;
+  function sortRowsNewestFirst(rows) {
+    return (rows || []).slice().sort(function (a, b) {
+      var idA = parseInt(a && a.id, 10) || 0;
+      var idB = parseInt(b && b.id, 10) || 0;
+      if (idB !== idA) return idB - idA;
+      var tA = a && a.created_at ? new Date(a.created_at).getTime() : 0;
+      var tB = b && b.created_at ? new Date(b.created_at).getTime() : 0;
+      return tB - tA;
+    });
   }
 
-  function fetchLatestBlog() {
+  function pickLatestRow(rows) {
+    if (!Array.isArray(rows) || !rows.length) return null;
+    return sortRowsNewestFirst(rows)[0] || null;
+  }
+
+  /** Hub feature: newest post that has images; else newest with (Table Start); else newest. */
+  function pickFeaturedRow(rows) {
+    if (!Array.isArray(rows) || !rows.length) return null;
+    var sorted = sortRowsNewestFirst(rows);
+    var i;
+    for (i = 0; i < sorted.length; i++) {
+      if (normalizeImgUrl(sorted[i].img_url).length) return sorted[i];
+    }
+    for (i = 0; i < sorted.length; i++) {
+      if (/\(\s*table\s*start\s*\)/i.test(String(sorted[i].blog || ''))) return sorted[i];
+    }
+    return sorted[0] || null;
+  }
+
+  function fetchBlogRows() {
     var url = apiUrl();
     if (!url) return Promise.reject(new Error('BLOG_API is not configured'));
-    // Bust browser/CDN cache so a newly saved post shows immediately.
     var sep = url.indexOf('?') >= 0 ? '&' : '?';
     var freshUrl = url + sep + '_=' + Date.now();
     return fetch(freshUrl, {
@@ -517,14 +527,25 @@
         if (!res.ok) {
           throw new Error((j && j.message) || 'Failed to load blog');
         }
-        var rows = Array.isArray(j) ? j : [];
-        return pickLatestRow(rows);
+        return Array.isArray(j) ? j : [];
       });
     });
   }
 
-  /** Pull only table HTML blocks from a raw blog post (for hub previews). */
-  function extractTablesHtml(rawBlog, maxTables) {
+  function fetchLatestBlog() {
+    return fetchBlogRows().then(pickLatestRow);
+  }
+
+  function fetchFeaturedBlog() {
+    return fetchBlogRows().then(pickFeaturedRow);
+  }
+
+  /**
+   * Pull table HTML from a raw blog post (for hub previews).
+   * options.explicitOnly — only (Table Start)…(Table Ends) blocks (recommended on hub).
+   */
+  function extractTablesHtml(rawBlog, maxTables, options) {
+    var explicitOnly = !!(options && options.explicitOnly);
     var parsed = parseBlogText(rawBlog);
     var lines = parsed.bodyLines || [];
     var html = '';
@@ -554,7 +575,7 @@
         }
         continue;
       }
-      if (isTableLine(lines[i])) {
+      if (!explicitOnly && isTableLine(lines[i])) {
         var rows = [];
         while (i < lines.length && isTableLine(lines[i]) && !isTableStartMarker(String(lines[i] || '').trim())) {
           rows.push(splitTableCells(lines[i]));
@@ -579,6 +600,7 @@
     parseBlogText: parseBlogText,
     renderBodyHtml: renderBodyHtml,
     fetchLatestBlog: fetchLatestBlog,
+    fetchFeaturedBlog: fetchFeaturedBlog,
     normalizeImgUrl: normalizeImgUrl,
     resolveBlogImageUrl: resolveBlogImageUrl,
     renderImagesHtml: renderImagesHtml,
