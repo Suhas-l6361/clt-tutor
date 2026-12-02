@@ -3298,6 +3298,179 @@ body.crm-batch-modal-open {
   color: #64748b;
   text-align: right;
 }
+.crm-blog-table-hint {
+  margin-top: 0.35rem !important;
+  font-size: 0.8rem !important;
+  color: #64748b !important;
+}
+.crm-blog-table-hint code {
+  font-size: 0.78rem;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: 6px;
+  padding: 0.05rem 0.35rem;
+  color: #9a3412;
+}
+.crm-blog-live-note {
+  margin: 0.35rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: #475569;
+}
+.crm-blog-live-note button {
+  border: 0;
+  background: none;
+  color: #b45309;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+}
+.crm-blog-images__hint {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #64748b;
+}
+.crm-blog-images__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+}
+.crm-blog-images__row input[type='file'] {
+  flex: 1 1 220px;
+  min-width: 0;
+  font-size: 0.85rem;
+}
+.crm-blog-images__upload-btn,
+.crm-blog-images__add-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid #d5b14a;
+  background: #fff8e7;
+  color: #7a5a10;
+  border-radius: 10px;
+  padding: 0.55rem 0.9rem;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+.crm-blog-images__add-more {
+  border-color: #86efac;
+  background: #ecfdf3;
+  color: #166534;
+}
+.crm-blog-images__upload-btn:disabled,
+.crm-blog-images__add-more:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.crm-blog-images__preview--pending {
+  margin: 0.15rem 0 0.25rem;
+}
+.crm-blog-images__thumb-remove {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(127, 29, 29, 0.85);
+  color: #fff;
+  font-size: 0.7rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.crm-blog-images__status {
+  margin: 0;
+  min-height: 1.1em;
+  font-size: 0.82rem;
+  color: #475569;
+}
+.crm-blog-images__pending {
+  border: 1px dashed #d5b14a;
+  background: #fffdf7;
+  border-radius: 12px;
+  padding: 0.75rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+.crm-blog-images__pending-label {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #334155;
+}
+.crm-blog-images__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+.crm-blog-images__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  padding: 0.55rem 0.85rem;
+  font-weight: 700;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+.crm-blog-images__action--replace {
+  background: #fff1f2;
+  border-color: #fecdd3;
+  color: #9f1239;
+}
+.crm-blog-images__action--add {
+  background: #ecfdf3;
+  border-color: #bbf7d0;
+  color: #166534;
+}
+.crm-blog-images__preview {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 0.55rem;
+}
+.crm-blog-images__thumb {
+  position: relative;
+  border: 1px solid #ead9a3;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f8fafc;
+  aspect-ratio: 4 / 3;
+}
+.crm-blog-images__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.crm-blog-images__thumb-badge {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  background: rgba(15, 23, 42, 0.72);
+  color: #fff;
+  border-radius: 999px;
+  padding: 0.15rem 0.4rem;
+}
+.crm-blog-images__mode {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #64748b;
+}
 .crm-course-fee-form {
   grid-template-columns: 1fr 1fr;
 }

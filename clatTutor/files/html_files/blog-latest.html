@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="../css/app.css" />
   <link rel="stylesheet" href="../css/header-nav.css" />
   <link rel="stylesheet" href="../css/index.css" />
-  <link rel="stylesheet" href="../css/blog.css" />
+  <link rel="stylesheet" href="../css/blog.css?v=20261202pro1" />
   <script src="../js/site-protection.js" data-protection-mode="public" defer></script>
 </head>
 <body class="page-public page-blog page-blog-article">
@@ -62,7 +62,9 @@
           <time id="blog-latest-time" datetime="" itemprop="datePublished"></time>
           · <span itemprop="author">CLATutor Team</span>
         </p>
+        <div id="blog-latest-media" class="blog-article__media" hidden></div>
         <div class="blog-article__body" itemprop="articleBody" id="blog-latest-body"></div>
+        <div id="blog-latest-media-2" class="blog-article__media" hidden></div>
       </article>
     </div>
   </main>
@@ -85,8 +87,8 @@
     </div>
   </footer>
 
-  <script src="../js/config.js?v=20261129blog1"></script>
-  <script src="../js/blog-content.js?v=20261129blog2"></script>
+  <script src="../js/config.js?v=20261202pro1"></script>
+  <script src="../js/blog-content.js?v=20261202pro1"></script>
   <script src="../js/main-dropdown.js"></script>
   <script>
     (function () {
@@ -134,8 +136,36 @@
             timeEl.textContent = dateLabel;
           }
 
+          var mediaEl = document.getElementById('blog-latest-media');
+          if (mediaEl) {
+            var leadHtml =
+              typeof BC.renderFirstImageHtml === 'function'
+                ? BC.renderFirstImageHtml(row.img_url)
+                : BC.renderImagesHtml(row.img_url);
+            if (leadHtml) {
+              mediaEl.outerHTML = leadHtml;
+            } else {
+              mediaEl.hidden = true;
+              mediaEl.innerHTML = '';
+            }
+          }
+
           var bodyEl = document.getElementById('blog-latest-body');
           if (bodyEl) bodyEl.innerHTML = BC.renderBodyHtml(parsed);
+
+          var media2El = document.getElementById('blog-latest-media-2');
+          if (media2El) {
+            var restHtml =
+              typeof BC.renderRestImagesHtml === 'function'
+                ? BC.renderRestImagesHtml(row.img_url)
+                : '';
+            if (restHtml) {
+              media2El.outerHTML = restHtml;
+            } else {
+              media2El.hidden = true;
+              media2El.innerHTML = '';
+            }
+          }
 
           if (loading) loading.hidden = true;
           if (article) article.hidden = false;

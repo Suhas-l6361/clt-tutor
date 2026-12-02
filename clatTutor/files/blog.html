@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="css/app.css" />
   <link rel="stylesheet" href="css/header-nav.css" />
   <link rel="stylesheet" href="css/index.css" />
-  <link rel="stylesheet" href="css/blog.css" />
+  <link rel="stylesheet" href="css/blog.css?v=20261202pro3" />
   <script src="js/site-protection.js" data-protection-mode="public" defer></script>
   <script type="application/ld+json">
   {
@@ -74,39 +74,34 @@
           <p class="blog-sec__hint">Essential reads from CLATutor</p>
         </div>
         <div class="blog-featured">
-          <a
-            id="blog-hero-card"
-            class="blog-card blog-card--hero blog-card--accent-orange"
-            href="html_files/blog-latest.html"
-          >
-            <span class="blog-card__media" aria-hidden="true">
-              <img
-                src="image/blog%20image%201.jpeg"
-                alt=""
-                width="960"
-                height="540"
-                loading="lazy"
-                decoding="async"
-              />
-            </span>
-            <span class="blog-card__content">
-              <span class="blog-card__tag" id="blog-hero-tag"><i class="fa-solid fa-star" aria-hidden="true"></i> New · Nov 26, 2026</span>
-              <span class="blog-card__go" id="blog-hero-go">Read article →</span>
-              <h3 class="blog-card__title" id="blog-hero-title">CLAT vs. AILET vs. SLAT: Syllabus Overlap &amp; How to Prepare Together</h3>
-              <p class="blog-card__excerpt" id="blog-hero-excerpt">
+          <div id="blog-live-feature" class="blog-live">
+            <div id="blog-live-image-1" class="blog-live__image" hidden></div>
+            <a
+              id="blog-hero-card"
+              class="blog-live__story"
+              href="html_files/blog-latest.html"
+            >
+              <span class="blog-live__eyebrow">
+                <span class="blog-live__badge" id="blog-hero-tag"><i class="fa-solid fa-star" aria-hidden="true"></i> New · Nov 26, 2026</span>
+              </span>
+              <h3 class="blog-live__title" id="blog-hero-title">CLAT vs. AILET vs. SLAT: Syllabus Overlap &amp; How to Prepare Together</h3>
+              <p class="blog-live__deck" id="blog-hero-excerpt">
                 Three exams, four test days, one preparation — patterns compared, where the syllabi overlap,
                 and an integrated plan for December 2026 and early starters for 2028.
               </p>
-              <div class="blog-card__foot">
-                <span class="blog-card__meta" id="blog-hero-meta"><i class="fa-regular fa-clock" aria-hidden="true"></i> Nov 26, 2026 · CLATutor Team</span>
-              </div>
-              <div class="blog-card__chips" aria-hidden="true">
-                <span>CLAT 6 Dec</span>
-                <span>AILET 13 Dec</span>
-                <span>SLAT 19 &amp; 26 Dec</span>
-              </div>
-            </span>
-          </a>
+              <span class="blog-live__bar">
+                <span class="blog-live__meta" id="blog-hero-meta"><i class="fa-regular fa-clock" aria-hidden="true"></i> Nov 26, 2026 · CLATutor Team</span>
+                <span class="blog-live__chips" aria-hidden="true">
+                  <span>CLAT 6 Dec</span>
+                  <span>AILET 13 Dec</span>
+                  <span>SLAT 19 &amp; 26 Dec</span>
+                </span>
+                <span class="blog-live__cta" id="blog-hero-go">Read full article →</span>
+              </span>
+            </a>
+            <div id="blog-live-image-2" class="blog-live__image" hidden></div>
+            <div id="blog-live-table" class="blog-live__table" hidden></div>
+          </div>
           <div class="blog-stack">
             <a class="blog-card blog-card--side blog-card--accent-blue" href="html_files/clat-ailet-1-year-roadmap.html">
               <span class="blog-card__top">
@@ -417,9 +412,9 @@
     </div>
   </footer>
 
-  <script src="js/config.js?v=20261129blog1"></script>
-  <script src="js/blog-content.js?v=20261129blog2"></script>
-  <script src="js/blog-hub-latest.js?v=20261129blog2"></script>
+  <script src="js/config.js?v=20261202pro3"></script>
+  <script src="js/blog-content.js?v=20261202pro3"></script>
+  <script src="js/blog-hub-latest.js?v=20261202pro3"></script>
   <script src="js/main-dropdown.js"></script>
 </body>
 </html>

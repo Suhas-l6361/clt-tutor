@@ -4,6 +4,13 @@
  *   line 1 = title
  *   line 2 = subtitle / deck
  *   then body (paragraphs, tab tables, • bullets, FAQ)
+ *
+ * Explicit tables (recommended when pasting from Word):
+ *   (Table Start)
+ *   header\tcol2\tcol3
+ *   row\t...\t...
+ *   (Table Ends)
+ * Markers are never shown on the public Blog pages.
  */
 (function (global) {
   'use strict';
@@ -11,6 +18,122 @@
   function apiUrl() {
     var c = global.APP_CONFIG || {};
     return c.BLOG_API ? String(c.BLOG_API).trim() : '';
+  }
+
+  function blogBucket() {
+    var c = global.APP_CONFIG || {};
+    return c.BLOG_S3_BUCKET ? String(c.BLOG_S3_BUCKET).trim() : 'blog-image-clatutor';
+  }
+
+  function blogRegion() {
+    var c = global.APP_CONFIG || {};
+    return c.BLOG_S3_REGION ? String(c.BLOG_S3_REGION).trim() : 'ap-south-1';
+  }
+
+  function normalizeImgUrl(value) {
+    if (value == null || value === '') return [];
+    var parsed = value;
+    if (typeof value === 'string') {
+      var t = value.trim();
+      if (!t) return [];
+      if (t.charAt(0) === '[') {
+        try {
+          parsed = JSON.parse(t);
+        } catch (_) {
+          return [t];
+        }
+      } else {
+        return [t];
+      }
+    }
+    if (!Array.isArray(parsed)) {
+      if (parsed && typeof parsed === 'object') {
+        var one = String(parsed.url || parsed.fileUrl || parsed.key || '').trim();
+        return one ? [one] : [];
+      }
+      return [];
+    }
+    return parsed
+      .map(function (item) {
+        if (item == null) return '';
+        if (typeof item === 'object') {
+          return String(item.url || item.fileUrl || item.key || '').trim();
+        }
+        return String(item).trim();
+      })
+      .filter(Boolean);
+  }
+
+  function resolveBlogImageUrl(keyOrUrl) {
+    var s = String(keyOrUrl || '').trim();
+    if (!s) return '';
+    if (/^https?:\/\//i.test(s)) return s;
+    var key = s.replace(/^\/+/, '');
+    var bucket = blogBucket();
+    var region = blogRegion();
+    var encoded = key
+      .split('/')
+      .map(function (part) {
+        return encodeURIComponent(part);
+      })
+      .join('/');
+    if (region === 'us-east-1') {
+      return 'https://' + bucket + '.s3.amazonaws.com/' + encoded;
+    }
+    return 'https://' + bucket + '.s3.' + region + '.amazonaws.com/' + encoded;
+  }
+
+  function renderImageFiguresHtml(list, startIndex) {
+    var html = '';
+    (list || []).forEach(function (item, idx) {
+      var src = resolveBlogImageUrl(item);
+      if (!src) return;
+      html +=
+        '<figure class="blog-article__figure">' +
+        '<img src="' +
+        escapeHtml(src) +
+        '" alt="" loading="' +
+        (startIndex + idx === 0 ? 'eager' : 'lazy') +
+        '" decoding="async" />' +
+        '</figure>';
+    });
+    return html;
+  }
+
+  function renderImagesHtml(imgUrl) {
+    var list = normalizeImgUrl(imgUrl);
+    if (!list.length) return '';
+    return (
+      '<div class="blog-article__gallery" data-count="' +
+      list.length +
+      '">' +
+      renderImageFiguresHtml(list, 0) +
+      '</div>'
+    );
+  }
+
+  /** First image only — use above article body. */
+  function renderFirstImageHtml(imgUrl) {
+    var list = normalizeImgUrl(imgUrl);
+    if (!list.length) return '';
+    return (
+      '<div class="blog-article__gallery blog-article__gallery--lead" data-count="1">' +
+      renderImageFiguresHtml(list.slice(0, 1), 0) +
+      '</div>'
+    );
+  }
+
+  /** Remaining images — use below article body. */
+  function renderRestImagesHtml(imgUrl) {
+    var list = normalizeImgUrl(imgUrl).slice(1);
+    if (!list.length) return '';
+    return (
+      '<div class="blog-article__gallery blog-article__gallery--tail" data-count="' +
+      list.length +
+      '">' +
+      renderImageFiguresHtml(list, 1) +
+      '</div>'
+    );
   }
 
   function escapeHtml(s) {
@@ -63,8 +186,38 @@
       });
   }
 
+  function isTableStartMarker(line) {
+    return /^\(\s*table\s*start\s*\)$/i.test(String(line || '').trim());
+  }
+
+  function isTableEndMarker(line) {
+    return /^\(\s*table\s*ends?\s*\)$/i.test(String(line || '').trim());
+  }
+
+  function splitTableCells(line) {
+    var raw = String(line == null ? '' : line).replace(/\r/g, '');
+    if (!raw.trim()) return [];
+    var parts;
+    if (raw.indexOf('\t') !== -1) {
+      parts = raw.split('\t');
+    } else if (raw.indexOf('|') !== -1) {
+      parts = raw.split('|');
+      // Allow leading/trailing pipes: | a | b | → ["", "a", "b", ""] then trim empties at ends only
+      if (parts.length && !String(parts[0]).trim()) parts = parts.slice(1);
+      if (parts.length && !String(parts[parts.length - 1]).trim()) parts = parts.slice(0, -1);
+    } else if (/\s{2,}/.test(raw)) {
+      parts = raw.split(/\s{2,}/);
+    } else {
+      parts = [raw];
+    }
+    return parts.map(function (c) {
+      return String(c == null ? '' : c).trim();
+    });
+  }
+
   function isTableLine(line) {
-    return line.indexOf('\t') !== -1 && line.split('\t').length >= 2;
+    var cells = splitTableCells(line);
+    return cells.length >= 2;
   }
 
   function isBulletLine(line) {
@@ -73,6 +226,7 @@
 
   function isHeadingLine(line, next) {
     if (!line || line.length > 110) return false;
+    if (isTableStartMarker(line) || isTableEndMarker(line)) return false;
     if (/^[•\-\*]/.test(line)) return false;
     if (isTableLine(line)) return false;
     if (/^Deadline check:/i.test(line)) return false;
@@ -98,7 +252,13 @@
     var title = lines.length ? lines[0].trim() : 'Blog post';
     var subtitle = '';
     var bodyLines = lines.slice(1);
-    if (bodyLines.length && bodyLines[0].trim() && !isTableLine(bodyLines[0]) && bodyLines[0].length < 120) {
+    if (
+      bodyLines.length &&
+      bodyLines[0].trim() &&
+      !isTableLine(bodyLines[0]) &&
+      !isTableStartMarker(bodyLines[0]) &&
+      bodyLines[0].length < 120
+    ) {
       subtitle = bodyLines[0].trim();
       bodyLines = bodyLines.slice(1);
     }
@@ -107,7 +267,14 @@
     if (!excerpt) {
       for (var i = 0; i < bodyLines.length; i++) {
         var t = bodyLines[i].trim();
-        if (t && !isTableLine(t) && !isBulletLine(t) && !isHeadingLine(t, bodyLines[i + 1])) {
+        if (
+          t &&
+          !isTableStartMarker(t) &&
+          !isTableEndMarker(t) &&
+          !isTableLine(t) &&
+          !isBulletLine(t) &&
+          !isHeadingLine(t, bodyLines[i + 1])
+        ) {
           excerpt = t.length > 180 ? t.slice(0, 177) + '…' : t;
           break;
         }
@@ -124,16 +291,43 @@
 
   function renderTable(rows) {
     if (!rows.length) return '';
-    var html = '<div class="blog-table-wrap"><table class="blog-table"><thead><tr>';
-    rows[0].forEach(function (cell) {
-      html += '<th>' + linkify(escapeHtml(cell)) + '</th>';
+    // Pad short rows to header width so mobile data-labels stay aligned
+    var colCount = 0;
+    rows.forEach(function (row) {
+      if (row.length > colCount) colCount = row.length;
+    });
+    var normalized = rows.map(function (row) {
+      var copy = row.slice();
+      while (copy.length < colCount) copy.push('');
+      return copy;
+    });
+    var headers = normalized[0];
+    var html =
+      '<div class="blog-table-wrap" role="region" aria-label="Comparison table" tabindex="0">' +
+      '<table class="blog-table"><thead><tr>';
+    headers.forEach(function (cell) {
+      html += '<th scope="col">' + linkify(escapeHtml(cell || '')) + '</th>';
     });
     html += '</tr></thead><tbody>';
-    for (var r = 1; r < rows.length; r++) {
+    for (var r = 1; r < normalized.length; r++) {
       html += '<tr>';
-      rows[r].forEach(function (cell, idx) {
-        var tag = idx === 0 ? 'th' : 'td';
-        html += '<' + tag + '>' + linkify(escapeHtml(cell)) + '</' + tag + '>';
+      normalized[r].forEach(function (cell, idx) {
+        var label = headers[idx] || 'Column ' + (idx + 1);
+        if (idx === 0) {
+          html +=
+            '<th scope="row" data-label="' +
+            escapeHtml(label) +
+            '">' +
+            linkify(escapeHtml(cell || '')) +
+            '</th>';
+        } else {
+          html +=
+            '<td data-label="' +
+            escapeHtml(label) +
+            '">' +
+            linkify(escapeHtml(cell || '')) +
+            '</td>';
+        }
       });
       html += '</tr>';
     }
@@ -156,6 +350,35 @@
       var trimmed = line.trim();
 
       if (!trimmed) {
+        i += 1;
+        continue;
+      }
+
+      // Explicit Word-friendly table block: (Table Start) … (Table Ends)
+      if (isTableStartMarker(trimmed)) {
+        var markedRows = [];
+        i += 1;
+        while (i < lines.length) {
+          var blockLine = lines[i];
+          var blockTrim = blockLine.trim();
+          if (isTableEndMarker(blockTrim)) {
+            i += 1;
+            break;
+          }
+          if (!blockTrim) {
+            i += 1;
+            continue;
+          }
+          var blockCells = splitTableCells(blockLine);
+          if (blockCells.length) markedRows.push(blockCells);
+          i += 1;
+        }
+        if (markedRows.length) html += renderTable(markedRows);
+        continue;
+      }
+
+      // Stray end marker — never show it
+      if (isTableEndMarker(trimmed)) {
         i += 1;
         continue;
       }
@@ -209,12 +432,8 @@
 
       if (isTableLine(line)) {
         var rows = [];
-        while (i < lines.length && isTableLine(lines[i])) {
-          rows.push(
-            lines[i].split('\t').map(function (c) {
-              return c.trim();
-            })
-          );
+        while (i < lines.length && isTableLine(lines[i]) && !isTableStartMarker(lines[i].trim())) {
+          rows.push(splitTableCells(lines[i]));
           i += 1;
         }
         html += renderTable(rows);
@@ -264,20 +483,92 @@
     return html;
   }
 
+  function pickLatestRow(rows) {
+    if (!Array.isArray(rows) || !rows.length) return null;
+    // Prefer highest id (true publish order); fall back to created_at.
+    var best = rows[0];
+    var bestId = parseInt(best && best.id, 10) || 0;
+    var bestTime = best && best.created_at ? new Date(best.created_at).getTime() : 0;
+    for (var i = 1; i < rows.length; i++) {
+      var row = rows[i];
+      var id = parseInt(row && row.id, 10) || 0;
+      var time = row && row.created_at ? new Date(row.created_at).getTime() : 0;
+      if (id > bestId || (id === bestId && time > bestTime)) {
+        best = row;
+        bestId = id;
+        bestTime = time;
+      }
+    }
+    return best;
+  }
+
   function fetchLatestBlog() {
     var url = apiUrl();
     if (!url) return Promise.reject(new Error('BLOG_API is not configured'));
-    return fetch(url, { method: 'GET', headers: { Accept: 'application/json' } }).then(
-      function (res) {
-        return res.json().then(function (j) {
-          if (!res.ok) {
-            throw new Error((j && j.message) || 'Failed to load blog');
+    // Bust browser/CDN cache so a newly saved post shows immediately.
+    var sep = url.indexOf('?') >= 0 ? '&' : '?';
+    var freshUrl = url + sep + '_=' + Date.now();
+    return fetch(freshUrl, {
+      method: 'GET',
+      headers: { Accept: 'application/json' },
+      cache: 'no-store',
+    }).then(function (res) {
+      return res.json().then(function (j) {
+        if (!res.ok) {
+          throw new Error((j && j.message) || 'Failed to load blog');
+        }
+        var rows = Array.isArray(j) ? j : [];
+        return pickLatestRow(rows);
+      });
+    });
+  }
+
+  /** Pull only table HTML blocks from a raw blog post (for hub previews). */
+  function extractTablesHtml(rawBlog, maxTables) {
+    var parsed = parseBlogText(rawBlog);
+    var lines = parsed.bodyLines || [];
+    var html = '';
+    var found = 0;
+    var limit = maxTables == null ? 2 : maxTables;
+    var i = 0;
+    while (i < lines.length && found < limit) {
+      var trimmed = String(lines[i] || '').trim();
+      if (isTableStartMarker(trimmed)) {
+        var markedRows = [];
+        i += 1;
+        while (i < lines.length) {
+          var blockTrim = String(lines[i] || '').trim();
+          if (isTableEndMarker(blockTrim)) {
+            i += 1;
+            break;
           }
-          var rows = Array.isArray(j) ? j : [];
-          return rows.length ? rows[0] : null;
-        });
+          if (blockTrim) {
+            var cells = splitTableCells(lines[i]);
+            if (cells.length) markedRows.push(cells);
+          }
+          i += 1;
+        }
+        if (markedRows.length) {
+          html += renderTable(markedRows);
+          found += 1;
+        }
+        continue;
       }
-    );
+      if (isTableLine(lines[i])) {
+        var rows = [];
+        while (i < lines.length && isTableLine(lines[i]) && !isTableStartMarker(String(lines[i] || '').trim())) {
+          rows.push(splitTableCells(lines[i]));
+          i += 1;
+        }
+        if (rows.length >= 2) {
+          html += renderTable(rows);
+          found += 1;
+        }
+        continue;
+      }
+      i += 1;
+    }
+    return html;
   }
 
   global.BlogContent = {
@@ -288,5 +579,11 @@
     parseBlogText: parseBlogText,
     renderBodyHtml: renderBodyHtml,
     fetchLatestBlog: fetchLatestBlog,
+    normalizeImgUrl: normalizeImgUrl,
+    resolveBlogImageUrl: resolveBlogImageUrl,
+    renderImagesHtml: renderImagesHtml,
+    renderFirstImageHtml: renderFirstImageHtml,
+    renderRestImagesHtml: renderRestImagesHtml,
+    extractTablesHtml: extractTablesHtml,
   };
 })(window);

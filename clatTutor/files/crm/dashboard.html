@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Shrikhand&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/app.css" />
-  <link rel="stylesheet" href="../css/crm-shell.css?v=20261129blog1" />
+  <link rel="stylesheet" href="../css/crm-shell.css?v=20261202imgmulti2" />
   <link rel="stylesheet" href="../css/enrollment.css?v=20261003pd1" />
   <link rel="stylesheet" href="../css/friendly-popup.css" />
   <script src="../js/site-protection.js" data-protection-mode="app"></script>
@@ -706,7 +706,9 @@
       <div class="crm-batch-modal__head">
         <div>
           <h3 id="crm-blog-modal-title">Blog</h3>
-          <p class="crm-batch-modal__lead">Paste full article (title on line 1, subtitle on line 2, then body). Each Save publishes a new post with today’s date — Blog page always shows the latest.</p>
+          <p class="crm-batch-modal__lead">Paste a <strong>new</strong> article (title on line 1, subtitle on line 2, then body). Each Save publishes a fresh post — Blog page shows only the newest. Use “Load live post” only if you want to edit a copy of what’s currently online.</p>
+          <p class="crm-batch-modal__lead crm-blog-table-hint">For Word tables, wrap them like this (markers are hidden on the site): <code>(Table Start)</code> → paste table rows (keep Tabs between cells) → <code>(Table Ends)</code></p>
+          <p id="crm-blog-live-note" class="crm-blog-live-note" hidden></p>
         </div>
         <button type="button" class="crm-batch-modal__close" data-crm-blog-close aria-label="Close">
           <i class="fa-solid fa-xmark" aria-hidden="true"></i>
@@ -727,6 +729,41 @@
               spellcheck="true"
             ></textarea>
             <p class="crm-blog-char-count" id="crm-blog-char-count" aria-live="polite">0 characters</p>
+          </div>
+          <div class="crm-batch-form__field crm-blog-form__field crm-blog-images">
+            <label for="crm-blog-image-input">Blog images</label>
+            <p class="crm-blog-images__hint">
+              Add many images with <strong>Add another image</strong> (opens file picker again). First batch: choose
+              <strong>Replace</strong> or <strong>Additional</strong>. Click the red <strong>×</strong> on any thumbnail to delete it.
+            </p>
+            <div class="crm-blog-images__row">
+              <input
+                type="file"
+                id="crm-blog-image-input"
+                accept="image/jpeg,image/png,image/webp,image/gif,.jpg,.jpeg,.png,.webp,.gif"
+                multiple
+              />
+              <button type="button" class="crm-blog-images__upload-btn" id="crm-blog-image-upload">
+                <i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i> Upload
+              </button>
+              <button type="button" class="crm-blog-images__add-more" id="crm-blog-image-add-more">
+                <i class="fa-solid fa-plus" aria-hidden="true"></i> Add another image
+              </button>
+            </div>
+            <p id="crm-blog-image-status" class="crm-blog-images__status" aria-live="polite"></p>
+            <div id="crm-blog-image-pending" class="crm-blog-images__pending" hidden>
+              <p class="crm-blog-images__pending-label">Just uploaded — how should these apply?</p>
+              <div id="crm-blog-image-pending-preview" class="crm-blog-images__preview crm-blog-images__preview--pending"></div>
+              <div class="crm-blog-images__actions">
+                <button type="button" class="crm-blog-images__action crm-blog-images__action--replace" id="crm-blog-image-replace">
+                  <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i> Replace this image
+                </button>
+                <button type="button" class="crm-blog-images__action crm-blog-images__action--add" id="crm-blog-image-additional">
+                  <i class="fa-solid fa-plus" aria-hidden="true"></i> Additional image
+                </button>
+              </div>
+            </div>
+            <div id="crm-blog-image-preview" class="crm-blog-images__preview" aria-live="polite"></div>
           </div>
           <button type="submit" class="crm-batch-form__submit" id="crm-blog-submit">
             <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Save
@@ -774,7 +811,7 @@
     </div>
   </div>
 
-  <script src="../js/config.js?v=20261129blog1"></script>
+  <script src="../js/config.js?v=20261202blogimg1"></script>
   <script src="../js/data-store.js"></script>
   <script src="../js/auth.js?v=20261129mail1"></script>
   <script src="../js/crm-branch-scope.js?v=20260726yel1"></script>
@@ -829,7 +866,7 @@
   <script src="../js/crm-dashboard-scholorship.js?v=20261118wa2"></script>
   <script src="../js/crm-dashboard-mock-registrations.js?v=20260917mock1"></script>
   <script src="../js/crm-dashboard-course-fee.js?v=20261012fee1"></script>
-  <script src="../js/crm-dashboard-blog.js?v=20261129blog2"></script>
+  <script src="../js/crm-dashboard-blog.js?v=20261202imgmulti2"></script>
   <script src="../js/crm-dashboard-product-details.js?v=20261003pd1"></script>
   <script src="../js/crm-dashboard-birthdays.js?v=20261003bd2"></script>
   <script src="../js/crm-dashboard-installments.js?v=20260827fees1"></script>
