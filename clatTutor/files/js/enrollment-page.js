@@ -37,6 +37,42 @@
     return escHtml(String(v));
   }
 
+  /** Digits for tel: — 10-digit Indian mobiles get +91. */
+  function telHref(phone) {
+    var raw = phone == null ? '' : String(phone).trim();
+    if (!raw || raw === '—' || raw === '-' || raw === '0' || raw === 'null' || raw === 'undefined') {
+      return '';
+    }
+    var digits = raw.replace(/\D/g, '');
+    if (digits.length === 10) digits = '91' + digits;
+    if (digits.length < 10) return '';
+    return 'tel:+' + digits;
+  }
+
+  /** Phone display + click-to-call icon (tables + detail modal). */
+  function phoneCell(phone) {
+    var display = val(phone);
+    var href = telHref(phone);
+    if (!href) return display;
+    var label = phone == null ? '' : String(phone).trim();
+    return (
+      '<span class="enrollment-phone-cell">' +
+      '<span class="enrollment-phone-cell__num">' +
+      display +
+      '</span>' +
+      '<a class="enrollment-phone-call" href="' +
+      escHtml(href) +
+      '" title="Call ' +
+      escHtml(label) +
+      '" aria-label="Call ' +
+      escHtml(label) +
+      '">' +
+      '<i class="fa-solid fa-phone" aria-hidden="true"></i>' +
+      '</a>' +
+      '</span>'
+    );
+  }
+
   function normalizeDateTs(d) {
     return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
   }
@@ -285,7 +321,7 @@
           val(r.email) +
           '</td>' +
           '<td>' +
-          val(r.phone) +
+          phoneCell(r.phone) +
           '</td>' +
           '<td>' +
           val(r.interested_in) +
@@ -341,7 +377,7 @@
           val(r.name) +
           '</td>' +
           '<td>' +
-          val(r.phone_number) +
+          phoneCell(r.phone_number != null && r.phone_number !== '' ? r.phone_number : r.phone) +
           '</td>' +
           '<td>' +
           val(r.school_name || r.schoolName) +
@@ -469,7 +505,7 @@
           val(r.email) +
           '</td>' +
           '<td>' +
-          val(r.phone) +
+          phoneCell(r.phone) +
           '</td>' +
           '<td>' +
           val(r.interested_in) +
@@ -523,7 +559,7 @@
           val(r.email) +
           '</td>' +
           '<td>' +
-          val(r.phone) +
+          phoneCell(r.phone) +
           '</td>' +
           '<td>' +
           val(r.subject) +
@@ -592,7 +628,7 @@
       '<dl class="enrollment-dl enrollment-dl--modal">' +
       dlRow('Full name', val(r.fullname)) +
       dlRow('Email', val(r.email)) +
-      dlRow('Phone', val(r.phone)) +
+      dlRow('Phone', phoneCell(r.phone)) +
       dlRow('Interested in', val(r.interested_in)) +
       dlRow(
         'Message',
@@ -612,7 +648,10 @@
       '</p>' +
       '<dl class="enrollment-dl enrollment-dl--modal">' +
       dlRow('Name', val(r.name)) +
-      dlRow('Phone', val(r.phone_number)) +
+      dlRow(
+        'Phone',
+        phoneCell(r.phone_number != null && r.phone_number !== '' ? r.phone_number : r.phone)
+      ) +
       dlRow('School name', val(r.school_name || r.schoolName)) +
       dlRow('Branch', val(r.center)) +
       dlRow('Grade', val(r.grade)) +
@@ -640,8 +679,8 @@
       dlRow('Parent name', val(r.parentName)) +
       dlRow('Student email', val(r.student_email)) +
       dlRow('Parent email', val(r.parent_email)) +
-      dlRow('Student phone', val(r.student_PhoneNumber)) +
-      dlRow('Parent phone', val(r.parent_PhoneNumber)) +
+      dlRow('Student phone', phoneCell(r.student_PhoneNumber)) +
+      dlRow('Parent phone', phoneCell(r.parent_PhoneNumber)) +
       dlRow('Student DOB', val(r.student_dob)) +
       dlRow('Address', r.address != null && String(r.address).trim() !== '' ? escHtml(r.address) : '—', true) +
       dlRow('School / college', val(r.school_college)) +
@@ -663,7 +702,7 @@
       '<dl class="enrollment-dl enrollment-dl--modal">' +
       dlRow('Name', val(r.name)) +
       dlRow('Email', val(r.email)) +
-      dlRow('Phone', val(r.phone)) +
+      dlRow('Phone', phoneCell(r.phone)) +
       dlRow('Interested in', val(r.interested_in)) +
       '</dl>'
     );
@@ -679,7 +718,7 @@
       '<dl class="enrollment-dl enrollment-dl--modal">' +
       dlRow('Name', val(r.name)) +
       dlRow('Email', val(r.email)) +
-      dlRow('Phone', val(r.phone)) +
+      dlRow('Phone', phoneCell(r.phone)) +
       dlRow('Subject', val(r.subject)) +
       dlRow(
         'Message',

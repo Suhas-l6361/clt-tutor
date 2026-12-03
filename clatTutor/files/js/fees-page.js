@@ -491,12 +491,15 @@
     var out = [];
     for (var i = 0; i < rows.length; i++) {
       var row = rows[i];
+      var group = row.querySelector('[data-datesel]');
+      if (group) dateselSyncHidden(group);
       var dIn = row.querySelector('.fees-install-date');
       var aIn = row.querySelector('.fees-install-amt');
       var due = dIn && dIn.value ? String(dIn.value).trim() : '';
-      var amt = aIn && aIn.value ? String(aIn.value).trim() : '';
-      if (!due && !amt) continue;
-      out.push({ due_date: due, amount: amt });
+      if (!due && group) due = dateselGetIso(group) || '';
+      var amtRaw = aIn && aIn.value ? String(aIn.value).replace(/,/g, '').trim() : '';
+      if (!due && !amtRaw) continue;
+      out.push({ due_date: due, amount: amtRaw });
     }
     return out.length ? out : null;
   }
@@ -688,7 +691,7 @@
       var aIn = row.querySelector('.fees-payment-amt');
       var date = dIn && dIn.value ? String(dIn.value).trim() : '';
       if (!date && g) date = dateselGetIso(g);
-      var amt = aIn && aIn.value ? String(aIn.value).trim() : '';
+      var amt = aIn && aIn.value ? String(aIn.value).replace(/,/g, '').trim() : '';
       if (!date && !amt) continue;
       var meta = readPaymentRowMeta(row);
       out.push({
@@ -1034,26 +1037,30 @@
 
   /* ------------------------------------------------------------------ *
    * Tally: tuition fee must equal (total paid + all installments).
+   * Amounts are rounded to paise so display/save don't false-mismatch.
    * ------------------------------------------------------------------ */
   function computeTallyState() {
-    var tuition = parseAmount(document.getElementById('fees-base'));
-    var totalPaid = getPaymentTotals().total;
+    var tuition = roundMoney(parseAmount(document.getElementById('fees-base')));
+    var totalPaid = roundMoney(getPaymentTotals().total);
     var installTotal = 0;
     document.querySelectorAll('#fees-installment-tbody tr.fees-install-row').forEach(function (r) {
       var aIn = r.querySelector('.fees-install-amt');
       var v = aIn ? parseFloat(String(aIn.value || '').replace(/,/g, '').trim()) : NaN;
-      if (Number.isFinite(v)) installTotal += v;
+      /* Ignore blank/zero placeholder rows — same rule as settlement. */
+      if (Number.isFinite(v) && v > 0.004) installTotal += v;
     });
-    var accounted = totalPaid + installTotal;
+    installTotal = roundMoney(installTotal);
+    var accounted = roundMoney(totalPaid + installTotal);
+    var diff = roundMoney(accounted - tuition);
     var hasTuition = tuition > 0;
     return {
       tuition: tuition,
       totalPaid: totalPaid,
       installTotal: installTotal,
       accounted: accounted,
-      diff: accounted - tuition,
+      diff: diff,
       hasTuition: hasTuition,
-      matched: hasTuition ? Math.abs(accounted - tuition) < 0.5 : null,
+      matched: hasTuition ? Math.abs(diff) <= 0.5 : null,
     };
   }
 
@@ -3083,6 +3090,14 @@
     function runSave() {
       if (!isFeesFormComplete()) return;
 
+      /* Lock edit id first so a mid-save UI change cannot turn Update into Create. */
+      var editId = feesEditState.id != null ? feesEditState.id : null;
+      var editEmail = feesEditState.email;
+      var isUpdate = editId != null;
+
+      /* Sync payment totals/hidden fields before tally + persist. */
+      recomputePaymentTotals();
+
       var tally = computeTallyState();
       if (tally.hasTuition && tally.matched === false) {
         var overShort =
@@ -3103,7 +3118,6 @@
       }
 
       var prefix = (window.APP_CONFIG && window.APP_CONFIG.STORAGE_PREFIX) || 'edportal_';
-      var isUpdate = feesEditState.id != null;
       var payload = {
         savedAt: new Date().toISOString(),
         data: collectSnapshot(),
@@ -3133,11 +3147,9 @@
           feesLastSavedPrintPayload = savedPayload;
         });
         feesLastSavedPrintPayload = savedPayload;
-        if (isUpdate) {
-          clearFeesEditMode();
-        } else {
-          resetFeesFormForNewReceipt();
-        }
+        /* Always fully reset after create OR update. Leaving the form filled
+           after Update cleared editId, so the next click POSTed a duplicate. */
+        resetFeesFormForNewReceipt();
         applySavedUi();
         schedulePrintOfferModal();
       }
@@ -3157,8 +3169,8 @@
 
         if (isUpdate) {
           var updateBody = collectSnapshot();
-          updateBody.id = feesEditState.id;
-          if (feesEditState.email) updateBody.email = feesEditState.email;
+          updateBody.id = editId;
+          if (editEmail) updateBody.email = editEmail;
           fetch(api, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
@@ -3174,7 +3186,7 @@
                 throw new Error((x.j && x.j.message) || (x.j && x.j.error) || 'HTTP ' + x.res.status);
               }
               payload.savedAt = new Date().toISOString();
-              payload.data = collectSnapshot();
+              payload.data = updateBody;
               if (!persistLocal()) return;
               onSaveSucceeded();
             })

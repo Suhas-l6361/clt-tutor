@@ -4356,6 +4356,157 @@ button.qf-item__paper:focus-visible {
   background: #ffedd5;
 }
 
+/* Attendance missing reminder (Mon–Sun except Tuesday) — docks near top */
+.att-miss {
+  position: fixed;
+  inset: 0;
+  z-index: 10000072;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  padding: 1rem 1.25rem 1.25rem;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.att-miss.is-visible { opacity: 1; }
+.att-miss__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.42);
+  backdrop-filter: blur(5px);
+}
+.att-miss__card {
+  position: relative;
+  width: min(100%, 26.5rem);
+  margin-top: 0.35rem;
+  padding: 1.25rem 1.3rem 1.1rem;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 22px 50px rgba(15, 23, 42, 0.18);
+  transform: translateY(-10px);
+  transition: transform 0.2s ease;
+}
+.att-miss.is-visible .att-miss__card { transform: none; }
+.att-miss__close {
+  position: absolute;
+  top: 0.8rem;
+  right: 0.8rem;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 999px;
+  background: #f4f4f5;
+  color: #3f3f46;
+  cursor: pointer;
+}
+.att-miss__close:hover { background: #e4e4e7; }
+.att-miss__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.75rem;
+  padding: 0.28rem 0.6rem 0.28rem 0.4rem;
+  border-radius: 999px;
+  background: #fff7ed;
+  color: #9a3412;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.att-miss__badge i {
+  display: grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 999px;
+  background: #fb923c;
+  color: #fff;
+  font-size: 0.68rem;
+}
+.att-miss__title {
+  margin: 0;
+  padding-right: 1.5rem;
+  color: #111827;
+  font-size: 1.28rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+.att-miss__lead {
+  margin: 0.55rem 0 0.9rem;
+  color: #64748b;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+.att-miss__days {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+.att-miss__day {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 12px;
+  border: 1px solid #fed7aa;
+  background: #fffbeb;
+  color: #9a3412;
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+.att-miss__day i {
+  color: #ea580c;
+  font-size: 0.85rem;
+}
+.att-miss__actions {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 0.55rem;
+}
+.att-miss__ok,
+.att-miss__open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2.55rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+}
+.att-miss__ok {
+  border: 1px solid #e4e4e7;
+  background: #fff;
+  color: #3f3f46;
+}
+.att-miss__ok:hover { background: #f9fafb; }
+.att-miss__open {
+  border: 1px solid #ca8a04;
+  background: #ffcc00;
+  color: #1c1917;
+}
+.att-miss__open:hover { background: #f5c400; }
+.att-miss__ok:focus-visible,
+.att-miss__open:focus-visible,
+.att-miss__close:focus-visible {
+  outline: 2px solid #ca8a04;
+  outline-offset: 2px;
+}
+@media (max-width: 520px) {
+  .att-miss { padding: 0.65rem; }
+  .att-miss__actions { grid-template-columns: 1fr; }
+  .att-miss__ok { order: 2; }
+}
+
 .fees-backup {
   position: fixed;
   inset: 0;
