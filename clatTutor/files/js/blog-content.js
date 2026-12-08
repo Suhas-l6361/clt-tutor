@@ -499,18 +499,39 @@
     return sortRowsNewestFirst(rows)[0] || null;
   }
 
-  /** Hub feature: newest post that has images; else newest with (Table Start); else newest. */
-  function pickFeaturedRow(rows) {
-    if (!Array.isArray(rows) || !rows.length) return null;
+  /** Newest post that actually has images (used to keep visuals when a text-only Save is newest). */
+  function pickNewestImages(rows) {
     var sorted = sortRowsNewestFirst(rows);
     var i;
     for (i = 0; i < sorted.length; i++) {
-      if (normalizeImgUrl(sorted[i].img_url).length) return sorted[i];
+      var imgs = normalizeImgUrl(sorted[i] && sorted[i].img_url);
+      if (imgs.length) return imgs;
     }
-    for (i = 0; i < sorted.length; i++) {
-      if (/\(\s*table\s*start\s*\)/i.test(String(sorted[i].blog || ''))) return sorted[i];
-    }
-    return sorted[0] || null;
+    return [];
+  }
+
+  /**
+   * Keep article text from the absolute newest post, but if it has no images,
+   * reuse images from the newest older post that still has them.
+   */
+  function withInheritedImages(row, rows) {
+    if (!row) return null;
+    if (normalizeImgUrl(row.img_url).length) return row;
+    var inherited = pickNewestImages(rows);
+    if (!inherited.length) return row;
+    var copy = {};
+    Object.keys(row).forEach(function (k) {
+      copy[k] = row[k];
+    });
+    copy.img_url = inherited.slice();
+    return copy;
+  }
+
+  /**
+   * Hub feature = absolute newest post (same as pickLatestRow), with image inheritance.
+   */
+  function pickFeaturedRow(rows) {
+    return withInheritedImages(pickLatestRow(rows), rows);
   }
 
   function fetchBlogRows() {
@@ -533,7 +554,9 @@
   }
 
   function fetchLatestBlog() {
-    return fetchBlogRows().then(pickLatestRow);
+    return fetchBlogRows().then(function (rows) {
+      return withInheritedImages(pickLatestRow(rows), rows);
+    });
   }
 
   function fetchFeaturedBlog() {

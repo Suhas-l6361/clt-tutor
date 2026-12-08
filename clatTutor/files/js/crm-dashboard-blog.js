@@ -140,6 +140,27 @@
     return best;
   }
 
+  /** Prefer images from newest post that still has them (keep visuals after text-only Save). */
+  function pickNewestImages(rows) {
+    if (!Array.isArray(rows) || !rows.length) return [];
+    var sorted = rows.slice().sort(function (a, b) {
+      return (parseInt(b && b.id, 10) || 0) - (parseInt(a && a.id, 10) || 0);
+    });
+    for (var i = 0; i < sorted.length; i++) {
+      var imgs = normalizeImgList(sorted[i] && sorted[i].img_url);
+      if (imgs.length) return imgs;
+    }
+    return [];
+  }
+
+  function withInheritedImages(row, rows) {
+    if (!row) return null;
+    if (normalizeImgList(row.img_url).length) return row;
+    var inherited = pickNewestImages(rows);
+    if (!inherited.length) return row;
+    return Object.assign({}, row, { img_url: inherited.slice() });
+  }
+
   function fetchLatest() {
     var url = apiUrl();
     if (!url) return Promise.reject(new Error('BLOG_API is not configured'));
@@ -152,7 +173,7 @@
       return res.json().then(function (j) {
         if (!res.ok) throw parseApiError(res, j, 'Failed to load blog');
         var rows = Array.isArray(j) ? j : [];
-        return pickLatestRow(rows);
+        return withInheritedImages(pickLatestRow(rows), rows);
       });
     });
   }
@@ -361,9 +382,21 @@
       if (!stagedImages.length) {
         var empty = document.createElement('p');
         empty.className = 'crm-blog-images__mode';
-        empty.textContent =
-          'No images staged yet — use Upload or Add another image. Click × on a thumbnail to delete it.';
-        previewEl.appendChild(empty);
+        if (previousImages.length) {
+          empty.textContent =
+            'No new images uploaded — Save will keep the ' +
+            previousImages.length +
+            ' live image(s) below. Upload + Replace to change them, or Additional to add more.';
+          previewEl.appendChild(empty);
+          var keepGrid = document.createElement('div');
+          keepGrid.className = 'crm-blog-images__preview';
+          previewEl.appendChild(keepGrid);
+          renderThumbList(keepGrid, previousImages);
+        } else {
+          empty.textContent =
+            'No images staged yet — use Upload or Add another image. Click × on a thumbnail to delete it.';
+          previewEl.appendChild(empty);
+        }
         return;
       }
       var modeNote = document.createElement('p');
@@ -415,7 +448,7 @@
       }
       fetchLatest()
         .then(function (row) {
-          // Remember live images for Additional, but keep this new post's staged list empty.
+          // Remember live images; leave staged empty so Save keeps them unless user uploads.
           previousImages = normalizeImgList(row && row.img_url);
           stagedImages = [];
           modeChosen = false;
@@ -615,6 +648,25 @@
       });
     }
 
+    function resolveImagesForSave() {
+      if (stagedImages.length) {
+        return Promise.resolve({ images: stagedImages.slice(), kept: false });
+      }
+      if (previousImages.length) {
+        return Promise.resolve({ images: previousImages.slice(), kept: true });
+      }
+      // Last resort: re-read live posts so a missed load cannot wipe images.
+      return fetchLatest()
+        .then(function (row) {
+          var imgs = normalizeImgList(row && row.img_url);
+          previousImages = imgs.slice();
+          return { images: imgs, kept: imgs.length > 0 };
+        })
+        .catch(function () {
+          return { images: [], kept: false };
+        });
+    }
+
     if (form) {
       form.addEventListener('submit', function (e) {
         e.preventDefault();
@@ -629,42 +681,44 @@
           showPending(true);
           return;
         }
-        var payload = {
-          blog: text,
-          img_url: stagedImages.slice(),
-          isReplace: imageMode === 'replace',
-          isAdditional: imageMode === 'additional',
-        };
         if (submitBtn) submitBtn.disabled = true;
-        saveBlog(payload)
-          .then(function (res) {
-            var saved = res && res.post ? res.post : null;
-            if (saved) fillForm(saved);
-            else updateCharCount(contentEl, countEl);
-            var when =
-              saved && saved.created_at
-                ? ' · ' +
-                  (function () {
-                    try {
-                      return new Date(saved.created_at).toLocaleDateString('en-IN', {
-                        day: 'numeric',
-                        month: 'short',
-                        year: 'numeric',
-                      });
-                    } catch (_) {
-                      return '';
-                    }
-                  })()
-                : '';
-            popup(
-              'success',
-              (res && res.message ? res.message : 'Blog published') +
-                ' · ' +
-                formatCharCount(text.length) +
-                when +
-                ' · live on Blog page'
-            );
-            close();
+        resolveImagesForSave()
+          .then(function (resolved) {
+            var payload = {
+              blog: text,
+              img_url: resolved.images,
+              isReplace: imageMode === 'replace',
+              isAdditional: imageMode === 'additional' || !!resolved.kept,
+            };
+            return saveBlog(payload).then(function (res) {
+              var saved = res && res.post ? res.post : null;
+              if (saved) fillForm(saved);
+              else updateCharCount(contentEl, countEl);
+              var when =
+                saved && saved.created_at
+                  ? ' · ' +
+                    (function () {
+                      try {
+                        return new Date(saved.created_at).toLocaleDateString('en-IN', {
+                          day: 'numeric',
+                          month: 'short',
+                          year: 'numeric',
+                        });
+                      } catch (_) {
+                        return '';
+                      }
+                    })()
+                  : '';
+              popup(
+                'success',
+                (res && res.message ? res.message : 'Blog published') +
+                  ' · ' +
+                  formatCharCount(text.length) +
+                  when +
+                  ' · live on Blog page'
+              );
+              close();
+            });
           })
           .catch(function (err) {
             handleAuthFailure(err);

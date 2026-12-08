@@ -41,8 +41,10 @@
   function init() {
     var BC = window.BlogContent;
     if (!BC) return;
+    // Always show the absolute newest CRM post. Image inheritance (if newest has none)
+    // is handled inside fetchLatestBlog / fetchFeaturedBlog — never hide new text.
     var loadBlog =
-      typeof BC.fetchFeaturedBlog === 'function' ? BC.fetchFeaturedBlog : BC.fetchLatestBlog;
+      typeof BC.fetchLatestBlog === 'function' ? BC.fetchLatestBlog : BC.fetchFeaturedBlog;
     if (typeof loadBlog !== 'function') return;
 
     var card = document.getElementById('blog-hero-card');
@@ -51,7 +53,6 @@
     var tableBox = document.getElementById('blog-live-table');
     if (!card) return;
 
-    // Featured = newest CRM post that has images (and its tables). Falls back to latest.
     loadBlog()
       .then(function (row) {
         if (!row || !row.blog) return;
