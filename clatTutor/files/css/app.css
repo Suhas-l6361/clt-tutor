@@ -1719,6 +1719,106 @@ textarea {
   border: 0;
 }
 
+.branch-card__embed--local {
+  background: #111827;
+}
+
+.branch-card__poster {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background: #111827;
+}
+
+.branch-card__video {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background: #111827;
+  opacity: 0;
+}
+
+.branch-card__embed--local:not(.is-playing) .branch-card__video {
+  pointer-events: none;
+}
+
+.branch-card__embed--local.is-playing .branch-card__poster {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.branch-card__embed--local.is-playing .branch-card__video {
+  z-index: 1;
+  opacity: 1;
+  object-fit: contain;
+  background: #000;
+}
+
+.branch-card__play {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  background:
+    linear-gradient(180deg, rgba(15, 23, 42, 0.15) 0%, rgba(15, 23, 42, 0.45) 100%);
+  transition: background 0.2s ease, opacity 0.2s ease;
+}
+
+.branch-card__play:hover,
+.branch-card__play:focus-visible {
+  background:
+    linear-gradient(180deg, rgba(15, 23, 42, 0.08) 0%, rgba(15, 23, 42, 0.52) 100%);
+}
+
+.branch-card__play:focus-visible {
+  outline: 2px solid #ffcc00;
+  outline-offset: -3px;
+}
+
+.branch-card__play-icon {
+  width: 3.35rem;
+  height: 3.35rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 204, 0, 0.96);
+  color: #111827;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.branch-card__play-icon i {
+  font-size: 1.05rem;
+  margin-left: 0.12rem;
+}
+
+.branch-card__play:hover .branch-card__play-icon,
+.branch-card__play:focus-visible .branch-card__play-icon {
+  transform: scale(1.06);
+  background: #ffd84a;
+}
+
+.branch-card__embed--local.is-playing .branch-card__play {
+  opacity: 0;
+  pointer-events: none;
+}
+
 .branch-card__embed--map {
   display: flex;
   align-items: center;

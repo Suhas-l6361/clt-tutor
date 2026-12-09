@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Poppins:wght@400;500;600;700&family=Shrikhand&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/app.css?v=20261023g4.9" />
+  <link rel="stylesheet" href="css/app.css?v=20261209wfvid2" />
   <link rel="stylesheet" href="css/header-nav.css" />
   <link rel="stylesheet" href="css/index.css?v=20261202logo2" />
   <link rel="stylesheet" href="css/scholarship.css?v=20261116schol2" />
@@ -77,6 +77,7 @@
   </script>
   <script src="js/site-protection.js" data-protection-mode="public" defer></script>
   <script src="js/branch-home.js" defer></script>
+  <script src="js/branch-local-video.js?v=20261209wfvid2" defer></script>
   <script src="js/hero-testimonials-carousel.js" defer></script>
   <script src="js/home-slider.js?v=20260917banner34" defer></script>
 </head>
@@ -929,18 +930,35 @@
         </article>
 
         <article class="branch-card">
-          <a
-            class="branch-card__embed branch-card__embed--map"
-            href="https://maps.app.goo.gl/mBpdcuKJh9aZGgHd6"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Open CLATutor Whitefield on Google Maps"
-          >
-            <span class="branch-card__map-panel">
-              <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i>
-              <span>Get directions</span>
-            </span>
-          </a>
+          <!-- Local video: videos/whitefield clatutor.mp4 · thumbnail: image/whitefield_thumbnail.jpg -->
+          <div class="branch-card__embed branch-card__embed--local" data-branch-video>
+            <img
+              class="branch-card__poster"
+              src="image/whitefield_thumbnail.jpg"
+              alt="CLATutor Whitefield branch"
+              width="640"
+              height="360"
+              loading="lazy"
+              decoding="async"
+            />
+            <video
+              class="branch-card__video"
+              preload="none"
+              playsinline
+              controls
+              controlslist="nodownload"
+              poster="image/whitefield_thumbnail.jpg"
+              title="CLATutor Whitefield branch video"
+            >
+              <source src="videos/whitefield%20clatutor.mp4" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+            <button type="button" class="branch-card__play" aria-label="Play CLATutor Whitefield branch video">
+              <span class="branch-card__play-icon" aria-hidden="true">
+                <i class="fa-solid fa-play"></i>
+              </span>
+            </button>
+          </div>
           <div class="branch-card__body">
             <h3 class="branch-card__title">Whitefield</h3>
             <p class="branch-card__line">CLATutor Shubhta Towers, Site No. 10, Prashant Layout ITPL, 4th Floor, Whitefield Main Rd, Bengaluru, Karnataka 560066</p>
