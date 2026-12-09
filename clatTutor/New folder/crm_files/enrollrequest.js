@@ -1,4 +1,6 @@
 import { pool } from './db.js';
+import AWS from 'aws-sdk';
+import { keysFromImageField, deleteS3Objects } from './s3-delete-helper.js';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -9,6 +11,11 @@ const corsHeaders = {
 };
 
 const TABLE_NAME = 'enroll_request';
+const ENROLL_IMAGE_BUCKET = 'enrollment-image-clatutor';
+const s3 = new AWS.S3();
+
+const ENROLL_SELECT_COLS =
+  'id, target_year, course, student_name, parentName, student_email, parent_email, student_PhoneNumber, parent_PhoneNumber, student_dob, address, school_college, stream, source_of_info, parent_profession, caste, photo_url, isResponded, response_message, created_at';
 
 const cleanParam = (param) => {
   if (param === undefined || param === null) return null;
@@ -23,6 +30,13 @@ const toBoolOrNull = (value) => {
   if (v === 'true' || v === '1' || v === 'yes') return true;
   if (v === 'false' || v === '0' || v === 'no') return false;
   return null;
+};
+
+const trimVarchar50 = (value) => {
+  if (value === undefined || value === null) return null;
+  const s = String(value).trim();
+  if (!s) return null;
+  return s.slice(0, 50);
 };
 
 const trimResponseMessage = (value) => {
@@ -49,6 +63,9 @@ const ensureSchema = async (connection) => {
       school_college VARCHAR(100),
       stream VARCHAR(50),
       source_of_info VARCHAR(50),
+      parent_profession VARCHAR(50),
+      caste VARCHAR(50),
+      photo_url VARCHAR(1000),
       isResponded BOOL DEFAULT FALSE,
       response_message VARCHAR(100),
       created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
@@ -71,6 +88,161 @@ const ensureSchema = async (connection) => {
   };
   await ensureColumn('isResponded', 'isResponded BOOL DEFAULT FALSE');
   await ensureColumn('response_message', 'response_message VARCHAR(100)');
+  await ensureColumn('photo_url', 'photo_url VARCHAR(1000)');
+  await ensureColumn('parent_profession', 'parent_profession VARCHAR(50)');
+  await ensureColumn('caste', 'caste VARCHAR(50)');
+};
+
+const publicPhotoUrl = (keyOrUrl) => {
+  if (keyOrUrl == null) return null;
+  const k = String(keyOrUrl).trim();
+  if (!k) return null;
+  if (k.startsWith('http://') || k.startsWith('https://')) return k;
+  return `https://${ENROLL_IMAGE_BUCKET}.s3.amazonaws.com/${k}`;
+};
+
+const normalizeBase64Payload = (input) => {
+  if (!input || typeof input !== 'string') return null;
+  const trimmed = input.trim();
+  if (!trimmed) return null;
+  const commaIndex = trimmed.indexOf(',');
+  return commaIndex >= 0 ? trimmed.slice(commaIndex + 1) : trimmed;
+};
+
+const firstNonEmpty = (...vals) => {
+  for (const v of vals) {
+    if (v == null) continue;
+    const s = String(v).trim();
+    if (s) return s;
+  }
+  return '';
+};
+
+const uploadImageToS3IfProvided = async (data) => {
+  const imgBase64 = firstNonEmpty(data?.photo_base64, data?.img_base64);
+  const imgFileName = firstNonEmpty(data?.photo_file_name, data?.img_file_name);
+  const imgFileType = firstNonEmpty(data?.photo_file_type, data?.img_file_type);
+
+  if (!imgBase64) return null;
+
+  if (!imgFileName || !imgFileType) {
+    throw new Error('file name and file type are required when a photo is provided');
+  }
+
+  const base64Data = normalizeBase64Payload(imgBase64);
+  if (!base64Data) {
+    throw new Error('photo base64 is empty or invalid');
+  }
+
+  const fileBuffer = Buffer.from(base64Data, 'base64');
+  if (!fileBuffer || fileBuffer.length === 0) {
+    throw new Error('Unable to decode photo base64');
+  }
+
+  await s3
+    .putObject({
+      Bucket: ENROLL_IMAGE_BUCKET,
+      Key: imgFileName,
+      Body: fileBuffer,
+      ContentType: imgFileType,
+    })
+    .promise();
+
+  return imgFileName;
+};
+
+const resolvePhotoUrlFromBody = async (data) => {
+  const uploadedKey = await uploadImageToS3IfProvided(data);
+  if (uploadedKey) return publicPhotoUrl(uploadedKey);
+  if (data?.photo_url !== undefined) {
+    const raw = data.photo_url == null ? '' : String(data.photo_url).trim();
+    return raw ? publicPhotoUrl(raw) : null;
+  }
+  return undefined;
+};
+
+const generateUploadUrl = async (body) => {
+  try {
+    const data = typeof body === 'string' ? JSON.parse(body) : body;
+    const fileName = data?.fileName ? String(data.fileName).trim() : '';
+    const fileType = data?.fileType ? String(data.fileType).trim() : '';
+
+    if (!fileName || !fileType) {
+      return {
+        statusCode: 400,
+        headers: corsHeaders,
+        body: JSON.stringify({ message: 'fileName and fileType are required' }),
+      };
+    }
+
+    const uploadUrl = await s3.getSignedUrlPromise('putObject', {
+      Bucket: ENROLL_IMAGE_BUCKET,
+      Key: fileName,
+      Expires: 300,
+      ContentType: fileType,
+    });
+
+    const fileUrl = `https://${ENROLL_IMAGE_BUCKET}.s3.amazonaws.com/${fileName}`;
+
+    return {
+      statusCode: 200,
+      headers: corsHeaders,
+      body: JSON.stringify({
+        uploadUrl,
+        key: fileName,
+        fileUrl,
+        bucket: ENROLL_IMAGE_BUCKET,
+      }),
+    };
+  } catch (error) {
+    return {
+      statusCode: 500,
+      headers: corsHeaders,
+      body: JSON.stringify({ message: 'Failed to generate upload URL', error: error.message }),
+    };
+  }
+};
+
+const generateDownloadUrl = async (queryStringParameters) => {
+  try {
+    const key = queryStringParameters?.key ? String(queryStringParameters.key).trim() : '';
+    const filename = queryStringParameters?.filename ? String(queryStringParameters.filename).trim() : '';
+
+    if (!key) {
+      return {
+        statusCode: 400,
+        headers: corsHeaders,
+        body: JSON.stringify({ message: 'key is required' }),
+      };
+    }
+
+    const inline =
+      queryStringParameters?.inline === '1' || queryStringParameters?.inline === 'true';
+    const dispositionType = inline ? 'inline' : 'attachment';
+    const downloadUrl = await s3.getSignedUrlPromise('getObject', {
+      Bucket: ENROLL_IMAGE_BUCKET,
+      Key: key,
+      Expires: 300,
+      ResponseContentDisposition: `${dispositionType}; filename="${filename || key}"`,
+    });
+
+    return {
+      statusCode: 200,
+      headers: corsHeaders,
+      body: JSON.stringify({
+        downloadUrl,
+        key,
+        filename: filename || key,
+        bucket: ENROLL_IMAGE_BUCKET,
+      }),
+    };
+  } catch (error) {
+    return {
+      statusCode: 500,
+      headers: corsHeaders,
+      body: JSON.stringify({ message: 'Failed to generate download URL', error: error.message }),
+    };
+  }
 };
 
 const getEnrollRequests = async (queryStringParameters) => {
@@ -86,7 +258,7 @@ const getEnrollRequests = async (queryStringParameters) => {
     const targetYear = params.target_year != null ? cleanParam(params.target_year) : null;
     const course = params.course != null ? cleanParam(params.course) : null;
 
-    let query = `SELECT id, target_year, course, student_name, parentName, student_email, parent_email, student_PhoneNumber, parent_PhoneNumber, student_dob, address, school_college, stream, source_of_info, isResponded, response_message, created_at FROM ${TABLE_NAME} WHERE 1=1`;
+    let query = `SELECT ${ENROLL_SELECT_COLS} FROM ${TABLE_NAME} WHERE 1=1`;
     const queryParams = [];
 
     if (id) {
@@ -157,11 +329,14 @@ const createEnrollRequest = async (body) => {
     }
 
     const studentDob = data.student_dob != null ? String(data.student_dob).trim() : null;
+    const parentProfession = trimVarchar50(data.parent_profession);
+    const caste = trimVarchar50(data.caste);
+    const photoUrl = (await resolvePhotoUrlFromBody(data)) || null;
 
     connection = await pool.getConnection();
     await ensureSchema(connection);
     const [result] = await connection.execute(
-      `INSERT INTO ${TABLE_NAME} (target_year, course, student_name, parentName, student_email, parent_email, student_PhoneNumber, parent_PhoneNumber, student_dob, address, school_college, stream, source_of_info, isResponded) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      `INSERT INTO ${TABLE_NAME} (target_year, course, student_name, parentName, student_email, parent_email, student_PhoneNumber, parent_PhoneNumber, student_dob, address, school_college, stream, source_of_info, parent_profession, caste, photo_url, isResponded) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         targetYear,
         course,
@@ -176,11 +351,22 @@ const createEnrollRequest = async (body) => {
         data.school_college != null ? String(data.school_college).trim() : null,
         data.stream != null ? String(data.stream).trim() : null,
         data.source_of_info != null ? String(data.source_of_info).trim() : null,
+        parentProfession,
+        caste,
+        photoUrl,
         false,
       ],
     );
 
-    return { statusCode: 201, headers: corsHeaders, body: JSON.stringify({ message: 'Enroll request created successfully', id: result.insertId }) };
+    return {
+      statusCode: 201,
+      headers: corsHeaders,
+      body: JSON.stringify({
+        message: 'Enroll request created successfully',
+        id: result.insertId,
+        photo_url: photoUrl,
+      }),
+    };
   } catch (error) {
     console.error('Error in createEnrollRequest:', error);
     return { statusCode: 500, headers: corsHeaders, body: JSON.stringify({ message: 'Internal Server Error', error: error.message }) };
@@ -203,6 +389,8 @@ const updateEnrollRequest = async (body) => {
     if (id == null || Number.isNaN(id)) {
       return { statusCode: 400, headers: corsHeaders, body: JSON.stringify({ message: 'id is required' }) };
     }
+
+    const photoUrl = await resolvePhotoUrlFromBody(data);
 
     connection = await pool.getConnection();
     await ensureSchema(connection);
@@ -234,10 +422,16 @@ const updateEnrollRequest = async (body) => {
     if (data.school_college !== undefined) { updateFields.push('school_college = ?'); updateParams.push((data.school_college == null ? null : String(data.school_college).trim()) || null); }
     if (data.stream !== undefined) { updateFields.push('stream = ?'); updateParams.push((data.stream == null ? null : String(data.stream).trim()) || null); }
     if (data.source_of_info !== undefined) { updateFields.push('source_of_info = ?'); updateParams.push((data.source_of_info == null ? null : String(data.source_of_info).trim()) || null); }
+    if (data.parent_profession !== undefined) { updateFields.push('parent_profession = ?'); updateParams.push(trimVarchar50(data.parent_profession)); }
+    if (data.caste !== undefined) { updateFields.push('caste = ?'); updateParams.push(trimVarchar50(data.caste)); }
     if (data.isResponded !== undefined) { updateFields.push('isResponded = ?'); updateParams.push(toBoolOrNull(data.isResponded)); }
     if (data.response_message !== undefined) {
       updateFields.push('response_message = ?');
       updateParams.push(trimResponseMessage(data.response_message));
+    }
+    if (photoUrl !== undefined) {
+      updateFields.push('photo_url = ?');
+      updateParams.push(photoUrl);
     }
 
     if (!updateFields.length) {
@@ -246,7 +440,7 @@ const updateEnrollRequest = async (body) => {
 
     updateParams.push(id);
     await connection.execute(`UPDATE ${TABLE_NAME} SET ${updateFields.join(', ')} WHERE id = ?`, updateParams);
-    return { statusCode: 200, headers: corsHeaders, body: JSON.stringify({ message: 'Enroll request updated successfully' }) };
+    return { statusCode: 200, headers: corsHeaders, body: JSON.stringify({ message: 'Enroll request updated successfully', photo_url: photoUrl !== undefined ? photoUrl : undefined }) };
   } catch (error) {
     console.error('Error in updateEnrollRequest:', error);
     return { statusCode: 500, headers: corsHeaders, body: JSON.stringify({ message: 'Internal Server Error', error: error.message }) };
@@ -279,6 +473,17 @@ const deleteEnrollRequest = async (body) => {
     connection = await pool.getConnection();
     await ensureSchema(connection);
     const placeholders = ids.map(() => '?').join(', ');
+    const [rows] = await connection.execute(
+      `SELECT id, photo_url FROM ${TABLE_NAME} WHERE id IN (${placeholders})`,
+      ids,
+    );
+    if (!rows.length) {
+      return { statusCode: 404, headers: corsHeaders, body: JSON.stringify({ message: 'No record(s) found to delete' }) };
+    }
+
+    const s3Keys = rows.flatMap((r) => keysFromImageField(r.photo_url));
+    await deleteS3Objects(s3, ENROLL_IMAGE_BUCKET, s3Keys);
+
     const [result] = await connection.execute(`DELETE FROM ${TABLE_NAME} WHERE id IN (${placeholders})`, ids);
 
     if (!result.affectedRows) {
@@ -313,6 +518,14 @@ export const handler = async (event) => {
   }
 
   try {
+    if (httpMethod === 'GET' && queryStringParameters?.action === 'get_download_url') {
+      return await generateDownloadUrl(queryStringParameters);
+    }
+
+    if (httpMethod === 'POST' && parsedBody?.action === 'get_upload_url') {
+      return await generateUploadUrl(parsedBody);
+    }
+
     switch (httpMethod) {
       case 'GET':
         return await getEnrollRequests(queryStringParameters);

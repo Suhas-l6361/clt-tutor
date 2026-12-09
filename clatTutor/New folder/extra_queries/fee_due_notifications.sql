@@ -1,0 +1,23 @@
+CREATE TABLE IF NOT EXISTS fee_due_notifications (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  student_id VARCHAR(80) NOT NULL,
+  student_name VARCHAR(100),
+  recipient_email VARCHAR(255),
+  branch VARCHAR(50),
+  batch VARCHAR(50),
+  due_date DATE NOT NULL,
+  kind VARCHAR(20) NOT NULL,
+  installment_number INT,
+  installment_amount VARCHAR(50),
+  balance VARCHAR(50),
+  status VARCHAR(20) NOT NULL DEFAULT 'pending',
+  ses_message_id VARCHAR(255),
+  attempts INT NOT NULL DEFAULT 0,
+  error_message TEXT,
+  sent_at DATETIME,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY uniq_fee_due_email (student_id, due_date, kind),
+  KEY idx_fee_due_status (status),
+  KEY idx_fee_due_student (student_id)
+);

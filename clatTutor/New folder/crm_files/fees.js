@@ -80,6 +80,10 @@ const ensureSchema = async (connection) => {
       installment_plan JSON,
       payment_history JSON,
       added_by VARCHAR(100),
+      request_delete BOOL DEFAULT FALSE,
+      reasonDeleted VARCHAR(50),
+      deleteFeebackBy VARCHAR(50),
+      requestDeleteAt DATETIME NULL,
       created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     )
   `);
@@ -87,19 +91,27 @@ const ensureSchema = async (connection) => {
   /* Older tables won't have payment_history — add it in place so a full history
      of payments is stored (updating a receipt no longer erases the last one). */
   await ensureColumnExists(connection, 'payment_history', 'JSON NULL');
+  await ensureColumnExists(connection, 'request_delete', 'BOOL DEFAULT FALSE');
+  await ensureColumnExists(connection, 'reasonDeleted', 'VARCHAR(50) NULL');
+  await ensureColumnExists(connection, 'deleteFeebackBy', 'VARCHAR(50) NULL');
+  await ensureColumnExists(connection, 'requestDeleteAt', 'DATETIME NULL');
 };
 
 const SELECT_LIST = `
   id, receipt_id, receipt_date, student_id, name, email, phone, dob, batch, branch, address,
   payement_mode, payment_date, amount_paid, cheque_no, DraweeBank, bank_branch,
   transation_id, bank, cardNum, network, upiTransation_id, paymentDetails, amount_in_words,
-  tution_fess, amount_in_words_total, installment_plan, payment_history, added_by, created_at
+  tution_fess, amount_in_words_total, installment_plan, payment_history, added_by,
+  request_delete, reasonDeleted, deleteFeebackBy, requestDeleteAt, created_at
 `.replace(/\s+/g, ' ').trim();
 
 const toStr = (v) => {
   if (v === undefined || v === null) return null;
   const s = String(v).trim();
-  return s === '' ? null : s;
+  if (!s || s === '—' || s === '-' || s === '–' || s.toLowerCase() === 'null' || s.toLowerCase() === 'undefined') {
+    return null;
+  }
+  return s;
 };
 
 const toBigIntOrNull = (v) => {
@@ -165,7 +177,12 @@ const parsePaymentHistory = (v) => {
     const amtRaw = it.amount ?? it.amt;
     const bi = amtRaw != null && String(amtRaw).trim() !== '' ? toBigIntOrNull(amtRaw) : null;
     if (!date && bi == null) continue;
-    rows.push({ date, amount: bi != null ? bi.toString() : null });
+    const mode = toStr(it.mode ?? it.payment_mode ?? it.paymentMode) || null;
+    let details = null;
+    if (it.details && typeof it.details === 'object') {
+      details = it.details;
+    }
+    rows.push({ date, amount: bi != null ? bi.toString() : null, mode, details });
   }
   return rows.length ? rows : null;
 };
@@ -393,6 +410,13 @@ const getFees = async (queryStringParameters) => {
           /* keep string */
         }
       }
+      if (row.request_delete != null && typeof row.request_delete === 'object' && row.request_delete.length) {
+        row.request_delete = Number(row.request_delete[0]) === 1;
+      } else if (row.request_delete === 1 || row.request_delete === '1') {
+        row.request_delete = true;
+      } else if (row.request_delete === 0 || row.request_delete === '0') {
+        row.request_delete = false;
+      }
       return row;
     });
     return { statusCode: 200, headers: corsHeaders, body: JSON.stringify(parsed) };
@@ -574,6 +598,64 @@ const updateFee = async (body) => {
   }
 };
 
+const clip50 = (value) => {
+  const text = toStr(value);
+  if (!text) return null;
+  return text.slice(0, 50);
+};
+
+/** Staff request only. Does not delete the receipt or change any other column. */
+const requestDeleteFee = async (body) => {
+  let connection;
+  try {
+    const data = typeof body === 'string' ? JSON.parse(body) : body;
+    if (!data || typeof data !== 'object') {
+      return { statusCode: 400, headers: corsHeaders, body: JSON.stringify({ message: 'Invalid request body' }) };
+    }
+    const id = parseInt(data.id, 10);
+    if (!Number.isFinite(id)) {
+      return { statusCode: 400, headers: corsHeaders, body: JSON.stringify({ message: 'Provide the fee id to request delete' }) };
+    }
+    const reasonDeleted = clip50(data.reasonDeleted ?? data.reason);
+    const deleteFeebackBy = clip50(data.deleteFeebackBy ?? data.email);
+    if (!reasonDeleted) {
+      return { statusCode: 400, headers: corsHeaders, body: JSON.stringify({ message: 'Please enter a reason for delete' }) };
+    }
+    if (!deleteFeebackBy) {
+      return { statusCode: 400, headers: corsHeaders, body: JSON.stringify({ message: 'Could not tell who requested this delete' }) };
+    }
+
+    connection = await pool.getConnection();
+    await ensureSchema(connection);
+    const [existing] = await connection.execute(`SELECT id FROM ${TABLE_NAME} WHERE id = ? LIMIT 1`, [id]);
+    if (!existing.length) {
+      return { statusCode: 404, headers: corsHeaders, body: JSON.stringify({ message: 'Fee receipt not found' }) };
+    }
+    await connection.execute(
+      `UPDATE ${TABLE_NAME} SET request_delete = ?, reasonDeleted = ?, deleteFeebackBy = ?, requestDeleteAt = CURRENT_TIMESTAMP WHERE id = ?`,
+      [1, reasonDeleted, deleteFeebackBy, id],
+    );
+    return {
+      statusCode: 200,
+      headers: corsHeaders,
+      body: JSON.stringify({
+        message: 'Delete request saved',
+        id,
+        request_delete: true,
+        reasonDeleted,
+        deleteFeebackBy,
+      }),
+    };
+  } catch (error) {
+    console.error('Error in requestDeleteFee:', error);
+    return { statusCode: 500, headers: corsHeaders, body: JSON.stringify({ message: 'Internal Server Error', error: error.message }) };
+  } finally {
+    if (connection) {
+      try { connection.release(); } catch (_) {}
+    }
+  }
+};
+
 const deleteFee = async (body) => {
   let connection;
   try {
@@ -636,6 +718,9 @@ export const handler = async (event) => {
       case 'POST':
         return await createFee(parsedBody || body);
       case 'PUT':
+        if (parsedBody && parsedBody.action === 'request_delete') {
+          return await requestDeleteFee(parsedBody);
+        }
         return await updateFee(parsedBody || body);
       case 'DELETE':
         return await deleteFee(parsedBody || body);

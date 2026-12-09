@@ -77,6 +77,46 @@ provider:
       Resource:
         - arn:aws:s3:::clat-tutor-notes
         - arn:aws:s3:::clat-tutor-notes/*
+    - Effect: Allow
+      Action:
+        - s3:PutObject
+        - s3:GetObject
+        - s3:DeleteObject
+        - s3:ListBucket
+        - s3:HeadObject
+      Resource:
+        - arn:aws:s3:::clatutor-mocktest
+        - arn:aws:s3:::clatutor-mocktest/*
+    - Effect: Allow
+      Action:
+        - s3:PutObject
+        - s3:GetObject
+        - s3:DeleteObject
+        - s3:ListBucket
+        - s3:HeadObject
+      Resource:
+        - arn:aws:s3:::clatutor-omr
+        - arn:aws:s3:::clatutor-omr/*
+    - Effect: Allow
+      Action:
+        - s3:PutObject
+        - s3:GetObject
+        - s3:DeleteObject
+        - s3:ListBucket
+        - s3:HeadObject
+      Resource:
+        - arn:aws:s3:::clatutor-solution
+        - arn:aws:s3:::clatutor-solution/*
+    - Effect: Allow
+      Action:
+        - s3:PutObject
+        - s3:GetObject
+        - s3:DeleteObject
+        - s3:ListBucket
+        - s3:HeadObject
+      Resource:
+        - arn:aws:s3:::clatutor-student-omr
+        - arn:aws:s3:::clatutor-student-omr/*
 
 functions:
 
@@ -90,6 +130,7 @@ functions:
         - '!currentAffairs.js'
         - '!notes.js'
         - '!student_achieve.js'
+        - '!mockTest.js'
     events:
       - http:
           path: student_general_info
@@ -177,6 +218,20 @@ functions:
     events:
       - http:
           path: notes
+          method: ANY
+          cors:
+            origin: '*'
+            headers:
+              - Content-Type
+              - Authorization
+              - X-Requested-With
+            allowCredentials: false
+
+  mockTest:
+    handler: mockTest.handler
+    events:
+      - http:
+          path: mockTest
           method: ANY
           cors:
             origin: '*'

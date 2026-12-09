@@ -1,4 +1,6 @@
 service: extra-quries
+frameworkVersion: '3'
+useDotenv: true
 
 provider:
   name: aws
@@ -10,7 +12,18 @@ provider:
   deploymentBucket:
     maxPreviousDeploymentArtifacts: 1
   environment:
-    JWT_SECRET: ${env:JWT_SECRET, ''}
+    JWT_SECRET: ${env:JWT_SECRET}
+    DB_HOST: ${env:DB_HOST}
+    DB_PORT: ${env:DB_PORT, '3306'}
+    DB_USER: ${env:DB_USER}
+    DB_PASSWORD: ${env:DB_PASSWORD}
+    DB_NAME: ${env:DB_NAME}
+    ATTENDANCE_FROM_EMAIL: ${env:ATTENDANCE_FROM_EMAIL, 'info@clatutor.com'}
+    PAYMENT_SCREENSHOT_REGION: ${env:PAYMENT_SCREENSHOT_REGION, 'us-east-1'}
+    ATTENDANCE_EMAIL_QUEUE_URL:
+      Ref: AttendanceEmailQueue
+    FEE_DUE_EMAIL_QUEUE_URL:
+      Ref: FeeDueEmailQueue
   iamRoleStatements:
     - Effect: Allow
       Action:
@@ -19,6 +32,49 @@ provider:
         - logs:CreateLogStream
         - logs:PutLogEvents
       Resource: "*"
+    - Effect: Allow
+      Action:
+        - sqs:SendMessage
+        - sqs:ReceiveMessage
+        - sqs:DeleteMessage
+        - sqs:GetQueueAttributes
+      Resource:
+        - Fn::GetAtt:
+            - AttendanceEmailQueue
+            - Arn
+        - Fn::GetAtt:
+            - FeeDueEmailQueue
+            - Arn
+    - Effect: Allow
+      Action:
+        - ses:SendEmail
+        - ses:SendRawEmail
+      Resource:
+        - arn:aws:ses:us-east-1:${aws:accountId}:identity/clatutor.com
+        - arn:aws:ses:us-east-1:${aws:accountId}:configuration-set/my-first-configuration-set
+    - Effect: Allow
+      Action:
+        - s3:PutObject
+        - s3:GetObject
+        - s3:DeleteObject
+        - s3:ListBucket
+        - s3:HeadObject
+        - s3:PutBucketCors
+        - s3:GetBucketCors
+      Resource:
+        - arn:aws:s3:::clatutor-payment-screenshot
+        - arn:aws:s3:::clatutor-payment-screenshot/*
+        - arn:aws:s3:::dam-clatutor
+        - arn:aws:s3:::dam-clatutor/*
+        - arn:aws:s3:::blog-image-clatutor
+        - arn:aws:s3:::blog-image-clatutor/*
+        # Optional live-site mirror (set BLOG_SITE_BUCKET in .env to the www hosting bucket)
+        - arn:aws:s3:::${env:BLOG_SITE_BUCKET, 'blog-image-clatutor'}
+        - arn:aws:s3:::${env:BLOG_SITE_BUCKET, 'blog-image-clatutor'}/*
+        - arn:aws:s3:::clututor-onlinetest-queations
+        - arn:aws:s3:::clututor-onlinetest-queations/*
+        - arn:aws:s3:::clututor-onlinetest-keyanswer
+        - arn:aws:s3:::clututor-onlinetest-keyanswer/*
 
 functions:
   demoClass:
@@ -65,6 +121,9 @@ functions:
 
   julyWorkshop:
     handler: julyWorkshop.handler
+    environment:
+      PAYMENT_SCREENSHOT_REGION: ${env:PAYMENT_SCREENSHOT_REGION, 'us-east-1'}
+      JULY_WORKSHOP_BUILD: '20260730us1'
     events:
       - http:
           path: julyWorkshop
@@ -77,8 +136,440 @@ functions:
               - X-Requested-With
             allowCredentials: false
 
+  leads:
+    handler: leads.handler
+    events:
+      - http:
+          path: leads
+          method: ANY
+          cors:
+            origin: '*'
+            headers:
+              - Content-Type
+              - Authorization
+              - X-Requested-With
+            allowCredentials: false
+
+  batches:
+    handler: batches.handler
+    events:
+      - http:
+          path: batches
+          method: ANY
+          cors:
+            origin: '*'
+            headers:
+              - Content-Type
+              - Authorization
+              - X-Requested-With
+            allowCredentials: false
+
+  queationFeedback:
+    handler: queationFeedback.handler
+    events:
+      - http:
+          path: queationFeedback
+          method: ANY
+          cors:
+            origin: '*'
+            headers:
+              - Content-Type
+              - Authorization
+              - X-Requested-With
+            allowCredentials: false
+
+  coursesFee:
+    handler: coursesFee.handler
+    events:
+      - http:
+          path: coursesFee
+          method: ANY
+          cors:
+            origin: '*'
+            headers:
+              - Content-Type
+              - Authorization
+              - X-Requested-With
+            allowCredentials: false
+
+  mockRegSep:
+    handler: mock_reg-sep.handler
+    events:
+      - http:
+          path: mockRegSep
+          method: ANY
+          cors:
+            origin: '*'
+            headers:
+              - Content-Type
+              - Authorization
+              - X-Requested-With
+            allowCredentials: false
+
+  assignStudent:
+    handler: assignStudent.handler
+    events:
+      - http:
+          path: assignStudent
+          method: ANY
+          cors:
+            origin: '*'
+            headers:
+              - Content-Type
+              - Authorization
+              - X-Requested-With
+            allowCredentials: false
+
+  scheduleClass:
+    handler: scheduleClass.handler
+    events:
+      - http:
+          path: scheduleClass
+          method: ANY
+          cors:
+            origin: '*'
+            headers:
+              - Content-Type
+              - Authorization
+              - X-Requested-With
+            allowCredentials: false
+
+  parentCredentials:
+    handler: parentCredentials.handler
+    events:
+      - http:
+          path: parentCredentials
+          method: ANY
+          cors:
+            origin: '*'
+            headers:
+              - Content-Type
+              - Authorization
+              - X-Requested-With
+            allowCredentials: false
+
+  parentAuth:
+    handler: parentAuth.handler
+    events:
+      - http:
+          path: parentAuth
+          method: ANY
+          cors:
+            origin: '*'
+            headers:
+              - Content-Type
+              - Authorization
+              - X-Requested-With
+            allowCredentials: false
+
+  crmAuth:
+    handler: crmAuth.handler
+    events:
+      - http:
+          path: crmAuth
+          method: ANY
+          cors:
+            origin: '*'
+            headers:
+              - Content-Type
+              - Authorization
+              - X-Requested-With
+            allowCredentials: false
+
+  attendance:
+    handler: attendance.handler
+    events:
+      - http:
+          path: attendance
+          method: ANY
+          cors:
+            origin: '*'
+            headers:
+              - Content-Type
+              - Authorization
+              - X-Requested-With
+            allowCredentials: false
+
+  fullProfile:
+    handler: fullProfile.handler
+    timeout: 30
+    events:
+      - http:
+          path: fullProfile
+          method: ANY
+          cors:
+            origin: '*'
+            headers:
+              - Content-Type
+              - Authorization
+              - X-Requested-With
+            allowCredentials: false
+
+  birthdayWish:
+    handler: birthdayWish.handler
+    timeout: 30
+    events:
+      - http:
+          path: birthdayWish
+          method: ANY
+          cors:
+            origin: '*'
+            headers:
+              - Content-Type
+              - Authorization
+              - X-Requested-With
+            allowCredentials: false
+
+  # Isolated CRM Test GPT chat (Groq) — does not touch DB or other functions
+  testGpt:
+    handler: testGpt.handler
+    timeout: 29
+    environment:
+      GROQ_API_KEY: ${env:GROQ_API_KEY, ''}
+      GROQ_MODEL: ${env:GROQ_MODEL, 'openai/gpt-oss-20b'}
+    events:
+      - http:
+          path: testGpt
+          method: ANY
+          cors:
+            origin: '*'
+            headers:
+              - Content-Type
+              - Authorization
+              - X-Requested-With
+            allowCredentials: false
+
+  # Student post-exam All-India CLAT analysis (Groq browser_search + fallback table)
+  examAnalysis:
+    handler: examAnalysis.handler
+    timeout: 29
+    environment:
+      GROQ_API_KEY: ${env:GROQ_API_KEY, ''}
+      GROQ_MODEL: ${env:GROQ_MODEL, 'openai/gpt-oss-20b'}
+    events:
+      - http:
+          path: examAnalysis
+          method: ANY
+          cors:
+            origin: '*'
+            headers:
+              - Content-Type
+              - Authorization
+              - X-Requested-With
+            allowCredentials: false
+
+  # DAM documents — S3 bucket dam-clatutor + table dam
+  dam:
+    handler: dam.handler
+    timeout: 29
+    environment:
+      DAM_S3_BUCKET: dam-clatutor
+      DAM_S3_REGION: ${env:DAM_S3_REGION, 'ap-south-1'}
+    events:
+      - http:
+          path: dam
+          method: ANY
+          cors:
+            origin: '*'
+            headers:
+              - Content-Type
+              - Authorization
+              - X-Requested-With
+            allowCredentials: false
+
+  # Public enrollment leads — table enroll
+  enroll:
+    handler: enroll.handler
+    events:
+      - http:
+          path: enroll
+          method: ANY
+          cors:
+            origin: '*'
+            headers:
+              - Content-Type
+              - Authorization
+              - X-Requested-With
+            allowCredentials: false
+
+  # Public scholarship test — table scholorship_test
+  scholorship:
+    handler: scholorship.handler
+    events:
+      - http:
+          path: scholorship
+          method: ANY
+          cors:
+            origin: '*'
+            headers:
+              - Content-Type
+              - Authorization
+              - X-Requested-With
+            allowCredentials: false
+
+  scholorshipTestPaper:
+    handler: scholorshipTestPaper.handler
+    events:
+      - http:
+          path: scholorshipTestPaper
+          method: ANY
+          cors:
+            origin: '*'
+            headers:
+              - Content-Type
+              - Authorization
+              - X-Requested-With
+            allowCredentials: false
+
+  scholorshipsubmit:
+    handler: scholorshipsubmit.handler
+    timeout: 60
+    events:
+      - http:
+          path: scholorshipsubmit
+          method: ANY
+          cors:
+            origin: '*'
+            headers:
+              - Content-Type
+              - Authorization
+              - X-Requested-With
+            allowCredentials: false
+
+  # Public blog posts — table blog + S3 bucket blog-image-clatutor
+  blog:
+    handler: blog.handler
+    timeout: 29
+    environment:
+      BLOG_S3_BUCKET: blog-image-clatutor
+      BLOG_S3_REGION: ${env:BLOG_S3_REGION, 'ap-south-1'}
+      # Website hosting bucket (html_files/blog-latest.html). Set in .env then redeploy blog.
+      # CRM publish + GET ?format=html already mirror to blog-image-clatutor/public/blog-latest.html;
+      # when this is set they also overwrite the live site key.
+      BLOG_SITE_BUCKET: ${env:BLOG_SITE_BUCKET, ''}
+      BLOG_SITE_HTML_KEY: ${env:BLOG_SITE_HTML_KEY, 'html_files/blog-latest.html'}
+      BLOG_SITE_ORIGIN: ${env:BLOG_SITE_ORIGIN, 'https://clatutor.com'}
+    events:
+      - http:
+          path: blog
+          method: ANY
+          cors:
+            origin: '*'
+            headers:
+              - Content-Type
+              - Authorization
+              - X-Requested-With
+            allowCredentials: false
+
+  attendanceEmailTest:
+    handler: attendanceEmailTest.handler
+    events:
+      - http:
+          path: attendance_email_test
+          method: ANY
+          cors:
+            origin: '*'
+            headers:
+              - Content-Type
+              - Authorization
+              - X-Requested-With
+            allowCredentials: false
+
+  attendanceEmailWorker:
+    handler: attendanceEmailWorker.handler
+    memorySize: 256
+    timeout: 60
+    events:
+      - sqs:
+          arn:
+            Fn::GetAtt:
+              - AttendanceEmailQueue
+              - Arn
+          batchSize: 5
+
+  feeDueEmailScanner:
+    handler: feeDueEmailScanner.handler
+    timeout: 180
+    events:
+      - schedule:
+          rate: cron(30 2 * * ? *)
+          enabled: true
+          description: Daily 8:00 AM IST fee due reminders (before / due / after)
+      - http:
+          path: fee_due_email_scan
+          method: ANY
+          cors:
+            origin: '*'
+            headers:
+              - Content-Type
+              - Authorization
+              - X-Requested-With
+            allowCredentials: false
+
+  feeDueEmailTest:
+    handler: feeDueEmailTest.handler
+    events:
+      - http:
+          path: fee_due_email_test
+          method: ANY
+          cors:
+            origin: '*'
+            headers:
+              - Content-Type
+              - Authorization
+              - X-Requested-With
+            allowCredentials: false
+
+  feeDueEmailWorker:
+    handler: feeDueEmailWorker.handler
+    memorySize: 256
+    timeout: 60
+    events:
+      - sqs:
+          arn:
+            Fn::GetAtt:
+              - FeeDueEmailQueue
+              - Arn
+          batchSize: 5
+
 resources:
   Resources:
+    AttendanceEmailDeadLetterQueue:
+      Type: AWS::SQS::Queue
+      Properties:
+        QueueName: clatutor-attendance-email-dlq
+        MessageRetentionPeriod: 1209600
+
+    AttendanceEmailQueue:
+      Type: AWS::SQS::Queue
+      Properties:
+        QueueName: clatutor-attendance-email
+        VisibilityTimeout: 120
+        RedrivePolicy:
+          deadLetterTargetArn:
+            Fn::GetAtt:
+              - AttendanceEmailDeadLetterQueue
+              - Arn
+          maxReceiveCount: 4
+
+    FeeDueEmailDeadLetterQueue:
+      Type: AWS::SQS::Queue
+      Properties:
+        QueueName: clatutor-fee-due-email-dlq
+        MessageRetentionPeriod: 1209600
+
+    FeeDueEmailQueue:
+      Type: AWS::SQS::Queue
+      Properties:
+        QueueName: clatutor-fee-due-email
+        VisibilityTimeout: 120
+        RedrivePolicy:
+          deadLetterTargetArn:
+            Fn::GetAtt:
+              - FeeDueEmailDeadLetterQueue
+              - Arn
+          maxReceiveCount: 4
+
     GatewayResponseDefault4XX:
       Type: AWS::ApiGateway::GatewayResponse
       Properties:
@@ -104,7 +595,9 @@ plugins:
   - serverless-offline
 
 package:
-  individually: true
+  # One zip for the whole service. individually:true walks node_modules once
+  # per function and hits Windows EMFILE (too many open files).
+  individually: false
   excludeDevDependencies: true
   patterns:
     - '!**/.git/**'
@@ -122,3 +615,10 @@ package:
     - '!**/__tests__/**'
     - '!**/.gitignore'
     - '!**/.npmignore'
+    - '!**/node_modules/**/.nycrc'
+    - '!**/node_modules/**/.nyc_output/**'
+    - '!**/node_modules/**/coverage/**'
+    - '!**/node_modules/**/docs/**'
+    - '!**/node_modules/**/examples/**'
+    - '!**/node_modules/**/*.map'
+    - '!**/node_modules/**/*.ts'

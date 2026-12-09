@@ -131,3 +131,48 @@ CREATE TABLE IF NOT EXISTS attendance (
 
 
 select *From attendance;
+
+
+
+create table assignBook(
+  id int primary key auto_increment,
+  student_id int not null,
+  student_name varchar(50),
+  branch varchar(50),
+  oneAssigned date,
+  sixAssigned date,
+  sevenAssigned date,
+  eightAssigned date,
+  nineAssigned date,
+  tenthAssigned date,
+  extra json,
+  added_by varchar(50),
+  created_at timestamp default current_timestamp,
+  unique key uniq_assign_book_student (student_id)
+);
+
+
+select *from assignBook;
+
+
+create table mock_test(id int primary key auto_increment, Title varchar(50),
+queationPaper_url varchar(1000), omr_url varchar(1000), answerkeyUrl varchar(1000),
+added_by varchar(50), created_at timestamp default current_timestamp);
+
+ALTER TABLE mock_test
+ADD COLUMN uploaded_omr varchar(1000);
+
+create table mock_test_omr_upload(
+  id int primary key auto_increment,
+  mock_id int not null,
+  student_email varchar(100) not null,
+  student_name varchar(100),
+  student_id varchar(50),
+  uploaded_omr varchar(1000) not null,
+  uploaded_by varchar(50),
+  created_at timestamp default current_timestamp,
+  unique key uniq_mock_student_omr (mock_id, student_email)
+);
+
+ALTER TABLE mock_test
+ADD COLUMN uploaded_by varchar(50);

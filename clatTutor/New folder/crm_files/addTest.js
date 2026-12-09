@@ -57,6 +57,7 @@ const ensureAddTestSchema = async (connection) => {
       title VARCHAR(1000),
       question_paper_url VARCHAR(1000),
       answer_key_url VARCHAR(1000),
+      question_count SMALLINT UNSIGNED NULL,
       scheduled DATE NULL,
       selected_branch JSON,
       added_by VARCHAR(100),
@@ -83,6 +84,7 @@ const ensureAddTestSchema = async (connection) => {
   await ensureColumn('title', 'title VARCHAR(1000)');
   await ensureColumn('question_paper_url', 'question_paper_url VARCHAR(1000)');
   await ensureColumn('answer_key_url', 'answer_key_url VARCHAR(1000)');
+  await ensureColumn('question_count', 'question_count SMALLINT UNSIGNED NULL');
   await ensureColumn('scheduled', 'scheduled DATE NULL');
   await ensureColumn('selected_branch', 'selected_branch JSON');
   await ensureColumn('added_by', 'added_by VARCHAR(100)');
@@ -95,12 +97,13 @@ const ensureAddTestSchema = async (connection) => {
   await ensureColumn('isLegal', 'isLegal BOOL DEFAULT FALSE');
   await ensureColumn('isMath', 'isMath BOOL DEFAULT FALSE');
   await ensureColumn('isGK', 'isGK BOOL DEFAULT FALSE');
+  await ensureColumn('isQT', 'isQT BOOL DEFAULT FALSE');
 };
 
-const BOOL_FLAG_COLUMNS = ['isClose', 'isEnglish', 'isLogic', 'isLegal', 'isMath', 'isGK'];
+const BOOL_FLAG_COLUMNS = ['isClose', 'isEnglish', 'isLogic', 'isLegal', 'isMath', 'isGK', 'isQT'];
 
 const TEST_SELECT_COLUMNS =
-  'test_id, title, question_paper_url, answer_key_url, scheduled, selected_branch, added_by, created_at, test_kind, test_category, isClose, isEnglish, isLogic, isLegal, isMath, isGK';
+  'test_id, title, question_paper_url, answer_key_url, question_count, scheduled, selected_branch, added_by, created_at, test_kind, test_category, isClose, isEnglish, isLogic, isLegal, isMath, isGK, isQT';
 
 const parseBoolInput = (value, defaultValue = false) => {
   if (value === undefined || value === null) return defaultValue;
@@ -544,6 +547,17 @@ const createAddTest = async (body, event) => {
     if (!title) {
       return { statusCode: 400, headers: corsHeaders, body: JSON.stringify({ message: 'title is required' }) };
     }
+    const questionCount =
+      data.question_count === undefined || data.question_count === null || data.question_count === ''
+        ? (String(data.test_category || '').trim().toUpperCase() === 'AILET' ? 150 : 120)
+        : Number(data.question_count);
+    if (!Number.isInteger(questionCount) || questionCount < 1 || questionCount > 200) {
+      return {
+        statusCode: 400,
+        headers: corsHeaders,
+        body: JSON.stringify({ message: 'question_count must be an integer from 1 to 200' }),
+      };
+    }
 
     const scheduledRaw = data.scheduled != null ? String(data.scheduled).trim() : '';
     let scheduled = null;
@@ -589,12 +603,13 @@ const createAddTest = async (body, event) => {
     await ensureAddTestSchema(connection);
 
     const [result] = await connection.execute(
-      `INSERT INTO ${TABLE} (title, question_paper_url, answer_key_url, scheduled, selected_branch, added_by, test_kind, test_category, isClose, isEnglish, isLogic, isLegal, isMath, isGK)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      `INSERT INTO ${TABLE} (title, question_paper_url, answer_key_url, question_count, scheduled, selected_branch, added_by, test_kind, test_category, isClose, isEnglish, isLogic, isLegal, isMath, isGK, isQT)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         title,
         questionPaperUrl || null,
         answerKeyUrl || null,
+        questionCount,
         scheduled,
         selectedBranch != null ? stringifyBranchForDb(selectedBranch) : null,
         addedBy || null,
@@ -606,6 +621,7 @@ const createAddTest = async (body, event) => {
         boolFields.isLegal,
         boolFields.isMath,
         boolFields.isGK,
+        boolFields.isQT,
       ],
     );
 
@@ -698,6 +714,23 @@ const updateAddTest = async (body, event) => {
       testCategory = data.test_category != null ? String(data.test_category).trim().slice(0, 64) : null;
     }
 
+    let questionCount = row.question_count;
+    if (data.question_count !== undefined) {
+      const parsedQuestionCount = Number(data.question_count);
+      if (
+        !Number.isInteger(parsedQuestionCount) ||
+        parsedQuestionCount < 1 ||
+        parsedQuestionCount > 200
+      ) {
+        return {
+          statusCode: 400,
+          headers: corsHeaders,
+          body: JSON.stringify({ message: 'question_count must be an integer from 1 to 200' }),
+        };
+      }
+      questionCount = parsedQuestionCount;
+    }
+
     const user = getUserFromToken(event);
     const addedBy = user ? (user.email || user.name || user.sub || row.added_by) : row.added_by;
 
@@ -710,6 +743,7 @@ const updateAddTest = async (body, event) => {
       'added_by = ?',
       'test_kind = ?',
       'test_category = ?',
+      'question_count = ?',
     ];
     const updateParams = [
       title,
@@ -720,6 +754,7 @@ const updateAddTest = async (body, event) => {
       addedBy || null,
       testKind || null,
       testCategory || null,
+      questionCount || null,
     ];
 
     BOOL_FLAG_COLUMNS.forEach((col) => {

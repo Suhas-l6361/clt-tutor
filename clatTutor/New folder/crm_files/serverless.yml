@@ -12,6 +12,8 @@ provider:
     maxPreviousDeploymentArtifacts: 1
   environment:
     JWT_SECRET: ${env:JWT_SECRET, ''}
+    GMAIL_SERVICE_ACCOUNT_JSON: ${env:GMAIL_SERVICE_ACCOUNT_JSON, ''}
+    MAILBOX_IMAP_CREDENTIALS: ${env:MAILBOX_IMAP_CREDENTIALS, ''}
   iamRoleStatements:
     - Effect: Allow
       Action:
@@ -36,6 +38,8 @@ provider:
         - arn:aws:s3:::previous-year-queation-paper/*
         - arn:aws:s3:::clatutor-course-video
         - arn:aws:s3:::clatutor-course-video/*
+        - arn:aws:s3:::enrollment-image-clatutor
+        - arn:aws:s3:::enrollment-image-clatutor/*
     - Effect: Allow
       Action:
         - s3:ListBucket
@@ -154,6 +158,20 @@ functions:
               - X-Requested-With
             allowCredentials: false
 
+  assignBook:
+    handler: assignBook.handler
+    events:
+      - http:
+          path: assignBook
+          method: ANY
+          cors:
+            origin: '*'
+            headers:
+              - Content-Type
+              - Authorization
+              - X-Requested-With
+            allowCredentials: false
+
   testSubmit:
     handler: testSubmit.handler
     events:
@@ -232,6 +250,7 @@ functions:
 
   emailInbox:
     handler: .build/emailInbox/handler.handler
+    timeout: 120
     package:
       patterns:
         - '!**'
@@ -321,3 +340,12 @@ package:
     - '!node_modules/aws-sdk/dist-tools/**'
     - '!node_modules/aws-sdk/scripts/**'
     - '!node_modules/aws-sdk/doc/**'
+    # Bundled into emailInbox (.build/emailInbox/handler.cjs). Zipping this
+    # tree on Windows hits EMFILE (too many open files) during deploy.
+    - '!node_modules/googleapis/**'
+    - '!node_modules/googleapis-common/**'
+    - '!node_modules/google-auth-library/**'
+    - '!node_modules/imapflow/**'
+    - '!node_modules/gaxios/**'
+    - '!node_modules/gcp-metadata/**'
+    - '!node_modules/gtoken/**'

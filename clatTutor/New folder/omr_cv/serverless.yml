@@ -1,0 +1,33 @@
+# Isolated OMR reader. Deploying this stack does not update CRM-Files functions.
+service: clatutor-omr-cv
+
+frameworkVersion: '3'
+
+provider:
+  name: aws
+  runtime: python3.12
+  region: ap-south-1
+  memorySize: 1024
+  timeout: 29
+  versionFunctions: false
+
+package:
+  individually: true
+  patterns:
+    - 'omr_opencv.py'
+    - 'vendor/**'
+
+functions:
+  scan:
+    handler: omr_opencv.handler
+    events:
+      - http:
+          path: scan_omr
+          method: ANY
+          cors:
+            origin: '*'
+            headers:
+              - Content-Type
+              - Authorization
+              - X-Requested-With
+            allowCredentials: false

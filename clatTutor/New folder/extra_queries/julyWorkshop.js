@@ -1,6 +1,10 @@
 /**
  * July GK workshop registrations — Lambda handler + schema.
  * API path: /julyWorkshop (extra_quries service)
+ * Build: 20260730us1 — payment screenshots bucket region us-east-1
+ *
+ * Payment screenshots go to S3 bucket: clatutor-payment-screenshot
+ * DB stores the object key in payment_image_url VARCHAR(1000).
  *
  * CREATE TABLE julyWorkship (
  *   id INT PRIMARY KEY AUTO_INCREMENT,
@@ -9,12 +13,14 @@
  *   email VARCHAR(30),
  *   phoneNumber BIGINT UNIQUE,
  *   message VARCHAR(400),
+ *   payment_image_url VARCHAR(1000),
  *   responded BOOL DEFAULT FALSE,
  *   respondMessage VARCHAR(200),
  *   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
  * );
  */
 import { pool } from './db.js';
+import AWS from 'aws-sdk';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -25,8 +31,23 @@ const corsHeaders = {
 };
 
 const TABLE_NAME = 'julyWorkship';
+const PAYMENT_SCREENSHOT_BUCKET = 'clatutor-payment-screenshot';
+/** Bucket lives in us-east-1 (PermanentRedirect → s3.amazonaws.com). Wrong region breaks signed URLs. */
+const PAYMENT_SCREENSHOT_REGION = process.env.PAYMENT_SCREENSHOT_REGION || 'us-east-1';
+const s3 = new AWS.S3({
+  region: PAYMENT_SCREENSHOT_REGION,
+  signatureVersion: 'v4',
+});
 
-const ALLOWED_BRANCHES = new Set(['Yelahanka', 'Online', 'Malleshwaram', 'Jayanagar']);
+const paymentObjectPublicUrl = (key) => {
+  const k = String(key || '').replace(/^\/+/, '');
+  if (PAYMENT_SCREENSHOT_REGION === 'us-east-1') {
+    return `https://${PAYMENT_SCREENSHOT_BUCKET}.s3.amazonaws.com/${k}`;
+  }
+  return `https://${PAYMENT_SCREENSHOT_BUCKET}.s3.${PAYMENT_SCREENSHOT_REGION}.amazonaws.com/${k}`;
+};
+
+const ALLOWED_BRANCHES = new Set(['Online', 'Jayanagar']);
 const GMAIL_EMAIL_RE = /^[a-z0-9](?:[a-z0-9._%+-]{0,22}[a-z0-9])?@gmail\.com$/i;
 const WORKSHOP_NAME_RE = /^[A-Za-z][A-Za-z\s.'-]{1,28}$/;
 const WORKSHOP_PHONE_RE = /^(?:\+91[6-9]\d{9}|[6-9]\d{9})$/;
@@ -57,6 +78,25 @@ const parseWorkshopPhone = (value) => {
   if (digits.length === 12 && digits.startsWith('91')) digits = digits.slice(2);
   const num = Number(digits);
   return Number.isFinite(num) ? num : null;
+};
+
+const normalizePaymentImageUrl = (value) => {
+  if (value == null) return '';
+  const s = String(value).trim();
+  if (!s) return '';
+  if (s.length > 1000) return '';
+  if (s.startsWith('data:')) return '';
+  return s.slice(0, 1000);
+};
+
+const ensureColumnExists = async (connection, columnName, columnDef) => {
+  const [rows] = await connection.execute(
+    `SELECT COUNT(*) AS cnt FROM information_schema.COLUMNS
+     WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND COLUMN_NAME = ?`,
+    [TABLE_NAME, columnName],
+  );
+  if (rows[0] && Number(rows[0].cnt) > 0) return;
+  await connection.execute(`ALTER TABLE ${TABLE_NAME} ADD COLUMN ${columnName} ${columnDef}`);
 };
 
 const validateWorkshopPayload = (data, { requireAll = false } = {}) => {
@@ -97,6 +137,17 @@ const validateWorkshopPayload = (data, { requireAll = false } = {}) => {
     };
   }
 
+  const paymentImageUrl = normalizePaymentImageUrl(
+    data.payment_image_url ?? data.paymentImageUrl ?? data.paymentScreenshot,
+  );
+  if (requireAll && !paymentImageUrl) {
+    return {
+      ok: false,
+      statusCode: 400,
+      message: 'Payment screenshot is required. Please upload an image of your ₹49 payment.',
+    };
+  }
+
   return {
     ok: true,
     branch,
@@ -104,6 +155,7 @@ const validateWorkshopPayload = (data, { requireAll = false } = {}) => {
     email,
     phoneNumber,
     message: trimMessage(data.message, 400),
+    payment_image_url: paymentImageUrl || null,
   };
 };
 
@@ -126,11 +178,207 @@ const ensureSchema = async (connection) => {
       email VARCHAR(30),
       phoneNumber BIGINT UNIQUE,
       message VARCHAR(400),
+      payment_image_url VARCHAR(1000),
       responded BOOL DEFAULT FALSE,
       respondMessage VARCHAR(200),
       created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     )
   `);
+  await ensureColumnExists(connection, 'payment_image_url', 'payment_image_url VARCHAR(1000) NULL');
+};
+
+const generateUploadUrl = async (body) => {
+  try {
+    const data = typeof body === 'string' ? JSON.parse(body) : body;
+    const fileName = data?.fileName ? String(data.fileName).trim() : '';
+    const fileType = data?.fileType ? String(data.fileType).trim() : '';
+
+    if (!fileName || !fileType) {
+      return {
+        statusCode: 400,
+        headers: corsHeaders,
+        body: JSON.stringify({ message: 'fileName and fileType are required' }),
+      };
+    }
+    if (!fileType.startsWith('image/')) {
+      return {
+        statusCode: 400,
+        headers: corsHeaders,
+        body: JSON.stringify({ message: 'Only image files are allowed for payment screenshots' }),
+      };
+    }
+
+    const uploadUrl = await s3.getSignedUrlPromise('putObject', {
+      Bucket: PAYMENT_SCREENSHOT_BUCKET,
+      Key: fileName,
+      Expires: 300,
+      ContentType: fileType,
+    });
+
+    const fileUrl = paymentObjectPublicUrl(fileName);
+
+    return {
+      statusCode: 200,
+      headers: corsHeaders,
+      body: JSON.stringify({
+        uploadUrl,
+        key: fileName,
+        fileUrl,
+        imageUrl: fileUrl,
+        bucket: PAYMENT_SCREENSHOT_BUCKET,
+        region: PAYMENT_SCREENSHOT_REGION,
+      }),
+    };
+  } catch (error) {
+    console.error('generateUploadUrl:', error);
+    return {
+      statusCode: 500,
+      headers: corsHeaders,
+      body: JSON.stringify({ message: 'Failed to generate upload URL', error: error.message }),
+    };
+  }
+};
+
+const normalizeBase64Payload = (input) => {
+  if (!input || typeof input !== 'string') return null;
+  const trimmed = input.trim();
+  if (!trimmed) return null;
+  const commaIndex = trimmed.indexOf(',');
+  return commaIndex >= 0 ? trimmed.slice(commaIndex + 1) : trimmed;
+};
+
+/** Browser uploads via Lambda (avoids S3 CORS). Stores object and returns key. */
+const uploadPaymentImageViaApi = async (body) => {
+  try {
+    const data = typeof body === 'string' ? JSON.parse(body) : body;
+    const fileNameRaw = data?.fileName ? String(data.fileName).trim() : '';
+    const fileType = data?.fileType ? String(data.fileType).trim() : 'image/jpeg';
+    const imgBase64 = data?.img_base64 != null ? String(data.img_base64) : '';
+
+    if (!imgBase64) {
+      return {
+        statusCode: 400,
+        headers: corsHeaders,
+        body: JSON.stringify({ message: 'img_base64 is required' }),
+      };
+    }
+    if (!fileType.startsWith('image/')) {
+      return {
+        statusCode: 400,
+        headers: corsHeaders,
+        body: JSON.stringify({ message: 'Only image files are allowed for payment screenshots' }),
+      };
+    }
+
+    const base64Data = normalizeBase64Payload(imgBase64);
+    if (!base64Data) {
+      return {
+        statusCode: 400,
+        headers: corsHeaders,
+        body: JSON.stringify({ message: 'img_base64 is empty or invalid' }),
+      };
+    }
+
+    const fileBuffer = Buffer.from(base64Data, 'base64');
+    if (!fileBuffer || fileBuffer.length === 0) {
+      return {
+        statusCode: 400,
+        headers: corsHeaders,
+        body: JSON.stringify({ message: 'Unable to decode img_base64' }),
+      };
+    }
+    if (fileBuffer.length > 4.5 * 1024 * 1024) {
+      return {
+        statusCode: 400,
+        headers: corsHeaders,
+        body: JSON.stringify({ message: 'Image is too large. Please use a smaller screenshot (under 4 MB).' }),
+      };
+    }
+
+    const safeName = fileNameRaw
+      ? fileNameRaw.replace(/[^a-zA-Z0-9._/-]/g, '_').replace(/\.\./g, '')
+      : `workshop-payments/${Date.now()}-payment.jpg`;
+    const key = safeName.startsWith('workshop-payments/')
+      ? safeName.slice(0, 200)
+      : `workshop-payments/${Date.now()}-${safeName}`.slice(0, 200);
+
+    await s3
+      .putObject({
+        Bucket: PAYMENT_SCREENSHOT_BUCKET,
+        Key: key,
+        Body: fileBuffer,
+        ContentType: fileType,
+      })
+      .promise();
+
+    const fileUrl = paymentObjectPublicUrl(key);
+    return {
+      statusCode: 200,
+      headers: corsHeaders,
+      body: JSON.stringify({
+        key,
+        fileUrl,
+        imageUrl: fileUrl,
+        bucket: PAYMENT_SCREENSHOT_BUCKET,
+        region: PAYMENT_SCREENSHOT_REGION,
+        message: 'Payment screenshot uploaded',
+      }),
+    };
+  } catch (error) {
+    console.error('uploadPaymentImageViaApi:', error);
+    return {
+      statusCode: 500,
+      headers: corsHeaders,
+      body: JSON.stringify({ message: 'Failed to upload payment screenshot', error: error.message }),
+    };
+  }
+};
+
+const generateDownloadUrl = async (queryStringParameters) => {
+  try {
+    const key = queryStringParameters?.key ? String(queryStringParameters.key).trim() : '';
+    const filename = queryStringParameters?.filename ? String(queryStringParameters.filename).trim() : '';
+
+    if (!key) {
+      return {
+        statusCode: 400,
+        headers: corsHeaders,
+        body: JSON.stringify({ message: 'key is required' }),
+      };
+    }
+
+    const inline =
+      queryStringParameters?.inline === '1' || queryStringParameters?.inline === 'true';
+    const dispositionType = inline ? 'inline' : 'attachment';
+    const safeName = String(filename || key.split('/').pop() || 'screenshot.jpg').replace(/"/g, '');
+    const downloadUrl = await s3.getSignedUrlPromise('getObject', {
+      Bucket: PAYMENT_SCREENSHOT_BUCKET,
+      Key: key,
+      Expires: 300,
+      ResponseContentDisposition: `${dispositionType}; filename="${safeName}"`,
+    });
+
+    return {
+      statusCode: 200,
+      headers: corsHeaders,
+      body: JSON.stringify({
+        downloadUrl,
+        url: downloadUrl,
+        key,
+        filename: filename || key,
+        bucket: PAYMENT_SCREENSHOT_BUCKET,
+        region: PAYMENT_SCREENSHOT_REGION,
+        publicUrl: paymentObjectPublicUrl(key),
+      }),
+    };
+  } catch (error) {
+    console.error('generateDownloadUrl:', error);
+    return {
+      statusCode: 500,
+      headers: corsHeaders,
+      body: JSON.stringify({ message: 'Failed to generate download URL', error: error.message }),
+    };
+  }
 };
 
 const getJulyWorkshops = async (queryStringParameters) => {
@@ -143,7 +391,8 @@ const getJulyWorkshops = async (queryStringParameters) => {
     const id = params.id != null ? parseInt(String(params.id).trim(), 10) : null;
     const branch = params.branch != null ? String(params.branch).trim() : null;
 
-    let query = `SELECT id, branch, fullName, email, phoneNumber, message, responded, respondMessage, created_at FROM ${TABLE_NAME} WHERE 1=1`;
+    let query = `SELECT id, branch, fullName, email, phoneNumber, message, payment_image_url,
+      responded, respondMessage, created_at FROM ${TABLE_NAME} WHERE 1=1`;
     const queryParams = [];
 
     if (id != null && !Number.isNaN(id)) {
@@ -187,19 +436,23 @@ const createJulyWorkshop = async (body) => {
       };
     }
 
-    const { branch, fullName, email, phoneNumber, message } = validated;
+    const { branch, fullName, email, phoneNumber, message, payment_image_url } = validated;
 
     connection = await pool.getConnection();
     await ensureSchema(connection);
     const [result] = await connection.execute(
-      `INSERT INTO ${TABLE_NAME} (branch, fullName, email, phoneNumber, message, responded) VALUES (?, ?, ?, ?, ?, ?)`,
-      [branch, fullName, email, phoneNumber, message, false],
+      `INSERT INTO ${TABLE_NAME} (branch, fullName, email, phoneNumber, message, payment_image_url, responded) VALUES (?, ?, ?, ?, ?, ?, ?)`,
+      [branch, fullName, email, phoneNumber, message, payment_image_url, false],
     );
 
     return {
       statusCode: 201,
       headers: corsHeaders,
-      body: JSON.stringify({ message: 'Workshop registration saved', id: result.insertId }),
+      body: JSON.stringify({
+        message: 'Workshop registration saved',
+        id: result.insertId,
+        payment_image_url,
+      }),
     };
   } catch (error) {
     console.error('createJulyWorkshop:', error);
@@ -272,6 +525,11 @@ const updateJulyWorkshop = async (body) => {
       updateFields.push('message = ?');
       updateParams.push(trimMessage(data.message, 400));
     }
+    if (data.payment_image_url !== undefined || data.paymentImageUrl !== undefined) {
+      const raw = data.payment_image_url !== undefined ? data.payment_image_url : data.paymentImageUrl;
+      updateFields.push('payment_image_url = ?');
+      updateParams.push(normalizePaymentImageUrl(raw) || null);
+    }
     if (data.responded !== undefined || data.isResponded !== undefined) {
       updateFields.push('responded = ?');
       updateParams.push(toBoolOrNull(data.responded !== undefined ? data.responded : data.isResponded));
@@ -328,6 +586,18 @@ export const handler = async (event) => {
   }
 
   try {
+    if (httpMethod === 'GET' && queryStringParameters?.action === 'get_download_url') {
+      return await generateDownloadUrl(queryStringParameters);
+    }
+
+    if (httpMethod === 'POST' && parsedBody?.action === 'get_upload_url') {
+      return await generateUploadUrl(parsedBody);
+    }
+
+    if (httpMethod === 'POST' && parsedBody?.action === 'upload_payment_image') {
+      return await uploadPaymentImageViaApi(parsedBody);
+    }
+
     switch (httpMethod) {
       case 'GET':
         return await getJulyWorkshops(queryStringParameters);

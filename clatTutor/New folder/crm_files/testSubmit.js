@@ -772,7 +772,9 @@ const listStudentAttempts = async (event) => {
     await ensureSubmittedExtraColumns(connection);
 
     const [rows] = await connection.execute(
-      `SELECT test_id, title, percentage, letter_grade, totalgrade, total_questions_paper, answers, created_at, isOmr
+      `SELECT test_id, title, percentage, letter_grade, totalgrade, total_questions_paper,
+              answers, created_at, isOmr, attended_queations, correctAnswer,
+              unanswered_questions, total_questions_in_key
        FROM ${TABLE_SUBMITTED}
        WHERE LOWER(TRIM(submitted_by)) = LOWER(TRIM(?))
        ORDER BY created_at DESC`,
@@ -842,12 +844,30 @@ const listStudentAttempts = async (event) => {
         };
       }
 
+      const attended = r.attended_queations != null ? Number(r.attended_queations) : 0;
+      const correct = r.correctAnswer != null ? Number(r.correctAnswer) : 0;
+      const unanswered =
+        r.unanswered_questions != null && Number.isFinite(Number(r.unanswered_questions))
+          ? Number(r.unanswered_questions)
+          : tqp != null
+            ? Math.max(0, tqp - attended)
+            : null;
+      const wrong = Math.max(0, attended - correct);
+
       return {
         test_id: Number(tidKey),
         title: r.title || null,
         percentage: Number.isFinite(pct) ? Math.round(pct * 10) / 10 : null,
         letter_grade: r.letter_grade || null,
         total_questions_paper: tqp,
+        total_questions_in_key:
+          r.total_questions_in_key != null && Number.isFinite(Number(r.total_questions_in_key))
+            ? Number(r.total_questions_in_key)
+            : null,
+        attended,
+        correct,
+        wrong,
+        unanswered,
         answers: answersObj,
         created_at: r.created_at || null,
         isOmr: rowIsOmr(r),

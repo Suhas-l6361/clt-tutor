@@ -117,3 +117,29 @@ CREATE TABLE IF NOT EXISTS notes (
 );
 
 SELECT * FROM notes;
+
+CREATE TABLE IF NOT EXISTS mock_test (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  Title VARCHAR(50),
+  queationPaper_url VARCHAR(1000),
+  omr_url VARCHAR(1000),
+  answerkeyUrl VARCHAR(1000),
+  added_by VARCHAR(50),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  uploaded_omr VARCHAR(1000),
+  uploaded_by VARCHAR(50)
+);
+
+CREATE TABLE IF NOT EXISTS mock_test_omr_upload (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  mock_id INT NOT NULL,
+  student_email VARCHAR(100) NOT NULL,
+  student_name VARCHAR(100),
+  student_id VARCHAR(50),
+  uploaded_omr VARCHAR(1000) NOT NULL,
+  uploaded_by VARCHAR(50),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uniq_mock_student_omr (mock_id, student_email)
+);
+
+SELECT * FROM mock_test;

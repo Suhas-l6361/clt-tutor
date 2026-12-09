@@ -49,7 +49,11 @@ const getAdmins = async (queryStringParameters) => {
     const email = params.email != null ? cleanParam(params.email) : null;
     const branch = params.branch != null ? cleanParam(params.branch) : null;
 
-    let query = `SELECT admin_id, name, email, branch, created_at FROM ${ADMIN_TABLE} WHERE 1=1`;
+    // Include password when fetching a specific admin (CRM changePassword verifies current password).
+    const includePassword = !!(adminId || email);
+    let query = includePassword
+      ? `SELECT admin_id, name, email, branch, password, created_at FROM ${ADMIN_TABLE} WHERE 1=1`
+      : `SELECT admin_id, name, email, branch, created_at FROM ${ADMIN_TABLE} WHERE 1=1`;
     const queryParams = [];
     if (adminId) {
       query += ' AND admin_id = ?';
@@ -157,9 +161,15 @@ const updateAdmin = async (body) => {
       updateFields.push('branch = ?');
       updateParams.push((data.branch == null ? null : String(data.branch).trim()) || null);
     }
-    if (data.regenerate_password === true) {
+    let generatedPassword = null;
+    if (data.password !== undefined && data.password !== null && String(data.password).trim() !== '') {
+      // CRM changePassword.html — set explicit new password
       updateFields.push('password = ?');
-      updateParams.push(generatePassword(6));
+      updateParams.push(String(data.password).trim().slice(0, 50));
+    } else if (data.regenerate_password === true) {
+      generatedPassword = generatePassword(6);
+      updateFields.push('password = ?');
+      updateParams.push(generatedPassword);
     }
 
     if (!updateFields.length) {
@@ -168,7 +178,9 @@ const updateAdmin = async (body) => {
 
     updateParams.push(adminId);
     await connection.execute(`UPDATE ${ADMIN_TABLE} SET ${updateFields.join(', ')} WHERE admin_id = ?`, updateParams);
-    return { statusCode: 200, headers: corsHeaders, body: JSON.stringify({ message: 'Admin updated successfully' }) };
+    const response = { message: 'Admin updated successfully', admin_id: adminId };
+    if (generatedPassword) response.password = generatedPassword;
+    return { statusCode: 200, headers: corsHeaders, body: JSON.stringify(response) };
   } catch (error) {
     console.error('Error in updateAdmin:', error);
     return { statusCode: 500, headers: corsHeaders, body: JSON.stringify({ message: 'Internal Server Error', error: error.message }) };

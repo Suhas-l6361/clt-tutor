@@ -61,6 +61,7 @@ export const handler = async (event) => {
       body: JSON.stringify({
         ok: true,
         responses: result.responses,
+        doubles: result.doubles || {},
         totalQuestions: result.totalQuestions,
         debug: result.debug,
       }),
