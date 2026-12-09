@@ -1088,13 +1088,22 @@
   <script src="../js/student-access.js?v=20260903mock"></script>
   <script src="../js/guard.js"></script>
   <script src="../js/nav.js?v=20260903mock"></script>
-  <script src="../js/student-chrome.js?v=20260903mock"></script>
+  <script src="../js/student-chrome.js?v=20261209batch1"></script>
   <script src="../js/student-birthday.js?v=20261003bd2"></script>
+  <script src="../js/fees-installments.js?v=20261209feedue6"></script>
+  <script src="../js/student-portal-fee-lock.js?v=20261209feedue6"></script>
+  <script src="../js/student-batch-expiry.js?v=20261209batch1"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       var stock = document.getElementById('stock');
       var session = Auth.getSession ? Auth.getSession() : null;
       var studentName = session && session.user && session.user.name ? session.user.name : 'Demo Student';
+      // Hard lock when fee due date is over — Back to login only
+      try {
+        if (window.StudentPortalFeeLock && session && session.user) {
+          window.StudentPortalFeeLock.run(session.user);
+        }
+      } catch (_) {}
       var storagePrefix = window.APP_CONFIG && window.APP_CONFIG.STORAGE_PREFIX ? window.APP_CONFIG.STORAGE_PREFIX : 'edportal_';
       var STUDENT_GENERAL_INFO_API =
         'https://qxzcr95mqb.execute-api.ap-south-1.amazonaws.com/dev/student_general_info';

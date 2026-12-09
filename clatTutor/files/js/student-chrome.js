@@ -396,8 +396,55 @@
     }
   }
 
+  function ensureFeeDueLockScript() {
+    function runLock() {
+      try {
+        var s = window.Auth && Auth.getSession ? Auth.getSession() : null;
+        var api = window.StudentPortalFeeLock || window.StudentFeeDueAlert;
+        if (api && s && s.user) api.run(s.user);
+      } catch (_) {}
+    }
+    if (window.StudentPortalFeeLock || window.StudentFeeDueAlert) {
+      runLock();
+      return;
+    }
+    if (document.getElementById('student-portal-fee-lock-js')) return;
+    var sc = document.createElement('script');
+    sc.id = 'student-portal-fee-lock-js';
+    sc.src = '../js/student-portal-fee-lock.js?v=20261209feedue6';
+    sc.onload = runLock;
+    document.head.appendChild(sc);
+  }
+
+  function ensureBatchExpiryScript() {
+    function runExpiry() {
+      try {
+        var s = window.Auth && Auth.getSession ? Auth.getSession() : null;
+        if (window.StudentBatchExpiry && s && s.user) {
+          window.StudentBatchExpiry.run(s.user);
+        }
+      } catch (_) {}
+    }
+    if (window.StudentBatchExpiry) {
+      runExpiry();
+      return;
+    }
+    if (document.getElementById('student-batch-expiry-js')) return;
+    var sc = document.createElement('script');
+    sc.id = 'student-batch-expiry-js';
+    sc.src = '../js/student-batch-expiry.js?v=20261209batch1';
+    sc.onload = runExpiry;
+    document.head.appendChild(sc);
+  }
+
   function applyStudentChrome(opts) {
     opts = opts || {};
+    try {
+      ensureFeeDueLockScript();
+    } catch (_) {}
+    try {
+      ensureBatchExpiryScript();
+    } catch (_) {}
     if (!document.querySelector('.sidebar')) return;
     applyStudentBrand();
     applyStudentNavIcons();
