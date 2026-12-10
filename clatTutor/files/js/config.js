@@ -81,7 +81,8 @@ const APP_CONFIG = {
    * Server-rendered latest article (no JS). Share this with crawlers / ChatGPT
    * or open blog-latest.html (it hydrates from this HTML).
    */
-  BLOG_HTML_URL: 'https://9d0v8dli3c.execute-api.ap-south-1.amazonaws.com/dev/blog?format=html',
+  /** Public article URL on the main site (SEO). Not the raw API Gateway endpoint. */
+  BLOG_HTML_URL: 'html_files/blog-latest.html',
   /** Blog hero / article images (S3). Used to build public URLs from stored keys. */
   BLOG_S3_BUCKET: 'blog-image-clatutor',
   BLOG_S3_REGION: 'ap-south-1',

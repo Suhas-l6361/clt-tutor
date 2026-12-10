@@ -59,9 +59,22 @@
         var parsed = BC.parseBlogText(row.blog);
         var dateLabel = BC.formatDisplayDate(row.created_at);
         // Direct SSR HTML (no JS) so Google / ChatGPT can read the article.
+        // Never fall back to an amazonaws URL — readers should stay on clatutor.com.
         var href =
           (window.APP_CONFIG && window.APP_CONFIG.BLOG_HTML_URL) ||
-          'https://9d0v8dli3c.execute-api.ap-south-1.amazonaws.com/dev/blog?format=html';
+          'html_files/blog-latest.html';
+        if (/^https?:\/\/[^/]*amazonaws\.com/i.test(href)) {
+          href = 'html_files/blog-latest.html';
+        }
+        if (
+          /^https?:\/\/(?:www\.)?clatutor\.com$/i.test(window.location.origin) &&
+          !/^https?:\/\//i.test(href)
+        ) {
+          href =
+            window.location.origin.replace(/\/$/, '') +
+            '/' +
+            String(href).replace(/^\/+/, '');
+        }
         var images = BC.normalizeImgUrl(row.img_url);
 
         card.href = href;
