@@ -102,7 +102,7 @@
       desc:
         'A structured weekday classroom programme at CLATutor Jayanagar for Class XI aspirants — foundations first, then progressive mocks and mentoring toward CLAT December 2027.',
       duration: 'Till April 2028',
-      start: '15 Dec 2026',
+      start: '1 Jan 2027',
       size: '25 Students',
       feeFallback: '₹ 80,000',
       feeStyle: 'inr',
@@ -129,7 +129,7 @@
       desc:
         'A focused offline program for Class 11 students — daily faculty access, newspaper drills, extensive mocks, and a peer group that keeps you accountable till exam day.',
       duration: 'Till April 2028',
-      start: '15 Dec 2026',
+      start: '1 Jan 2027',
       size: '25 Students',
       feeFallback: '₹ 80,000 (Including GST)',
       feeStyle: 'inr',
@@ -141,7 +141,7 @@
       ],
       highlights: [
         '500+ hours of classroom teaching',
-        "Weekly 3 days' session",
+        "Weekly 2 days' session — Saturday 5 PM to 7 PM and Sunday 10 AM to 2 PM",
         'Full-time faculty 12 pm–7 pm for guidance & doubt solving',
         'Separate session for doubt clearing',
         'Dedicated online group for knowledge sharing',
@@ -282,10 +282,13 @@
 
   var SESSION_LINES = {
     'wd-2028': "Weekly 3 days' session (Monday, Thursday, Saturday).",
-    'we-2028': "Weekly 3 days' session (Monday, Thursday, Saturday).",
+    'we-2028': "Weekly 2 days' session (Saturday & Sunday).",
     'wd-2029': "Weekly 2 days' session (Wednesday, Friday).",
     'we-2029': 'Weekly 1 day session (Sunday).',
   };
+
+  var JAYANAGAR_WE_2028_SESSION =
+    "Weekly 2 days' session — Saturday 5 PM to 7 PM and Sunday 10 AM to 2 PM.";
 
   function offlineWho(year) {
     return [
@@ -346,7 +349,7 @@
         opts.centerName +
         ' — daily faculty access, newspaper drills, extensive mocks, and a peer group that keeps you accountable till exam day.',
       duration: isLong ? 'Till April 2029' : 'Till April 2028',
-      start: isLong ? 'April 1st Week 2027' : '15 Dec 2026',
+      start: isLong ? 'April 1st Week 2027' : '1 Jan 2027',
       size: '25 Students',
       feeFallback: isLong ? '₹ 1,60,000 (Including GST)' : '₹ 80,000 (Including GST)',
       feeStyle: 'inr',
@@ -508,6 +511,11 @@
   syncHighlights(WHITEFIELD);
   syncHighlights(INDIRANAGAR);
 
+  /* Jayanagar weekend CLAT 2028 — keep highlight in sync with Class Schedule */
+  if (JAYANAGAR['we-2028']) {
+    JAYANAGAR['we-2028'].highlights = offlineHighlights(false, JAYANAGAR_WE_2028_SESSION);
+  }
+
   var CENTER_CONTENT = {
     jayanagar: JAYANAGAR,
     malleshwaram: MALLESHWARAM,
@@ -555,7 +563,7 @@
         def.exam +
         '.',
       duration: isLong ? 'Till April 2029' : 'Till April 2028',
-      start: isLong ? 'April 1st Week 2027' : '15 Dec 2026',
+      start: isLong ? 'April 1st Week 2027' : '1 Jan 2027',
       size: '25 Students',
       feeFallback: isLong ? '₹ 1,60,000 (Including GST)' : '₹ 80,000 (Including GST)',
       feeStyle: 'inr',
