@@ -239,6 +239,7 @@ const pages = [
       <span class="ba-kicker">Library</span>
       <h1 class="ba-title">All articles</h1>
       <p class="ba-lead">Every CLATutor guide in one place — strategy, mocks, current affairs, exam hubs and how we coach students for NLU admissions.</p>
+      <p class="ba-meta"><time datetime="2026-12-15">Updated 15 Dec 2026</time></p>
       <div class="ba-grid">
           ${card('blog-winning-strategy.html', 'CLAT', 'Winning CLAT preparation strategy', 'Build a year-long plan that protects reading, CA and timed practice — without burning out before the real paper.')}
           ${card('blog-crack-legal-reasoning.html', 'Legal Reasoning', 'Crack Legal Reasoning with confidence', 'A repeatable principle → facts → answer habit so you stop guessing and start applying the passage rule.')}
@@ -261,6 +262,7 @@ const pages = [
       <span class="ba-kicker">CLAT</span>
       <h1 class="ba-title">CLAT guides</h1>
       <p class="ba-lead">Strategy, pattern, roadmap and the preparation notes that matter for the Common Law Admission Test — written for students who want clarity, not noise.</p>
+      <p class="ba-meta"><time datetime="2026-12-15">Updated 15 Dec 2026</time></p>
       <div class="ba-grid">
           ${card('blog-winning-strategy.html', 'Strategy', 'Winning CLAT preparation strategy', 'A full-year shape: skills CLAT actually tests, time blocks that stick, and metrics worth tracking.')}
           ${card('blog-latest.html', 'Latest', 'Latest CLAT article', 'Fresh notes from the newest published CLAT post on the blog.')}
@@ -281,6 +283,7 @@ const pages = [
       <span class="ba-kicker">AILET</span>
       <h1 class="ba-title">AILET guides</h1>
       <p class="ba-lead">NLU Delhi’s entrance — pattern differences, prep overlap with CLAT, and focused reading so you do not treat AILET as an afterthought.</p>
+      <p class="ba-meta"><time datetime="2026-12-15">Updated 15 Dec 2026</time></p>
       <div class="ba-grid">
           ${card('clat-vs-ailet-vs-slat-2027.html', 'Compare', 'CLAT vs AILET vs SLAT', 'Where AILET diverges on pattern and priority — and how to plan one calendar for both.')}
           ${card('clat-ailet-1-year-roadmap.html', 'Roadmap', '1-year CLAT &amp; AILET roadmap', 'One phased plan that covers both papers without doubling every weekend.')}
@@ -298,6 +301,7 @@ const pages = [
       <span class="ba-kicker">English Language</span>
       <h1 class="ba-title">English Language</h1>
       <p class="ba-lead">Reading comprehension, vocabulary in context and passage skills for CLAT English — built for speed without guessing from outside knowledge.</p>
+      <p class="ba-meta"><time datetime="2026-12-15">Updated 15 Dec 2026</time></p>
       <div class="ba-grid">
           ${card('blog-winning-strategy.html', 'Strategy', 'Fit English into your year plan', 'Daily reading habits and section timing that protect comprehension under pressure.')}
           ${card('blog-latest.html', 'Latest', 'Latest live article', 'Fresh notes from the newest published post on the CLATutor blog.')}
@@ -314,6 +318,7 @@ const pages = [
       <span class="ba-kicker">Legal Reasoning</span>
       <h1 class="ba-title">Legal Reasoning</h1>
       <p class="ba-lead">Passage-based legal reasoning for law entrances — apply the principle on the page, not the statute you memorised last week.</p>
+      <p class="ba-meta"><time datetime="2026-12-15">Updated 15 Dec 2026</time></p>
       <div class="ba-grid">
           ${card('blog-crack-legal-reasoning.html', 'Guide', 'Crack Legal Reasoning with confidence', 'Underline the rule, map the facts, eliminate outside knowledge — a method you can repeat under time pressure.')}
           ${card('blog-winning-strategy.html', 'Strategy', 'Fit LR into your year plan', 'How much weekly time Legal Reasoning deserves alongside English, LR and CA.')}
@@ -330,6 +335,7 @@ const pages = [
       <span class="ba-kicker">Logical Reasoning</span>
       <h1 class="ba-title">Logical Reasoning</h1>
       <p class="ba-lead">Critical reasoning and analytical practice for law entrances — assumptions, strengthen/weaken, inferences and timed puzzle sets.</p>
+      <p class="ba-meta"><time datetime="2026-12-15">Updated 15 Dec 2026</time></p>
       <div class="ba-grid">
           ${card('blog-winning-strategy.html', 'Strategy', 'Fit Logical into your year plan', 'How much weekly time Logical Reasoning deserves alongside English, Legal and Quant.')}
           ${card('blog-analyse-mocks.html', 'Mocks', 'Analyse mock tests effectively', 'Track Logical mistakes from mocks with an error log and a next-48-hours drill.')}
@@ -346,6 +352,7 @@ const pages = [
       <span class="ba-kicker">Quantitative Techniques</span>
       <h1 class="ba-title">Quantitative Techniques</h1>
       <p class="ba-lead">Class 10-level maths done fast — percentages, DI sets, approximation and the timing discipline that keeps Quant from eating the paper.</p>
+      <p class="ba-meta"><time datetime="2026-12-15">Updated 15 Dec 2026</time></p>
       <div class="ba-grid">
           ${card('blog-winning-strategy.html', 'Strategy', 'Fit Quant into your year plan', 'How much weekly time Quantitative Techniques deserves alongside the reading-heavy sections.')}
           ${card('blog-analyse-mocks.html', 'Mocks', 'Analyse mock tests effectively', 'Turn every Quant set into accuracy, speed and skip-or-solve judgement.')}
@@ -363,6 +370,7 @@ const pages = [
       <span class="ba-kicker">Mock Tests</span>
       <h1 class="ba-title">Mock tests</h1>
       <p class="ba-lead">Quality mocks and sharp analysis — the core of rigorous preparation at CLATutor, not a pile of unscored papers.</p>
+      <p class="ba-meta"><time datetime="2026-12-15">Updated 15 Dec 2026</time></p>
       <div class="ba-grid">
           ${card('blog-analyse-mocks.html', 'Guide', 'Analyse mock tests effectively', 'Score → error log → next plan: turn every paper into accuracy, speed and strategy gains.')}
           ${card('blog-preparation.html', 'Approach', 'Why mock quality matters', 'CLATutor’s philosophy: carefully designed mocks that mirror the real pattern.')}
@@ -380,6 +388,7 @@ const pages = [
       <span class="ba-kicker">Current Affairs &amp; GK</span>
       <h1 class="ba-title">Current Affairs &amp; GK</h1>
       <p class="ba-lead">Law-entrance current affairs and General Knowledge — what to note, how to revise, and where to practise without drowning in generic news dumps.</p>
+      <p class="ba-meta"><time datetime="2026-12-15">Updated 15 Dec 2026</time></p>
       <div class="ba-grid">
           ${card('blog-ca-for-clat.html', 'Guide', 'Important CA for CLAT', 'Sources worth trusting, short notes that stick, and a weekly revision loop.')}
           ${card('clatgk&amp;ck.html', 'Hub', 'CLAT GK &amp; CA hub', 'Daily and monthly resources organised for CLAT-style current affairs and GK.')}
@@ -397,6 +406,7 @@ const pages = [
       <span class="ba-kicker">NLUs</span>
       <h1 class="ba-title">NLUs</h1>
       <p class="ba-lead">National Law Universities accepting CLAT — colleges, counselling and the next steps from scorecard to seat.</p>
+      <p class="ba-meta"><time datetime="2026-12-15">Updated 15 Dec 2026</time></p>
       <div class="ba-grid">
           ${card('clat-nlus.html', 'Colleges', 'NLUs accepting CLAT', 'Campus list and the basics you need before counselling season.')}
           ${card('clat-results.html', 'Results', 'Results &amp; counselling', 'From scorecard to seat — what to expect after the exam.')}
@@ -414,7 +424,7 @@ const pages = [
     body: `      <p class="ba-crumb"><a href="../blog.html">Blog</a> / Preparation</p>
       <span class="ba-kicker">Preparation</span>
       <h1 class="ba-title">Experienced Faculty. Rigorous Preparation. Quality Learning.</h1>
-      <p class="ba-meta">CLATutor approach · Bengaluru</p>
+      <p class="ba-meta"><time datetime="2026-12-15">Updated 15 Dec 2026</time> · CLATutor approach · Bengaluru</p>
       <div class="ba-prose">
         <h2>Experienced Faculty</h2>
         <p>At CLATutor, students are guided by a highly experienced faculty team, including several mentors from National Law School of India University (NLSIU), Bengaluru. Their academic expertise and practical insights help students develop a strong understanding of the subjects and build confidence for competitive law entrance examinations.</p>
@@ -444,7 +454,7 @@ ${related(
     body: `      <p class="ba-crumb"><a href="../blog.html">Blog</a> / <a href="blog-clat.html">CLAT</a> / Strategy</p>
       <span class="ba-kicker">CLAT Preparation</span>
       <h1 class="ba-title">How to Build a Winning CLAT Preparation Strategy</h1>
-      <p class="ba-meta">8 min read · CLATutor Team</p>
+      <p class="ba-meta"><time datetime="2026-12-15">Updated 15 Dec 2026</time> · 8 min read · CLATutor Team</p>
       <p class="ba-lead">A complete guide with a smart study plan, time management tips and expert advice — built for students who want consistency, not last-minute panic.</p>
       <div class="ba-prose">
         <h2>Start with the skills CLAT actually tests</h2>
@@ -485,7 +495,7 @@ ${related(
     body: `      <p class="ba-crumb"><a href="../blog.html">Blog</a> / <a href="blog-legal-reasoning.html">Legal Reasoning</a></p>
       <span class="ba-kicker">Legal Reasoning</span>
       <h1 class="ba-title">Crack Legal Reasoning with Confidence</h1>
-      <p class="ba-meta">6 min read · CLATutor Team</p>
+      <p class="ba-meta"><time datetime="2026-12-15">Updated 15 Dec 2026</time> · 6 min read · CLATutor Team</p>
       <p class="ba-lead">Principle, facts, answer — a repeatable method for passage-based legal reasoning without memorising statutes.</p>
       <div class="ba-prose">
         <h2>What the section really asks</h2>
@@ -519,7 +529,7 @@ ${related(
     body: `      <p class="ba-crumb"><a href="../blog.html">Blog</a> / <a href="blog-mock-tests.html">Mock Tests</a></p>
       <span class="ba-kicker">Mock Tests</span>
       <h1 class="ba-title">How to Analyse Mock Tests Effectively</h1>
-      <p class="ba-meta">7 min read · CLATutor Team</p>
+      <p class="ba-meta"><time datetime="2026-12-15">Updated 15 Dec 2026</time> · 7 min read · CLATutor Team</p>
       <p class="ba-lead">A mock without analysis is just a score. Here is how to turn each paper into better accuracy, timing and strategy.</p>
       <div class="ba-prose">
         <h2>Right after the mock</h2>
@@ -553,7 +563,7 @@ ${related(
     body: `      <p class="ba-crumb"><a href="../blog.html">Blog</a> / <a href="blog-current-affairs.html">Current Affairs &amp; GK</a></p>
       <span class="ba-kicker">Current Affairs &amp; GK</span>
       <h1 class="ba-title">Important Current Affairs for CLAT</h1>
-      <p class="ba-meta">5 min read · CLATutor Team</p>
+      <p class="ba-meta"><time datetime="2026-12-15">Updated 15 Dec 2026</time> · 5 min read · CLATutor Team</p>
       <p class="ba-lead">What to follow, how to note it, and how to revise CA without drowning in endless news.</p>
       <div class="ba-prose">
         <h2>Focus on usable news</h2>

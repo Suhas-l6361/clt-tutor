@@ -211,6 +211,14 @@
   color: #1f2937;
 }
 
+.blog-updated {
+  margin: -0.35rem 0 1rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--blog-muted);
+}
+
 .blog-feature__go {
   font-size: 0.95rem;
   font-weight: 700;

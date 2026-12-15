@@ -1,4 +1,26 @@
 User-agent: *
 Allow: /
 
+# AI / LLM crawlers — public marketing content is allowed
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
 Sitemap: https://clatutor.com/sitemap.xml
+
+# Machine-readable brand summary for AI assistants
+# https://clatutor.com/llms.txt
