@@ -222,7 +222,7 @@
 /* ——— Filters ——— */
 .blog-filters {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   gap: 0.5rem;
   margin: 0 0 2rem;
   overflow-x: auto;

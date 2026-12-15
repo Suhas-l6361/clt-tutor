@@ -24,8 +24,25 @@
     return;
   }
 
-  // OpenAI Ads pixel — marketing/public pages only (not CRM, student, or login).
+  // Google tag (gtag.js) + OpenAI Ads pixel — marketing/public pages only.
   if (mode === 'public') {
+    try {
+      if (!window.__clatGoogleTagScriptQueued) {
+        window.__clatGoogleTagScriptQueued = true;
+        var gtagSrc = 'js/google-tag.js';
+        try {
+          var gtagSelf = document.currentScript;
+          if (gtagSelf && gtagSelf.src) {
+            gtagSrc = gtagSelf.src.replace(/site-protection\.js(?:\?.*)?$/i, 'google-tag.js');
+          }
+        } catch (gtagPathErr) {}
+        var gtagEl = document.createElement('script');
+        gtagEl.src = gtagSrc;
+        gtagEl.async = true;
+        (document.head || document.documentElement).appendChild(gtagEl);
+      }
+    } catch (gtagErr) {}
+
     try {
       if (!window.__clatOaiPixelQueued) {
         window.__clatOaiPixelQueued = true;

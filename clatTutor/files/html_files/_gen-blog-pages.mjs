@@ -14,9 +14,12 @@ const filters = (active) => {
     ['../blog.html', 'All', active === 'all'],
     ['blog-clat.html', 'CLAT', active === 'clat'],
     ['blog-ailet.html', 'AILET', active === 'ailet'],
+    ['blog-english.html', 'English Language', active === 'english'],
+    ['blog-current-affairs.html', 'Current Affairs &amp; GK', active === 'ca'],
     ['blog-legal-reasoning.html', 'Legal Reasoning', active === 'legal'],
+    ['blog-logical-reasoning.html', 'Logical Reasoning', active === 'logical'],
+    ['blog-quantitative.html', 'Quantitative Techniques', active === 'quant'],
     ['blog-mock-tests.html', 'Mock Tests', active === 'mock'],
-    ['blog-current-affairs.html', 'Current Affairs', active === 'ca'],
     ['blog-nlus.html', 'NLUs', active === 'nlus'],
   ];
   return items
@@ -100,7 +103,58 @@ const footer = `  <footer class="site-footer">
     </div>
   </footer>`;
 
-function page({ title, description, canonical, activeFilter, wide, body }) {
+const ARTICLE_FILES = new Set([
+  'blog-winning-strategy.html',
+  'blog-crack-legal-reasoning.html',
+  'blog-analyse-mocks.html',
+  'blog-ca-for-clat.html',
+  'blog-preparation.html',
+]);
+
+const OG_IMAGE = 'https://clatutor.com/image/Clat%20Logo.png';
+const SITE_VERIFICATION = 'nihNFmyE89dhunfEUS1DG81zyo1o6rreY-kY7-jJNxQ';
+
+function ogTitleFrom(title) {
+  return title.replace(/\s*\|\s*CLATutor(?:\s+Blog)?\s*$/i, '').trim();
+}
+
+function page({ title, description, file, activeFilter, wide, body }) {
+  const canonical = `https://clatutor.com/html_files/${file}`;
+  const ogT = ogTitleFrom(title);
+  const isArticle = ARTICLE_FILES.has(file);
+  const ogType = isArticle ? 'article' : 'website';
+  const jsonLd = isArticle
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BlogPosting',
+        headline: ogT,
+        description,
+        author: { '@type': 'Organization', name: 'CLATutor Team' },
+        publisher: {
+          '@type': 'Organization',
+          name: 'CLATutor',
+          url: 'https://clatutor.com',
+          logo: { '@type': 'ImageObject', url: OG_IMAGE },
+        },
+        mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+        image: [OG_IMAGE],
+        inLanguage: 'en-IN',
+      }
+    : {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: ogT,
+        description,
+        url: canonical,
+        publisher: {
+          '@type': 'Organization',
+          name: 'CLATutor',
+          url: 'https://clatutor.com',
+          logo: { '@type': 'ImageObject', url: OG_IMAGE },
+        },
+        inLanguage: 'en-IN',
+      };
+
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -108,7 +162,22 @@ function page({ title, description, canonical, activeFilter, wide, body }) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${title}</title>
   <meta name="description" content="${description}" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="CLATutor" />
+  <meta name="google-site-verification" content="${SITE_VERIFICATION}" />
   <link rel="canonical" href="${canonical}" />
+  <meta property="og:type" content="${ogType}" />
+  <meta property="og:site_name" content="CLATutor" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:title" content="${ogT}" />
+  <meta property="og:description" content="${description}" />
+  <meta property="og:url" content="${canonical}" />
+  <meta property="og:image" content="${OG_IMAGE}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${ogT}" />
+  <meta name="twitter:description" content="${description}" />
+  <meta name="twitter:image" content="${OG_IMAGE}" />
+  <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
   <link rel="icon" type="image/png" href="../image/Clat%20Logo.png" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Poppins:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
@@ -116,6 +185,15 @@ function page({ title, description, canonical, activeFilter, wide, body }) {
   <link rel="stylesheet" href="../css/header-nav.css" />
   <link rel="stylesheet" href="../css/index.css" />
   <link rel="stylesheet" href="../css/blog-article.css?v=20261214mod4" />
+  <!-- Google tag (gtag.js) AW-762412452 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-762412452"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    window.__clatGoogleTagQueued = true;
+    gtag('js', new Date());
+    gtag('config', 'AW-762412452');
+  </script>
   <script src="../js/site-protection.js" data-protection-mode="public" defer></script>
 </head>
 <body class="page-public page-blog-article">
@@ -211,10 +289,25 @@ const pages = [
       </div>`,
   },
   {
+    file: 'blog-english.html',
+    title: 'English Language Articles | CLATutor Blog',
+    description: 'English language and reading comprehension guides for CLAT and law entrances.',
+    activeFilter: 'english',
+    wide: true,
+    body: `      <p class="ba-crumb"><a href="../blog.html">Blog</a> / English Language</p>
+      <span class="ba-kicker">English Language</span>
+      <h1 class="ba-title">English Language</h1>
+      <p class="ba-lead">Reading comprehension, vocabulary in context and passage skills for CLAT English — built for speed without guessing from outside knowledge.</p>
+      <div class="ba-grid">
+          ${card('blog-winning-strategy.html', 'Strategy', 'Fit English into your year plan', 'Daily reading habits and section timing that protect comprehension under pressure.')}
+          ${card('blog-latest.html', 'Latest', 'Latest live article', 'Fresh notes from the newest published post on the CLATutor blog.')}
+          ${card('blog-clat.html', 'CLAT', 'CLAT guides hub', 'Strategy, pattern and section guides for the Common Law Admission Test.')}
+      </div>`,
+  },
+  {
     file: 'blog-legal-reasoning.html',
     title: 'Legal Reasoning Articles | CLATutor Blog',
     description: 'Legal reasoning guides for CLAT and other law entrances.',
-    canonical: 'blog-legal-reasoning.html',
     activeFilter: 'legal',
     wide: true,
     body: `      <p class="ba-crumb"><a href="../blog.html">Blog</a> / Legal Reasoning</p>
@@ -225,6 +318,38 @@ const pages = [
           ${card('blog-crack-legal-reasoning.html', 'Guide', 'Crack Legal Reasoning with confidence', 'Underline the rule, map the facts, eliminate outside knowledge — a method you can repeat under time pressure.')}
           ${card('blog-winning-strategy.html', 'Strategy', 'Fit LR into your year plan', 'How much weekly time Legal Reasoning deserves alongside English, LR and CA.')}
           ${card('clat-vs-ailet-vs-slat-2027.html', 'Exams', 'LR across exams', 'How Legal Reasoning shows up differently across CLAT, AILET and SLAT.')}
+      </div>`,
+  },
+  {
+    file: 'blog-logical-reasoning.html',
+    title: 'Logical Reasoning Articles | CLATutor Blog',
+    description: 'Logical reasoning guides for CLAT — critical reasoning, arguments and analytical practice.',
+    activeFilter: 'logical',
+    wide: true,
+    body: `      <p class="ba-crumb"><a href="../blog.html">Blog</a> / Logical Reasoning</p>
+      <span class="ba-kicker">Logical Reasoning</span>
+      <h1 class="ba-title">Logical Reasoning</h1>
+      <p class="ba-lead">Critical reasoning and analytical practice for law entrances — assumptions, strengthen/weaken, inferences and timed puzzle sets.</p>
+      <div class="ba-grid">
+          ${card('blog-winning-strategy.html', 'Strategy', 'Fit Logical into your year plan', 'How much weekly time Logical Reasoning deserves alongside English, Legal and Quant.')}
+          ${card('blog-analyse-mocks.html', 'Mocks', 'Analyse mock tests effectively', 'Track Logical mistakes from mocks with an error log and a next-48-hours drill.')}
+          ${card('blog-clat.html', 'CLAT', 'CLAT guides hub', 'Strategy, pattern and section guides for the Common Law Admission Test.')}
+      </div>`,
+  },
+  {
+    file: 'blog-quantitative.html',
+    title: 'Quantitative Techniques Articles | CLATutor Blog',
+    description: 'Quantitative Techniques guides for CLAT — Class 10 maths, data interpretation and speed.',
+    activeFilter: 'quant',
+    wide: true,
+    body: `      <p class="ba-crumb"><a href="../blog.html">Blog</a> / Quantitative Techniques</p>
+      <span class="ba-kicker">Quantitative Techniques</span>
+      <h1 class="ba-title">Quantitative Techniques</h1>
+      <p class="ba-lead">Class 10-level maths done fast — percentages, DI sets, approximation and the timing discipline that keeps Quant from eating the paper.</p>
+      <div class="ba-grid">
+          ${card('blog-winning-strategy.html', 'Strategy', 'Fit Quant into your year plan', 'How much weekly time Quantitative Techniques deserves alongside the reading-heavy sections.')}
+          ${card('blog-analyse-mocks.html', 'Mocks', 'Analyse mock tests effectively', 'Turn every Quant set into accuracy, speed and skip-or-solve judgement.')}
+          ${card('blog-clat.html', 'CLAT', 'CLAT guides hub', 'Strategy, pattern and section guides for the Common Law Admission Test.')}
       </div>`,
   },
   {
@@ -247,18 +372,17 @@ const pages = [
   },
   {
     file: 'blog-current-affairs.html',
-    title: 'Current Affairs Articles | CLATutor Blog',
-    description: 'Current affairs and GK guides for CLAT aspirants.',
-    canonical: 'blog-current-affairs.html',
+    title: 'Current Affairs &amp; GK Articles | CLATutor Blog',
+    description: 'Current affairs and General Knowledge guides for CLAT aspirants.',
     activeFilter: 'ca',
     wide: true,
-    body: `      <p class="ba-crumb"><a href="../blog.html">Blog</a> / Current Affairs</p>
-      <span class="ba-kicker">Current Affairs</span>
-      <h1 class="ba-title">Current affairs</h1>
-      <p class="ba-lead">Law-entrance CA — what to note, how to revise, and where to practise without drowning in generic news dumps.</p>
+    body: `      <p class="ba-crumb"><a href="../blog.html">Blog</a> / Current Affairs &amp; GK</p>
+      <span class="ba-kicker">Current Affairs &amp; GK</span>
+      <h1 class="ba-title">Current Affairs &amp; GK</h1>
+      <p class="ba-lead">Law-entrance current affairs and General Knowledge — what to note, how to revise, and where to practise without drowning in generic news dumps.</p>
       <div class="ba-grid">
           ${card('blog-ca-for-clat.html', 'Guide', 'Important CA for CLAT', 'Sources worth trusting, short notes that stick, and a weekly revision loop.')}
-          ${card('clatgk&amp;ck.html', 'Hub', 'CLAT GK &amp; CA hub', 'Daily and monthly resources organised for CLAT-style current affairs.')}
+          ${card('clatgk&amp;ck.html', 'Hub', 'CLAT GK &amp; CA hub', 'Daily and monthly resources organised for CLAT-style current affairs and GK.')}
           ${card('blog-winning-strategy.html', 'Strategy', 'Fit CA into your week', 'Sustainable news habits that survive a long prep year.')}
       </div>`,
   },
@@ -426,8 +550,8 @@ ${related(
     canonical: 'blog-ca-for-clat.html',
     activeFilter: 'ca',
     wide: false,
-    body: `      <p class="ba-crumb"><a href="../blog.html">Blog</a> / <a href="blog-current-affairs.html">Current Affairs</a></p>
-      <span class="ba-kicker">Current Affairs</span>
+    body: `      <p class="ba-crumb"><a href="../blog.html">Blog</a> / <a href="blog-current-affairs.html">Current Affairs &amp; GK</a></p>
+      <span class="ba-kicker">Current Affairs &amp; GK</span>
       <h1 class="ba-title">Important Current Affairs for CLAT</h1>
       <p class="ba-meta">5 min read · CLATutor Team</p>
       <p class="ba-lead">What to follow, how to note it, and how to revise CA without drowning in endless news.</p>
