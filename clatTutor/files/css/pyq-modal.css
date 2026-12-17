@@ -21,22 +21,22 @@
   justify-content: center;
   flex-wrap: wrap;
   gap: 0.45rem 0.75rem;
-  color: #fff;
+  color: #0a0a0a;
   background:
-    linear-gradient(90deg, #e06a12 0%, #f47b20 48%, #ff8c3a 100%);
-  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.08);
+    linear-gradient(90deg, #e6b800 0%, #ffcc00 48%, #ffd84a 100%);
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.06);
   transition:
     filter 0.18s ease,
     box-shadow 0.18s ease;
 }
 
 .announce-bar--cta:hover {
-  filter: brightness(1.04);
+  filter: brightness(1.03);
   text-decoration: none;
-  color: #fff;
+  color: #0a0a0a;
   box-shadow:
-    inset 0 -1px 0 rgba(0, 0, 0, 0.08),
-    0 4px 14px rgba(244, 123, 32, 0.28);
+    inset 0 -1px 0 rgba(0, 0, 0, 0.06),
+    0 4px 14px rgba(230, 184, 0, 0.28);
 }
 
 .announce-bar--cta:focus-visible {
@@ -46,7 +46,7 @@
 
 .announce-bar__lead {
   font-weight: 650;
-  color: rgba(255, 255, 255, 0.96);
+  color: #0a0a0a;
 }
 
 .announce-bar__icon {
@@ -67,7 +67,7 @@
   font-size: 0.8rem;
   font-weight: 750;
   letter-spacing: 0.02em;
-  color: #9a3412;
+  color: #0a0a0a;
   background: #fff;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
   transition: transform 0.15s ease, background 0.15s ease;
@@ -75,7 +75,7 @@
 
 .announce-bar--cta:hover .announce-bar__action {
   transform: translateY(-1px);
-  background: #fff8f3;
+  background: #fffef5;
 }
 
 /* Above sticky header (z-index 10000) so the bar stays clickable */

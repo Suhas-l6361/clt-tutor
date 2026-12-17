@@ -184,7 +184,7 @@ function page({ title, description, file, activeFilter, wide, body }) {
   <link rel="stylesheet" href="../css/app.css" />
   <link rel="stylesheet" href="../css/header-nav.css" />
   <link rel="stylesheet" href="../css/index.css" />
-  <link rel="stylesheet" href="../css/blog-article.css?v=20261214mod4" />
+  <link rel="stylesheet" href="../css/blog-article.css?v=20260417logoY1" />
   <!-- Google tag (gtag.js) AW-762412452 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=AW-762412452"></script>
   <script>

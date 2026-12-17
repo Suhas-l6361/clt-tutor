@@ -319,11 +319,13 @@
       if (wrapEl && trackEl) {
         wrapEl.hidden = false;
         var cards = upcomingList
+          .slice(0, 4)
           .map(function (item) {
             return renderDueFeesCard(item, lookup, isUrgentDue(item));
           })
           .join('');
-        trackEl.innerHTML = cards + cards;
+        /* Overview list layout — no marquee clone */
+        trackEl.innerHTML = cards;
       }
 
       applyDueFeesAvatars();

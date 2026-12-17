@@ -416,15 +416,15 @@
       esc(a.name) +
       '" data-crm-img="' +
       esc(a.imgKey || '') +
-      '"></div></div>' +
-      '<span class="crm-marquee-card__pct">' +
-      esc(pctLabel) +
-      '</span></div>' +
+      '"></div></div></div>' +
       '<p class="crm-marquee-card__name" title="' +
       esc(a.name) +
       '">' +
       esc(a.name) +
       '</p>' +
+      '<span class="crm-marquee-card__pct">' +
+      esc(pctLabel) +
+      '</span>' +
       '<p class="crm-marquee-card__branch" title="' +
       esc(a.branch) +
       '"><i class="fa-solid fa-location-dot"></i> ' +
@@ -438,15 +438,15 @@
     var track = document.getElementById('crm-marquee-track');
     if (!section || !track) return;
 
+    section.hidden = false;
     if (!highlights || !highlights.length) {
-      section.hidden = true;
-      track.innerHTML = '';
+      track.innerHTML =
+        '<p class="crm-ov-scores__empty">No recent test scores yet.</p>';
       return;
     }
 
-    var cards = highlights.map(renderMarqueeCard).join('');
-    track.innerHTML = cards + cards;
-    section.hidden = false;
+    var limited = highlights.slice(0, 8);
+    track.innerHTML = limited.map(renderMarqueeCard).join('');
     applyDashboardAttendeeAvatars();
   }
 
@@ -1112,9 +1112,66 @@
     if (insights) insights.hidden = false;
   }
 
+  function renderOverviewActivity(attendees) {
+    var list = document.getElementById('crm-ov-activity-list');
+    if (!list) return;
+    var rows = (attendees || []).slice(0, 5);
+    if (!rows.length) {
+      list.innerHTML =
+        '<li class="crm-ov-activity__empty" id="crm-ov-activity-empty">No recent test activity yet.</li>';
+      return;
+    }
+    list.innerHTML = rows
+      .map(function (a) {
+        var name = a.name || 'Student';
+        var initials = getInitials(name);
+        var when = a.date ? relativeTimeLabel(a.date) : '';
+        var score = isFinite(a.score) ? formatPct(a.score) : '';
+        return (
+          '<li class="crm-ov-activity__item">' +
+          '<span class="crm-ov-activity__avatar" aria-hidden="true">' +
+          esc(initials) +
+          '</span>' +
+          '<div class="crm-ov-activity__copy">' +
+          '<p class="crm-ov-activity__name">' +
+          esc(name) +
+          '</p>' +
+          '<p class="crm-ov-activity__desc">Submitted a test' +
+          (score ? ' · ' + esc(score) : '') +
+          '</p>' +
+          '</div>' +
+          '<div class="crm-ov-activity__meta">' +
+          (when ? '<span class="crm-ov-activity__time">' + esc(when) + '</span>' : '') +
+          '<span class="crm-ov-activity__tag crm-ov-activity__tag--test">Test</span>' +
+          '</div>' +
+          '</li>'
+        );
+      })
+      .join('');
+  }
+
+  function relativeTimeLabel(iso) {
+    try {
+      var t = new Date(iso).getTime();
+      if (!isFinite(t)) return '';
+      var diff = Math.max(0, Date.now() - t);
+      var mins = Math.floor(diff / 60000);
+      if (mins < 1) return 'Just now';
+      if (mins < 60) return mins + ' min ago';
+      var hrs = Math.floor(mins / 60);
+      if (hrs < 24) return hrs + ' hr ago';
+      var days = Math.floor(hrs / 24);
+      if (days < 7) return days + ' day' + (days === 1 ? '' : 's') + ' ago';
+      return new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+    } catch (e) {
+      return '';
+    }
+  }
+
   function renderDashboard(data) {
     renderKpis(data);
     renderMarqueeSection(data.tests.latestHighlights);
+    renderOverviewActivity(data.tests.attendees);
     renderInsights(data);
     renderAnalyticsCards(data);
   }
@@ -1122,6 +1179,7 @@
   function renderTestAttemptSections(data) {
     renderKpis(data);
     renderMarqueeSection(data.tests.latestHighlights);
+    renderOverviewActivity(data.tests.attendees);
     renderInsights(data);
     renderTestsSection(data.tests);
   }
@@ -1473,11 +1531,13 @@
               esc(a.branch) +
               '</td><td>' +
               esc(a.batch) +
-              '</td><td class="crm-dash-test-full">' +
+              '</td><td><div class="crm-attempt-score">' +
+              '<span class="crm-attempt-score__test">' +
               esc(a.testTitle) +
-              '</td><td class="crm-metrics-num"><span class="crm-score-pill">' +
+              '</span>' +
+              '<span class="crm-score-pill">' +
               esc(isFinite(a.score) ? formatPct(a.score) : '—') +
-              '</span></td><td class="crm-dash-date">' +
+              '</span></div></td><td class="crm-dash-date">' +
               esc(formatShortDate(a.date)) +
               '</td></tr>'
             );
@@ -1486,7 +1546,7 @@
         attEl.innerHTML =
           '<div class="crm-metrics-table-wrap crm-metrics-table-wrap--attendees">' +
           '<table class="crm-metrics-table crm-metrics-table--attendees">' +
-          '<thead><tr><th>Student</th><th>Branch</th><th>Batch</th><th>Test</th><th>Score</th><th>Date</th></tr></thead>' +
+          '<thead><tr><th>Student</th><th>Branch</th><th>Batch</th><th>Test &amp; score</th><th>Date</th></tr></thead>' +
           '<tbody>' +
           attRows +
           '</tbody></table></div>';
@@ -1644,8 +1704,14 @@
     });
     el.innerHTML = insights
       .map(function (item) {
+        var href =
+          'retrival.html?role=student&branch=' + encodeURIComponent(item.title || '');
         return (
-          '<article class="crm-insight">' +
+          '<a class="crm-insight" href="' +
+          esc(href) +
+          '" aria-label="Open ' +
+          esc(item.title) +
+          ' students">' +
           '<div class="crm-insight__icon"><i class="fa-solid ' +
           esc(item.icon) +
           '"></i></div>' +
@@ -1658,7 +1724,7 @@
           '</p>' +
           '<p class="crm-insight__sub">' +
           esc(item.sub) +
-          '</p></div></article>'
+          '</p></div></a>'
         );
       })
       .join('');

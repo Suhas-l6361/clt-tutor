@@ -3430,7 +3430,7 @@ tbody tr:last-child td {
   white-space: nowrap;
 }
 
-/* ——— Site footer (CLATutor-style: dark band + amber bar) ——— */
+/* ——— Site footer (CLATutor-style: dark band + logo yellow bar) ——— */
 .site-footer {
   margin-top: 0;
 }
@@ -3798,8 +3798,8 @@ tbody tr:last-child td {
 }
 
 .site-footer__bar {
-  background: var(--accent);
-  color: #fff;
+  background: #ffcc00;
+  color: #0a0a0a;
   padding: 0.9rem 0;
   border-top: none;
   border-radius: 12px 12px 0 0;
@@ -3825,7 +3825,7 @@ tbody tr:last-child td {
   font-size: 0.86rem;
   font-weight: 600;
   line-height: 1.35;
-  color: #fff;
+  color: #0a0a0a;
 }
 
 .site-footer__meta-line {
@@ -3833,7 +3833,7 @@ tbody tr:last-child td {
   font-size: 0.76rem;
   font-weight: 500;
   line-height: 1.35;
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(10, 10, 10, 0.75);
 }
 
 .site-footer__credit {
@@ -3870,11 +3870,12 @@ tbody tr:last-child td {
 .site-footer__legal a {
   font-size: 0.86rem;
   font-weight: 600;
-  color: #fff;
+  color: #0a0a0a;
   text-decoration: none;
 }
 
 .site-footer__legal a:hover {
+  color: #5c4500;
   text-decoration: underline;
   text-underline-offset: 3px;
 }

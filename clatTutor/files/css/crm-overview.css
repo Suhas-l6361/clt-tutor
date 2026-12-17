@@ -1,0 +1,2226 @@
+/**
+ * Overview-only. Do not load on other CRM pages unless intentional.
+ *
+ * CRM Overview — Part 1 visual redesign (MAIN CONTENT only).
+ * Load AFTER crm-shell.css. Every rule is scoped under body.app-body.crm-dashboard.
+ * No sidebar / sidebar-nav / brand rules live here.
+ *
+ * Tokens: page #f4f6f9 · cards #fff (r16-18) · shadow 0 8px 24px rgba(15,23,42,.06)
+ *         navy #0b1f4d · yellow #ffcc00 · muted #64748b · borders #e8eef5
+ */
+
+body.app-body.crm-dashboard {
+  --ov-bg: #f4f6f9;
+  --ov-card: #ffffff;
+  --ov-navy: #0b1f4d;
+  --ov-navy-2: #16306f;
+  --ov-yellow: #ffcc00;
+  --ov-muted: #64748b;
+  --ov-line: #e8eef5;
+  --ov-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  --ov-shadow-hover: 0 12px 30px rgba(15, 23, 42, 0.1);
+  --ov-radius: 16px;
+  --ov-radius-sm: 14px;
+  --ov-gap: 0.85rem;
+
+  --ov-blue: #2f6bff;
+  --ov-blue-soft: #e8f0ff;
+  --ov-amber: #d98a00;
+  --ov-amber-soft: #fff3d1;
+  --ov-green: #12a05c;
+  --ov-green-soft: #dcf7e8;
+  --ov-purple: #7a45e0;
+  --ov-purple-soft: #efe6ff;
+  --ov-rose: #e11d48;
+  --ov-rose-soft: #ffe4ea;
+  --ov-red: #dc2626;
+
+  background: var(--ov-bg);
+}
+
+/* Respect the HTML hidden attribute inside the overview column */
+body.app-body.crm-dashboard .crm-wrap [hidden] {
+  display: none !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* Main column chrome                                                  */
+/* ------------------------------------------------------------------ */
+body.app-body.crm-dashboard .main-wrap {
+  background: var(--ov-bg);
+  color: var(--ov-navy);
+}
+
+body.app-body.crm-dashboard .topbar {
+  background: rgba(255, 255, 255, 0.94);
+  -webkit-backdrop-filter: saturate(160%) blur(8px);
+  backdrop-filter: saturate(160%) blur(8px);
+  border-bottom: 1px solid var(--ov-line);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+body.app-body.crm-dashboard .topbar h1 {
+  color: var(--ov-navy);
+  font-weight: 800;
+}
+
+body.app-body.crm-dashboard .page-content {
+  background: transparent;
+  padding: 1rem 1.15rem 1.5rem;
+  box-sizing: border-box;
+}
+
+body.app-body.crm-dashboard .crm-wrap {
+  display: grid;
+  gap: var(--ov-gap);
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin-inline: 0;
+}
+
+body.app-body.crm-dashboard .crm-wrap > * {
+  min-width: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* 1. Welcome                                                          */
+/* ------------------------------------------------------------------ */
+body.app-body.crm-dashboard .crm-hero,
+body.app-body.crm-dashboard .crm-ov-welcome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+body.app-body.crm-dashboard .crm-hero h2,
+body.app-body.crm-dashboard .crm-ov-welcome h2,
+body.app-body.crm-dashboard .crm-ov-welcome__title {
+  margin: 0;
+  font-size: clamp(1.45rem, 1.6vw + 0.9rem, 2rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--ov-navy);
+}
+
+body.app-body.crm-dashboard .crm-hero p,
+body.app-body.crm-dashboard .crm-ov-welcome__sub {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ov-muted);
+}
+
+/* Date pill */
+body.app-body.crm-dashboard .crm-hero > .crm-pill,
+body.app-body.crm-dashboard .crm-ov-welcome > .crm-pill,
+body.app-body.crm-dashboard .crm-ov-welcome__date {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.7rem 1.15rem;
+  background: var(--ov-card);
+  border: 1px solid var(--ov-line);
+  border-radius: 999px;
+  box-shadow: var(--ov-shadow);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ov-navy);
+  white-space: nowrap;
+}
+
+body.app-body.crm-dashboard .crm-pill i {
+  color: var(--ov-blue);
+}
+
+/* Branch filter */
+body.app-body.crm-dashboard .crm-branch-filter {
+  gap: 0.5rem 0.75rem;
+  margin-top: 0.9rem;
+}
+
+body.app-body.crm-dashboard .crm-branch-filter label {
+  color: var(--ov-muted);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+body.app-body.crm-dashboard .crm-branch-filter select {
+  min-width: 190px;
+  background: var(--ov-card);
+  color: var(--ov-navy);
+  border: 1px solid var(--ov-line);
+  border-radius: 12px;
+  padding: 0.5rem 0.8rem;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+body.app-body.crm-dashboard .crm-branch-filter select:hover {
+  border-color: #cdd8e6;
+}
+
+body.app-body.crm-dashboard .crm-branch-filter select:focus-visible {
+  outline: 2px solid var(--ov-yellow);
+  outline-offset: 2px;
+  border-color: var(--ov-yellow);
+}
+
+/* ------------------------------------------------------------------ */
+/* Workshop / action strip — kept usable, visually quiet                */
+/* ------------------------------------------------------------------ */
+body.app-body.crm-dashboard .crm-workshop-overview {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  opacity: 0.72;
+  transition: opacity 0.18s ease;
+}
+
+body.app-body.crm-dashboard .crm-workshop-overview:hover,
+body.app-body.crm-dashboard .crm-workshop-overview:focus-within {
+  opacity: 1;
+}
+
+body.app-body.crm-dashboard .crm-workshop-overview__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.55rem;
+  margin: 0;
+}
+
+body.app-body.crm-dashboard .crm-workshop-overview .enrollment-btn {
+  padding: 0.42rem 0.8rem;
+  min-height: 0;
+  background: var(--ov-card);
+  color: var(--ov-navy);
+  border: 1px solid var(--ov-line);
+  border-radius: 999px;
+  box-shadow: none;
+  font-size: 0.74rem;
+  font-weight: 700;
+  gap: 0.4rem;
+}
+
+body.app-body.crm-dashboard .crm-workshop-overview .enrollment-btn:hover {
+  border-color: var(--ov-yellow);
+  background: #fffbea;
+}
+
+body.app-body.crm-dashboard .crm-workshop-overview .enrollment-btn:focus-visible {
+  outline: 2px solid var(--ov-yellow);
+  outline-offset: 2px;
+}
+
+body.app-body.crm-dashboard .crm-workshop-overview .enrollment-btn i {
+  color: var(--ov-amber);
+  font-size: 0.78rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* 2. KPI cards                                                        */
+/* ------------------------------------------------------------------ */
+body.app-body.crm-dashboard .crm-kpis,
+body.app-body.crm-dashboard .crm-ov-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--ov-gap);
+  margin: 0;
+}
+
+body.app-body.crm-dashboard .crm-kpi,
+body.app-body.crm-dashboard .crm-ov-kpi {
+  --kpi-fg: var(--ov-blue);
+  --kpi-bg: var(--ov-blue-soft);
+  --kpi-wave: rgba(47, 107, 255, 0.1);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 0.95rem 1rem 1.65rem;
+  background: var(--ov-card);
+  border: 1px solid var(--ov-line);
+  border-radius: var(--ov-radius);
+  box-shadow: var(--ov-shadow);
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+body.app-body.crm-dashboard a.crm-kpi:focus-visible,
+body.app-body.crm-dashboard a.crm-ov-kpi:focus-visible {
+  outline: 2px solid var(--ov-navy);
+  outline-offset: 2px;
+}
+
+body.app-body.crm-dashboard .crm-ov-kpi--blue {
+  --kpi-fg: var(--ov-blue);
+  --kpi-bg: var(--ov-blue-soft);
+  --kpi-line: rgba(47, 107, 255, 0.14);
+}
+
+body.app-body.crm-dashboard .crm-ov-kpi--yellow {
+  --kpi-fg: var(--ov-amber);
+  --kpi-bg: var(--ov-amber-soft);
+  --kpi-line: rgba(230, 168, 0, 0.16);
+}
+
+body.app-body.crm-dashboard .crm-ov-kpi--green {
+  --kpi-fg: var(--ov-green);
+  --kpi-bg: var(--ov-green-soft);
+  --kpi-line: rgba(18, 160, 92, 0.14);
+}
+
+body.app-body.crm-dashboard .crm-ov-kpi--purple {
+  --kpi-fg: var(--ov-purple);
+  --kpi-bg: var(--ov-purple-soft);
+  --kpi-line: rgba(122, 69, 224, 0.14);
+}
+
+/* Analytics line chart (Uiverse-style draw line, light cards) */
+body.app-body.crm-dashboard .crm-ov-kpi__chart {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 52%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+body.app-body.crm-dashboard .crm-ov-kpi__chart-lines {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 0.85rem;
+}
+
+body.app-body.crm-dashboard .crm-ov-kpi__chart-lines span {
+  width: 1.5px;
+  height: 100%;
+  background: linear-gradient(
+    to top,
+    transparent 0%,
+    var(--kpi-line) 45%,
+    transparent 100%
+  );
+}
+
+body.app-body.crm-dashboard .crm-ov-kpi__chart-svg {
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  bottom: 0;
+  width: 104%;
+  height: 100%;
+  transition: transform 0.45s ease;
+}
+
+body.app-body.crm-dashboard .crm-ov-kpi:hover .crm-ov-kpi__chart-svg {
+  transform: scale(1.08);
+  transform-origin: center bottom;
+}
+
+body.app-body.crm-dashboard .crm-ov-kpi__chart-svg path {
+  fill: none;
+  opacity: 0.9;
+  animation: crm-ov-kpi-draw 7.5s ease infinite;
+}
+
+body.app-body.crm-dashboard .crm-ov-kpi--yellow .crm-ov-kpi__chart-svg path {
+  animation-delay: 0.6s;
+}
+
+body.app-body.crm-dashboard .crm-ov-kpi--green .crm-ov-kpi__chart-svg path {
+  animation-delay: 1.2s;
+}
+
+body.app-body.crm-dashboard .crm-ov-kpi--purple .crm-ov-kpi__chart-svg path {
+  animation-delay: 1.8s;
+}
+
+@keyframes crm-ov-kpi-draw {
+  0% {
+    stroke-dashoffset: 520;
+    opacity: 0.55;
+  }
+  45% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -520;
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.app-body.crm-dashboard .crm-ov-kpi__chart-svg path {
+    animation: none;
+    stroke-dashoffset: 0;
+    opacity: 0.85;
+  }
+
+  body.app-body.crm-dashboard .crm-ov-kpi:hover .crm-ov-kpi__chart-svg {
+    transform: none;
+  }
+}
+
+body.app-body.crm-dashboard .crm-kpi:hover,
+body.app-body.crm-dashboard .crm-ov-kpi:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--ov-shadow-hover);
+}
+
+/* Colored icon tile */
+body.app-body.crm-dashboard .crm-ov-kpi__icon,
+body.app-body.crm-dashboard .crm-kpi > i {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.1rem;
+  height: 3.1rem;
+  border-radius: 14px;
+  background: var(--kpi-bg);
+  color: var(--kpi-fg);
+  font-size: 1.25rem;
+}
+
+body.app-body.crm-dashboard .crm-ov-kpi__body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+/* LABEL on top */
+body.app-body.crm-dashboard .crm-kpi .lbl,
+body.app-body.crm-dashboard .crm-ov-kpi .lbl,
+body.app-body.crm-dashboard .crm-ov-kpi__lbl {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: var(--ov-muted);
+}
+
+/* Big NUMBER */
+body.app-body.crm-dashboard .crm-kpi .num,
+body.app-body.crm-dashboard .crm-ov-kpi .num,
+body.app-body.crm-dashboard .crm-ov-kpi__num {
+  margin: 0;
+  font-size: clamp(1.35rem, 0.8vw + 1.05rem, 1.75rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--ov-navy);
+}
+
+/* Green +% trend under the number */
+body.app-body.crm-dashboard .crm-ov-kpi__trend,
+body.app-body.crm-dashboard .crm-kpi .trend {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0.35rem 0 0;
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ov-green);
+}
+
+body.app-body.crm-dashboard .crm-ov-kpi__trend i,
+body.app-body.crm-dashboard .crm-kpi .trend i {
+  font-size: 0.68rem;
+}
+
+body.app-body.crm-dashboard .crm-ov-kpi__trend--down,
+body.app-body.crm-dashboard .crm-kpi .trend--down {
+  color: var(--ov-red);
+}
+
+body.app-body.crm-dashboard .crm-ov-kpi__trend small {
+  font-weight: 500;
+  color: var(--ov-muted);
+}
+
+/* Secondary / compact KPI row keeps the same soft look */
+body.app-body.crm-dashboard .crm-kpis--secondary {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+body.app-body.crm-dashboard .crm-kpi--compact {
+  align-items: center;
+  padding: 0.95rem 1.1rem;
+}
+
+body.app-body.crm-dashboard .crm-kpi--compact::after {
+  display: none;
+}
+
+body.app-body.crm-dashboard .crm-kpi--compact .num {
+  font-size: 1.35rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* 3. Middle grid: Question Report | Overdue + Due stack               */
+/* ------------------------------------------------------------------ */
+body.app-body.crm-dashboard .crm-ov-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: var(--ov-gap);
+  align-items: start;
+}
+
+body.app-body.crm-dashboard .crm-ov-left,
+body.app-body.crm-dashboard .crm-ov-col {
+  display: grid;
+  gap: var(--ov-gap);
+  min-width: 0;
+  align-content: start;
+}
+
+/* Shared white card */
+body.app-body.crm-dashboard .crm-ov-qreport,
+body.app-body.crm-dashboard .crm-ov-scores,
+body.app-body.crm-dashboard .crm-marquee-section,
+body.app-body.crm-dashboard .crm-due-fees,
+body.app-body.crm-dashboard .crm-card {
+  position: relative;
+  min-width: 0;
+  padding: 0.9rem 1rem 1rem;
+  background: var(--ov-card);
+  border: 1px solid var(--ov-line);
+  border-radius: var(--ov-radius);
+  box-shadow: var(--ov-shadow);
+}
+
+/* ---- Question Report (overview slot) ---- */
+body.app-body.crm-dashboard .crm-ov-qreport.qf-alert {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  min-height: 0;
+  padding: 0.9rem 1rem 0.95rem;
+  border: 1px solid var(--ov-line);
+  border-radius: var(--ov-radius);
+  background: var(--ov-card);
+  box-shadow: var(--ov-shadow);
+}
+
+body.app-body.crm-dashboard .crm-ov-qreport.qf-alert--open {
+  border-color: #fecaca;
+  box-shadow: var(--ov-shadow);
+}
+
+body.app-body.crm-dashboard .crm-ov-qreport.qf-alert--clear {
+  border-color: #bbf7d0;
+  background: var(--ov-card);
+}
+
+body.app-body.crm-dashboard .crm-ov-qreport .qf-alert__head {
+  align-items: center;
+  margin: 0 0 0.55rem;
+}
+
+body.app-body.crm-dashboard .crm-ov-qreport .qf-alert__icon {
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 12px;
+  background: #fff4e5;
+  color: #c47a00;
+  font-size: 1rem;
+}
+
+body.app-body.crm-dashboard .crm-ov-qreport.qf-alert--open .qf-alert__icon {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+body.app-body.crm-dashboard .crm-ov-qreport.qf-alert--clear .qf-alert__icon {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+body.app-body.crm-dashboard .crm-ov-qreport .qf-alert__title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--ov-navy);
+}
+
+body.app-body.crm-dashboard .crm-ov-qreport .qf-alert__sub {
+  margin: 0.12rem 0 0;
+  font-size: 0.76rem;
+  color: var(--ov-muted);
+}
+
+body.app-body.crm-dashboard .crm-ov-qreport .qf-alert__count {
+  padding: 0.22rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+}
+
+body.app-body.crm-dashboard .crm-ov-qreport .qf-alert__list {
+  flex: 0 1 auto;
+  gap: 0.45rem;
+  max-height: 220px;
+  padding-right: 0.15rem;
+}
+
+/* Delete requests under Question Report (fills the left stack) */
+body.app-body.crm-dashboard .crm-ov-left .crm-ov-fdreq.fd-req {
+  margin: 0;
+  padding: 0.9rem 1rem 0.95rem;
+  border: 1px solid var(--ov-line);
+  border-radius: var(--ov-radius);
+  background: var(--ov-card);
+  box-shadow: var(--ov-shadow);
+}
+
+body.app-body.crm-dashboard .crm-ov-left .fd-req__head {
+  margin-bottom: 0.55rem;
+}
+
+body.app-body.crm-dashboard .crm-ov-left .fd-req__icon {
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 12px;
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+body.app-body.crm-dashboard .crm-ov-left .fd-req__title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--ov-navy);
+}
+
+body.app-body.crm-dashboard .crm-ov-left .fd-req__sub {
+  margin: 0.12rem 0 0;
+  font-size: 0.76rem;
+  color: var(--ov-muted);
+}
+
+body.app-body.crm-dashboard .crm-ov-left .fd-req__list {
+  display: grid;
+  gap: 0.45rem;
+  max-height: 180px;
+  overflow: auto;
+}
+
+body.app-body.crm-dashboard .crm-ov-left .fd-req__item {
+  border: 1px solid var(--ov-line);
+  border-radius: 12px;
+  background: #fbfcfe;
+  padding: 0.55rem 0.65rem;
+}
+
+body.app-body.crm-dashboard .crm-ov-qreport .qf-item {
+  gap: 0.65rem;
+  padding: 0.55rem 0.6rem;
+  border: 1px solid var(--ov-line);
+  border-radius: 12px;
+  background: #fbfcfe;
+}
+
+body.app-body.crm-dashboard .crm-ov-qreport .qf-item--solved {
+  background: #f8fafc;
+  opacity: 0.92;
+}
+
+body.app-body.crm-dashboard .crm-ov-qreport .qf-item__avatar {
+  width: 2.4rem;
+  height: 2.4rem;
+  font-size: 0.7rem;
+  border-width: 1px;
+  box-shadow: none;
+}
+
+body.app-body.crm-dashboard .crm-ov-qreport .qf-item__name {
+  font-size: 0.84rem;
+  color: var(--ov-navy);
+}
+
+body.app-body.crm-dashboard .crm-ov-qreport .qf-item__who {
+  font-size: 0.68rem;
+}
+
+body.app-body.crm-dashboard .crm-ov-qreport .qf-item__message {
+  margin-top: 0.3rem;
+  padding: 0.4rem 0.55rem;
+  border-radius: 8px;
+  background: #fff;
+}
+
+body.app-body.crm-dashboard .crm-ov-qreport .qf-item__text {
+  font-size: 0.8rem;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+body.app-body.crm-dashboard .crm-ov-qreport .qf-item__solve {
+  min-width: 3.6rem;
+  padding: 0.35rem 0.4rem;
+  border-radius: 10px;
+  font-size: 0.66rem;
+}
+
+body.app-body.crm-dashboard .crm-ov-qreport .qf-alert__loading,
+body.app-body.crm-dashboard .crm-ov-qreport .qf-alert__empty,
+body.app-body.crm-dashboard .crm-ov-qreport .qf-alert__error {
+  margin: 0.35rem 0 0;
+  font-size: 0.84rem;
+}
+
+/* ---- Right column stack ---- */
+body.app-body.crm-dashboard .crm-ov-fees {
+  display: grid;
+  gap: var(--ov-gap);
+  align-content: start;
+  min-width: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+body.app-body.crm-dashboard .crm-ov-fees > .crm-overdue-fees,
+body.app-body.crm-dashboard .crm-ov-fees > .crm-due-fees {
+  margin: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Overdue fees — red tint, compact header, 2-col branch mini-cards    */
+/* ------------------------------------------------------------------ */
+body.app-body.crm-dashboard .crm-overdue-fees {
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  padding: 0.85rem 0.95rem 0.95rem;
+  background: linear-gradient(180deg, #fff1f1 0%, #fff7f7 100%);
+  border: 1px solid #fbd0d0;
+  border-radius: var(--ov-radius);
+  box-shadow: var(--ov-shadow);
+}
+
+body.app-body.crm-dashboard .crm-overdue-fees--alert {
+  border-color: #f6bcbc;
+}
+
+body.app-body.crm-dashboard .crm-overdue-fees__glow {
+  background: radial-gradient(ellipse at center, rgba(239, 68, 68, 0.07) 0%, transparent 70%);
+}
+
+body.app-body.crm-dashboard .crm-overdue-fees__head {
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 0.8rem;
+}
+
+body.app-body.crm-dashboard .crm-overdue-fees__title-wrap {
+  align-items: center;
+  gap: 0.6rem;
+}
+
+body.app-body.crm-dashboard .crm-overdue-fees__pulse {
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 10px;
+  background: var(--ov-red);
+  font-size: 0.85rem;
+  box-shadow: 0 4px 10px rgba(220, 38, 38, 0.25);
+}
+
+body.app-body.crm-dashboard .crm-overdue-fees__title {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #b91c1c;
+}
+
+body.app-body.crm-dashboard .crm-overdue-fees__sub {
+  margin: 0.1rem 0 0;
+  font-size: 0.74rem;
+  color: var(--ov-muted);
+  opacity: 1;
+}
+
+body.app-body.crm-dashboard .crm-overdue-fees__head-actions {
+  gap: 0.4rem;
+}
+
+body.app-body.crm-dashboard .crm-overdue-fees__stats {
+  padding: 0.25rem 0.6rem;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #fbd0d0;
+  border-radius: 10px;
+}
+
+body.app-body.crm-dashboard .crm-overdue-fees__stat-num {
+  color: #b91c1c;
+}
+
+body.app-body.crm-dashboard .crm-overdue-fees__stat-lbl {
+  color: var(--ov-muted);
+}
+
+body.app-body.crm-dashboard .crm-overdue-fees__count {
+  background: var(--ov-red);
+  box-shadow: none;
+}
+
+body.app-body.crm-dashboard .crm-overdue-fees__link {
+  color: #b91c1c;
+  background: #fff;
+  border: 1px solid #f6bcbc;
+  border-radius: 999px;
+}
+
+body.app-body.crm-dashboard .crm-overdue-fees__link:hover {
+  background: #fff1f1;
+  border-color: #ef9a9a;
+}
+
+body.app-body.crm-dashboard .crm-overdue-fees__grid-wrap {
+  overflow: visible;
+  max-height: none;
+}
+
+body.app-body.crm-dashboard .crm-overdue-fees__grid--branches {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+body.app-body.crm-dashboard .crm-overdue-branch-card {
+  gap: 0.2rem;
+  min-height: 0;
+  padding: 0.75rem 0.9rem;
+  background: #fff;
+  border: 1px solid #fbd0d0;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+  color: var(--ov-navy);
+}
+
+body.app-body.crm-dashboard .crm-overdue-branch-card:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: #f29b9b;
+  box-shadow: 0 10px 22px rgba(220, 38, 38, 0.1);
+}
+
+body.app-body.crm-dashboard .crm-overdue-branch-card:focus-visible {
+  outline: 2px solid var(--ov-yellow);
+  outline-offset: 2px;
+}
+
+body.app-body.crm-dashboard .crm-overdue-branch-card__city {
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  color: var(--ov-muted);
+}
+
+body.app-body.crm-dashboard .crm-overdue-branch-card__balance {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #d62839;
+}
+
+body.app-body.crm-dashboard .crm-overdue-branch-card__meta {
+  margin-top: 0.1rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ov-muted);
+}
+
+body.app-body.crm-dashboard .crm-overdue-branch-card.is-empty,
+body.app-body.crm-dashboard .crm-overdue-branch-card:disabled {
+  opacity: 0.7;
+  background: #f8fafc;
+  border-color: var(--ov-line);
+  box-shadow: none;
+}
+
+body.app-body.crm-dashboard .crm-overdue-branch-card.is-empty .crm-overdue-branch-card__balance {
+  color: var(--ov-muted);
+}
+
+/* ------------------------------------------------------------------ */
+/* Upcoming due fees — vertical list rows (marquee disabled)           */
+/* ------------------------------------------------------------------ */
+body.app-body.crm-dashboard .crm-due-fees {
+  margin: 0;
+  overflow: hidden;
+}
+
+body.app-body.crm-dashboard .crm-due-fees__head {
+  align-items: center;
+  margin: 0 0 0.45rem;
+  padding: 0;
+}
+
+body.app-body.crm-dashboard .crm-due-fees__title {
+  font-size: 1.02rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--ov-navy);
+}
+
+body.app-body.crm-dashboard .crm-due-fees__title i {
+  color: var(--ov-amber);
+}
+
+body.app-body.crm-dashboard .crm-due-fees__sub {
+  margin: 0.15rem 0 0;
+  font-size: 0.74rem;
+  color: var(--ov-muted);
+}
+
+body.app-body.crm-dashboard .crm-due-fees__hint {
+  display: none;
+}
+
+body.app-body.crm-dashboard .crm-due-fees__count {
+  background: var(--ov-amber-soft);
+  border: 0;
+  color: #b26d00;
+}
+
+body.app-body.crm-dashboard .crm-due-fees__link {
+  padding: 0.25rem 0.1rem;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ov-blue);
+}
+
+body.app-body.crm-dashboard .crm-due-fees__link:hover {
+  background: transparent;
+  text-decoration: underline !important;
+}
+
+body.app-body.crm-dashboard .crm-due-fees__loading,
+body.app-body.crm-dashboard .crm-due-fees__error,
+body.app-body.crm-dashboard .crm-due-fees__empty {
+  color: var(--ov-muted);
+}
+
+body.app-body.crm-dashboard .crm-due-fees__error {
+  color: var(--ov-red);
+}
+
+body.app-body.crm-dashboard .crm-due-fees__empty {
+  background: #f8fafc;
+  border: 1px dashed var(--ov-line);
+  border-radius: 12px;
+}
+
+/* Disable the marquee */
+body.app-body.crm-dashboard .crm-due-fees__marquee {
+  overflow: visible;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+body.app-body.crm-dashboard .crm-due-fees__track {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  width: auto;
+  animation: none;
+  transform: none;
+  will-change: auto;
+}
+
+/* Pragmatic: hide cloned duplicates, show 3 rows */
+body.app-body.crm-dashboard .crm-due-fees__track > .crm-due-fees-card:nth-child(n + 4) {
+  display: none;
+}
+
+/* Urgent strip (if rendered) also stacks */
+body.app-body.crm-dashboard .crm-due-fees__urgent {
+  margin-bottom: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: #fff8e6;
+  border: 1px solid #f6dc9a;
+  border-radius: 14px;
+  box-shadow: none;
+}
+
+body.app-body.crm-dashboard .crm-due-fees__urgent-scroll {
+  overflow: visible;
+}
+
+body.app-body.crm-dashboard .crm-due-fees__urgent-track {
+  flex-direction: column;
+  align-items: stretch;
+  width: auto;
+  min-width: 0;
+  gap: 0;
+}
+
+/* Card -> list row: [avatar] [name / branch / installment] [pill / amount / days] */
+body.app-body.crm-dashboard .crm-due-fees-card {
+  display: grid;
+  grid-template-columns: 2.7rem minmax(0, 1fr) auto;
+  grid-template-rows: repeat(3, auto);
+  column-gap: 0.85rem;
+  row-gap: 0.1rem;
+  align-items: center;
+  width: auto;
+  flex: 0 0 auto;
+  padding: 0.75rem 0;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--ov-line);
+  border-radius: 0;
+  box-shadow: none;
+  transition: background-color 0.15s ease;
+}
+
+body.app-body.crm-dashboard .crm-due-fees__track > .crm-due-fees-card:nth-child(3),
+body.app-body.crm-dashboard .crm-due-fees__track > .crm-due-fees-card:last-child {
+  border-bottom: 0;
+}
+
+body.app-body.crm-dashboard .crm-due-fees-card:hover {
+  transform: none;
+  background: #f9fbfd;
+  box-shadow: none;
+}
+
+body.app-body.crm-dashboard .crm-due-fees-card--urgent,
+body.app-body.crm-dashboard .crm-due-fees-card--overdue {
+  width: auto;
+  padding: 0.75rem 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--ov-line);
+  box-shadow: none;
+}
+
+/* visual wrapper dissolves so ring + badge become grid items */
+body.app-body.crm-dashboard .crm-due-fees-card__visual {
+  display: contents;
+}
+
+body.app-body.crm-dashboard .crm-due-fees-card__ring {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  align-self: center;
+  width: 2.7rem;
+  height: 2.7rem;
+  padding: 0;
+  background: transparent;
+  border-radius: 50%;
+  box-shadow: none;
+  animation: none;
+}
+
+body.app-body.crm-dashboard .crm-due-fees-card--urgent .crm-due-fees-card__ring,
+body.app-body.crm-dashboard .crm-due-fees-card--overdue .crm-due-fees-card__ring,
+body.app-body.crm-dashboard .crm-due-fees-card--soon .crm-due-fees-card__ring {
+  background: transparent;
+  box-shadow: none;
+  animation: none;
+}
+
+body.app-body.crm-dashboard .crm-due-fees-card__avatar {
+  background: var(--ov-blue-soft);
+  color: var(--ov-blue);
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+body.app-body.crm-dashboard .crm-due-fees-card:nth-child(3n + 2) .crm-due-fees-card__avatar {
+  background: var(--ov-purple-soft);
+  color: var(--ov-purple);
+}
+
+body.app-body.crm-dashboard .crm-due-fees-card:nth-child(3n) .crm-due-fees-card__avatar {
+  background: var(--ov-green-soft);
+  color: var(--ov-green);
+}
+
+body.app-body.crm-dashboard .crm-due-fees-card__name {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ov-navy);
+}
+
+body.app-body.crm-dashboard .crm-due-fees-card__branch {
+  grid-column: 2;
+  grid-row: 2;
+  margin: 0;
+  font-size: 0.74rem;
+  color: var(--ov-muted);
+}
+
+body.app-body.crm-dashboard .crm-due-fees-card__branch i {
+  color: var(--ov-muted);
+}
+
+body.app-body.crm-dashboard .crm-due-fees-card__install {
+  grid-column: 2;
+  grid-row: 3;
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--ov-muted);
+}
+
+body.app-body.crm-dashboard .crm-due-fees-card--soon .crm-due-fees-card__install {
+  color: var(--ov-muted);
+}
+
+/* Status pill (Due Today / Tomorrow ...) */
+body.app-body.crm-dashboard .crm-due-fees-card__due-badge {
+  position: static;
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+  max-width: 7rem;
+  padding: 0.18rem 0.6rem;
+  background: var(--ov-blue-soft);
+  color: var(--ov-blue);
+  border: 0;
+  border-radius: 999px;
+  box-shadow: none;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+body.app-body.crm-dashboard .crm-due-fees-card--soon .crm-due-fees-card__due-badge {
+  background: var(--ov-amber-soft);
+  color: #b26d00;
+}
+
+body.app-body.crm-dashboard .crm-due-fees-card--urgent .crm-due-fees-card__due-badge,
+body.app-body.crm-dashboard .crm-due-fees-card--overdue .crm-due-fees-card__due-badge {
+  background: var(--ov-rose-soft);
+  color: var(--ov-rose);
+}
+
+body.app-body.crm-dashboard .crm-due-fees-card--soon.crm-due-fees-card--urgent .crm-due-fees-card__due-badge {
+  background: var(--ov-amber-soft);
+  color: #b26d00;
+}
+
+body.app-body.crm-dashboard .crm-due-fees-card__amount {
+  grid-column: 3;
+  grid-row: 2;
+  justify-self: end;
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--ov-navy);
+}
+
+body.app-body.crm-dashboard .crm-due-fees-card__days {
+  grid-column: 3;
+  grid-row: 3;
+  justify-self: end;
+  margin: 0;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--ov-muted);
+}
+
+body.app-body.crm-dashboard .crm-due-fees-card__days--soon,
+body.app-body.crm-dashboard .crm-due-fees-card--urgent .crm-due-fees-card__days {
+  color: #b26d00;
+}
+
+body.app-body.crm-dashboard .crm-due-fees-card--overdue .crm-due-fees-card__days {
+  color: var(--ov-rose);
+}
+
+/* ------------------------------------------------------------------ */
+/* 4. Bottom: Latest Test Scores | CTA                                 */
+/* ------------------------------------------------------------------ */
+body.app-body.crm-dashboard .crm-ov-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(220px, 0.5fr);
+  gap: var(--ov-gap);
+  align-items: stretch;
+}
+
+body.app-body.crm-dashboard .crm-ov-bottom > .crm-marquee-section,
+body.app-body.crm-dashboard .crm-ov-bottom > .crm-ov-scores {
+  margin: 0;
+  height: 100%;
+}
+
+body.app-body.crm-dashboard .crm-marquee-section {
+  overflow: hidden;
+}
+
+body.app-body.crm-dashboard .crm-marquee-section__head {
+  margin: 0 0 0.65rem;
+  padding: 0;
+}
+
+body.app-body.crm-dashboard .crm-marquee-section__title {
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--ov-navy);
+}
+
+body.app-body.crm-dashboard .crm-marquee-section__title i {
+  color: var(--ov-yellow);
+}
+
+body.app-body.crm-dashboard .crm-marquee-section__hint {
+  display: none;
+}
+
+/* Disable marquee, show wrapped grid of gauges */
+body.app-body.crm-dashboard .crm-marquee {
+  overflow: visible;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+body.app-body.crm-dashboard .crm-marquee__track {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1rem 0.9rem;
+  width: auto;
+  animation: none;
+  transform: none;
+  will-change: auto;
+}
+
+body.app-body.crm-dashboard .crm-marquee__track > .crm-marquee-card:nth-child(n + 9) {
+  display: none;
+}
+
+body.app-body.crm-dashboard .crm-marquee-card {
+  flex: 0 0 auto;
+  width: 96px;
+  padding: 0;
+  text-align: center;
+  background: transparent;
+  border: 0;
+  border-radius: var(--ov-radius-sm);
+}
+
+body.app-body.crm-dashboard .crm-marquee-card__visual {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  margin: 0 auto;
+}
+
+/* Circular gauge: coloured arc + student photo in the centre */
+body.app-body.crm-dashboard .crm-marquee-card__ring {
+  --pct: 0;
+  width: 76px;
+  height: 76px;
+  padding: 5px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: conic-gradient(var(--ov-blue) calc(var(--pct) * 1%), #e8eef5 0);
+  box-shadow: none;
+}
+
+body.app-body.crm-dashboard .crm-marquee-card__ring--high {
+  background: conic-gradient(var(--ov-green) calc(var(--pct) * 1%), #e3f3ea 0);
+}
+
+body.app-body.crm-dashboard .crm-marquee-card__ring--mid {
+  background: conic-gradient(var(--ov-blue) calc(var(--pct) * 1%), #e8eef5 0);
+}
+
+body.app-body.crm-dashboard .crm-marquee-card__ring--low {
+  background: conic-gradient(#f59e0b calc(var(--pct) * 1%), #fdf0d0 0);
+}
+
+body.app-body.crm-dashboard .crm-marquee-card__avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #e8eef8, #d7e3f4);
+  color: var(--ov-navy);
+  font-size: 0.72rem;
+  font-weight: 800;
+  border: 2px solid #fff;
+  box-sizing: border-box;
+}
+
+body.app-body.crm-dashboard .crm-marquee-card__avatar img,
+body.app-body.crm-dashboard .crm-marquee-card__avatar .crm-dash-avatar-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+body.app-body.crm-dashboard .crm-marquee-card__name {
+  margin: 0.45rem 0 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ov-navy);
+}
+
+/* Score sits under the name — no overlap with photo/name */
+body.app-body.crm-dashboard .crm-marquee-card__pct {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0.28rem auto 0;
+  min-width: 2.35rem;
+  padding: 0.16rem 0.45rem;
+  background: var(--ov-navy);
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  box-shadow: none;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+body.app-body.crm-dashboard .crm-marquee-card__branch {
+  margin: 0.28rem 0 0;
+  font-size: 0.68rem;
+  color: var(--ov-muted);
+}
+
+body.app-body.crm-dashboard .crm-marquee-card__branch i {
+  color: var(--ov-muted);
+}
+
+/* ---- CTA ---- */
+body.app-body.crm-dashboard .crm-ov-cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.15rem 1.2rem;
+  background: linear-gradient(135deg, var(--ov-navy) 0%, var(--ov-navy-2) 100%);
+  color: #fff;
+  border-radius: var(--ov-radius);
+  box-shadow: 0 10px 24px rgba(11, 31, 77, 0.18);
+}
+
+body.app-body.crm-dashboard .crm-ov-cta::before {
+  content: "";
+  position: absolute;
+  right: -50px;
+  bottom: -60px;
+  width: 190px;
+  height: 190px;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 204, 0, 0.26) 0%, transparent 68%);
+}
+
+body.app-body.crm-dashboard .crm-ov-cta::after {
+  content: "";
+  position: absolute;
+  right: 1.1rem;
+  top: 1.1rem;
+  width: 64px;
+  height: 64px;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+body.app-body.crm-dashboard .crm-ov-cta__title,
+body.app-body.crm-dashboard .crm-ov-cta h2,
+body.app-body.crm-dashboard .crm-ov-cta h3 {
+  margin: 0;
+  font-size: clamp(1.25rem, 0.8vw + 1rem, 1.6rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+body.app-body.crm-dashboard .crm-ov-cta p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+body.app-body.crm-dashboard .crm-ov-cta__btn,
+body.app-body.crm-dashboard .crm-ov-cta a,
+body.app-body.crm-dashboard .crm-ov-cta button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.3rem;
+  background: var(--ov-yellow);
+  color: var(--ov-navy);
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(255, 204, 0, 0.28);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+body.app-body.crm-dashboard .crm-ov-cta__btn:hover,
+body.app-body.crm-dashboard .crm-ov-cta a:hover,
+body.app-body.crm-dashboard .crm-ov-cta button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+  box-shadow: 0 12px 24px rgba(255, 204, 0, 0.36);
+}
+
+body.app-body.crm-dashboard .crm-ov-cta__btn:focus-visible,
+body.app-body.crm-dashboard .crm-ov-cta a:focus-visible,
+body.app-body.crm-dashboard .crm-ov-cta button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Legacy two-column grid (analytics sections below the fold)          */
+/* ------------------------------------------------------------------ */
+body.app-body.crm-dashboard .crm-grid {
+  gap: var(--ov-gap);
+}
+
+/* ------------------------------------------------------------------ */
+/* Responsive                                                          */
+/* ------------------------------------------------------------------ */
+@media (max-width: 1280px) {
+  body.app-body.crm-dashboard .crm-kpis,
+  body.app-body.crm-dashboard .crm-ov-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1100px) {
+  body.app-body.crm-dashboard .crm-ov-grid,
+  body.app-body.crm-dashboard .crm-ov-bottom,
+  body.app-body.crm-dashboard .crm-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body.app-body.crm-dashboard .crm-ov-cta {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 900px) {
+  body.app-body.crm-dashboard .page-content {
+    padding: 1.1rem max(0.85rem, env(safe-area-inset-left, 0px)) 1.75rem
+      max(0.85rem, env(safe-area-inset-right, 0px));
+  }
+}
+
+@media (max-width: 720px) {
+  body.app-body.crm-dashboard .crm-kpis,
+  body.app-body.crm-dashboard .crm-ov-kpis,
+  body.app-body.crm-dashboard .crm-kpis--secondary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body.app-body.crm-dashboard .crm-hero,
+  body.app-body.crm-dashboard .crm-ov-welcome {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  body.app-body.crm-dashboard .crm-hero > .crm-pill,
+  body.app-body.crm-dashboard .crm-ov-welcome > .crm-pill,
+  body.app-body.crm-dashboard .crm-ov-welcome__date {
+    margin-left: 0;
+    align-self: flex-start;
+  }
+
+  body.app-body.crm-dashboard .crm-branch-filter select {
+    min-width: 0;
+    width: 100%;
+  }
+
+  body.app-body.crm-dashboard .crm-ov-qreport,
+  body.app-body.crm-dashboard .crm-overdue-fees,
+  body.app-body.crm-dashboard .crm-due-fees,
+  body.app-body.crm-dashboard .crm-marquee-section {
+    padding: 1rem 1rem 1.05rem;
+  }
+
+  body.app-body.crm-dashboard .crm-ov-qreport .qf-item {
+    gap: 0.55rem;
+  }
+
+  body.app-body.crm-dashboard .crm-marquee__track {
+    justify-content: space-between;
+  }
+
+  body.app-body.crm-dashboard .crm-ov-cta {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  body.app-body.crm-dashboard .crm-ov-cta__btn,
+  body.app-body.crm-dashboard .crm-ov-cta a,
+  body.app-body.crm-dashboard .crm-ov-cta button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  body.app-body.crm-dashboard .crm-overdue-fees__grid--branches {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Reduced motion                                                      */
+/* ------------------------------------------------------------------ */
+/* Keep lower operational blocks tighter so the mockup block fills the view */
+body.app-body.crm-dashboard .crm-workshop-overview {
+  margin-top: 0.75rem;
+}
+
+body.app-body.crm-dashboard .fd-req,
+body.app-body.crm-dashboard .wk-att,
+body.app-body.crm-dashboard .crm-pending-requests,
+body.app-body.crm-dashboard .crm-analytics-grid,
+body.app-body.crm-dashboard .crm-insights,
+body.app-body.crm-dashboard .crm-kpis--secondary,
+body.app-body.crm-dashboard .crm-installments,
+body.app-body.crm-dashboard .crm-grid {
+  margin-top: 0.35rem;
+}
+
+body.app-body.crm-dashboard .crm-analytics-loading,
+body.app-body.crm-dashboard .crm-tests-loading {
+  margin: 0.35rem 0;
+  font-size: 0.85rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.app-body.crm-dashboard .crm-kpi,
+  body.app-body.crm-dashboard .crm-ov-kpi,
+  body.app-body.crm-dashboard .crm-overdue-branch-card,
+  body.app-body.crm-dashboard .crm-due-fees-card,
+  body.app-body.crm-dashboard .crm-workshop-overview,
+  body.app-body.crm-dashboard .crm-ov-cta__btn,
+  body.app-body.crm-dashboard .crm-ov-cta a,
+  body.app-body.crm-dashboard .crm-ov-cta button,
+  body.app-body.crm-dashboard .crm-branch-filter select {
+    transition: none;
+  }
+
+  body.app-body.crm-dashboard .crm-kpi:hover,
+  body.app-body.crm-dashboard .crm-ov-kpi:hover,
+  body.app-body.crm-dashboard .crm-overdue-branch-card:hover:not(:disabled),
+  body.app-body.crm-dashboard .crm-ov-cta__btn:hover,
+  body.app-body.crm-dashboard .crm-ov-cta a:hover,
+  body.app-body.crm-dashboard .crm-ov-cta button:hover {
+    transform: none;
+  }
+
+  body.app-body.crm-dashboard .crm-marquee__track,
+  body.app-body.crm-dashboard .crm-due-fees__track,
+  body.app-body.crm-dashboard .crm-due-fees-card__ring,
+  body.app-body.crm-dashboard .crm-overdue-fees__pulse {
+    animation: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* 7. Ops block — same composition style as overview (grid + side stack) */
+/* ------------------------------------------------------------------ */
+body.app-body.crm-dashboard .crm-ops {
+  display: grid;
+  gap: var(--ov-gap);
+  margin-top: 0.85rem;
+}
+
+body.app-body.crm-dashboard .crm-ops-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(260px, 0.9fr);
+  gap: var(--ov-gap);
+  align-items: stretch;
+}
+
+body.app-body.crm-dashboard .crm-workshop-overview,
+body.app-body.crm-dashboard .crm-analytics-grid,
+body.app-body.crm-dashboard .crm-kpis--secondary,
+body.app-body.crm-dashboard .crm-installments,
+body.app-body.crm-dashboard .crm-grid,
+body.app-body.crm-dashboard .fd-req {
+  margin-top: 0.85rem;
+}
+
+body.app-body.crm-dashboard .wk-att,
+body.app-body.crm-dashboard .crm-pending-requests,
+body.app-body.crm-dashboard .fd-req,
+body.app-body.crm-dashboard .crm-card,
+body.app-body.crm-dashboard .crm-installments .crm-card {
+  background: var(--ov-card);
+  border: 1px solid var(--ov-line);
+  border-radius: var(--ov-radius);
+  box-shadow: var(--ov-shadow);
+}
+
+/* Left: attendance */
+body.app-body.crm-dashboard .crm-ops-grid .wk-att {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 0.95rem 1rem 1rem;
+  border-color: var(--ov-line);
+}
+
+body.app-body.crm-dashboard .wk-att--alert {
+  border-color: #fdba74;
+}
+
+body.app-body.crm-dashboard .wk-att__head {
+  margin-bottom: 0.6rem;
+}
+
+body.app-body.crm-dashboard .wk-att__icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 12px;
+  background: var(--ov-blue-soft);
+  color: var(--ov-blue);
+  font-size: 0.9rem;
+}
+
+body.app-body.crm-dashboard .wk-att__title {
+  font-size: 1.02rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--ov-navy);
+}
+
+body.app-body.crm-dashboard .wk-att__sub {
+  font-size: 0.74rem;
+  color: var(--ov-muted);
+}
+
+body.app-body.crm-dashboard .wk-att__avg {
+  background: var(--ov-blue-soft);
+  color: var(--ov-blue);
+}
+
+body.app-body.crm-dashboard .wk-att__list {
+  flex: 1 1 auto;
+  max-height: 360px;
+  border: 1px solid var(--ov-line);
+  border-radius: 12px;
+  background: #fbfcfe;
+}
+
+body.app-body.crm-dashboard .wk-att__row {
+  min-height: 48px;
+  padding: 0.4rem 0.55rem;
+  gap: 0.3rem;
+  background: transparent;
+}
+
+body.app-body.crm-dashboard .wk-att__row--head {
+  min-height: 32px;
+  background: #f3f6fb;
+  color: var(--ov-muted);
+}
+
+body.app-body.crm-dashboard .wk-att__row--low {
+  background: #fff8f1;
+}
+
+body.app-body.crm-dashboard .wk-att__avatar {
+  width: 2rem;
+  height: 2rem;
+  background: var(--ov-blue-soft);
+  color: var(--ov-blue);
+  font-size: 0.68rem;
+}
+
+body.app-body.crm-dashboard .wk-att__name {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ov-navy);
+}
+
+body.app-body.crm-dashboard .wk-att__meta {
+  display: block;
+  margin-top: 0.08rem;
+  font-size: 0.66rem;
+  color: var(--ov-muted);
+}
+
+body.app-body.crm-dashboard .wk-att__person .wk-att__pct {
+  display: inline-flex;
+  margin-top: 0.22rem;
+  padding: 0.12rem 0.4rem;
+  border-radius: 999px;
+  background: var(--ov-navy);
+  color: #fff;
+  font-size: 0.66rem;
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: left;
+}
+
+body.app-body.crm-dashboard .wk-att__person .wk-att__pct--low {
+  background: #c2410c;
+  color: #fff;
+}
+
+/* Right: pending stack (like overdue + due) */
+body.app-body.crm-dashboard .crm-ops-grid .crm-pending-requests {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 0.95rem 1rem 1rem;
+}
+
+body.app-body.crm-dashboard .crm-pending-requests__head {
+  align-items: flex-start;
+  margin-bottom: 0.65rem;
+}
+
+body.app-body.crm-dashboard .crm-pending-requests__title {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--ov-navy);
+}
+
+body.app-body.crm-dashboard .crm-pending-requests__title i {
+  color: var(--ov-amber);
+}
+
+body.app-body.crm-dashboard .crm-pending-requests__sub {
+  margin: 0.2rem 0 0;
+  font-size: 0.74rem;
+  line-height: 1.35;
+  color: var(--ov-muted);
+}
+
+body.app-body.crm-dashboard .crm-pending-requests__total {
+  background: #fff4e5;
+  color: #b26d00;
+  border: 1px solid #ffe0a8;
+  font-weight: 700;
+}
+
+body.app-body.crm-dashboard .crm-ops-grid .crm-pending-requests__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+  margin-top: 0;
+  flex: 1 1 auto;
+  align-content: start;
+}
+
+body.app-body.crm-dashboard .crm-ops-grid .crm-pending-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.65rem 0.7rem;
+  border: 1px solid var(--ov-line);
+  border-radius: 12px;
+  background: #fbfcfe;
+  box-shadow: none;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+body.app-body.crm-dashboard .crm-ops-grid .crm-pending-card:hover,
+body.app-body.crm-dashboard .crm-ops-grid .crm-pending-card:focus-visible {
+  transform: translateY(-1px);
+  border-color: #d7e2f0;
+  box-shadow: var(--ov-shadow-hover);
+}
+
+body.app-body.crm-dashboard .crm-ops-grid .crm-pending-card--alert {
+  border-color: #fdba74;
+  background: linear-gradient(180deg, #fff8f0 0%, #fff 70%);
+}
+
+body.app-body.crm-dashboard .crm-pending-card__icon {
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 10px;
+  background: var(--ov-blue-soft);
+  color: var(--ov-blue);
+}
+
+body.app-body.crm-dashboard .crm-pending-card--alert .crm-pending-card__icon {
+  background: #fff4e5;
+  color: #c47a00;
+}
+
+body.app-body.crm-dashboard .crm-pending-card__label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ov-navy);
+}
+
+body.app-body.crm-dashboard .crm-pending-card__hint {
+  font-size: 0.68rem;
+  color: var(--ov-muted);
+}
+
+body.app-body.crm-dashboard .crm-pending-card__count {
+  min-width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 999px;
+  background: #eef2f7;
+  color: var(--ov-navy);
+  font-weight: 800;
+}
+
+body.app-body.crm-dashboard .crm-pending-card__count--alert {
+  background: #dc2626;
+  color: #fff;
+}
+
+/* Bottom row: branch cards (like scores row) */
+body.app-body.crm-dashboard .crm-ops .crm-insights {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--ov-gap);
+  margin: 0;
+}
+
+body.app-body.crm-dashboard a.crm-insight,
+body.app-body.crm-dashboard .crm-insight {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 0.9rem 0.95rem;
+  border: 1px solid var(--ov-line);
+  border-left: 3px solid var(--ov-yellow);
+  border-radius: var(--ov-radius);
+  background: var(--ov-card);
+  box-shadow: var(--ov-shadow);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+body.app-body.crm-dashboard a.crm-insight:hover,
+body.app-body.crm-dashboard a.crm-insight:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: var(--ov-shadow-hover);
+  outline: none;
+}
+
+body.app-body.crm-dashboard .crm-insight__icon {
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 12px;
+  background: var(--ov-navy);
+  color: var(--ov-yellow);
+  font-size: 0.9rem;
+}
+
+body.app-body.crm-dashboard .crm-insight__title {
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: var(--ov-muted);
+}
+
+body.app-body.crm-dashboard .crm-insight__value {
+  margin-top: 0.15rem;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--ov-navy);
+}
+
+body.app-body.crm-dashboard .crm-insight__sub {
+  margin-top: 0.15rem;
+  font-size: 0.7rem;
+  color: var(--ov-muted);
+}
+
+/* Analytics grid cards */
+body.app-body.crm-dashboard .crm-analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ov-gap);
+  margin-top: 0.85rem;
+}
+
+body.app-body.crm-dashboard .crm-analytics-grid .crm-card--metrics {
+  padding: 1rem 1.05rem 1.05rem;
+  background: var(--ov-card);
+  border: 1px solid var(--ov-line);
+  border-radius: var(--ov-radius);
+  box-shadow: var(--ov-shadow);
+}
+
+body.app-body.crm-dashboard .crm-card-head h3,
+body.app-body.crm-dashboard .crm-card--metrics h3 {
+  font-size: 1.02rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--ov-navy);
+}
+
+body.app-body.crm-dashboard .crm-card-head h3 i,
+body.app-body.crm-dashboard .crm-card--metrics h3 i {
+  color: var(--ov-amber);
+}
+
+body.app-body.crm-dashboard .crm-card-kicker {
+  background: #f3f6fb;
+  border: 1px solid var(--ov-line);
+  color: var(--ov-muted);
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+body.app-body.crm-dashboard .crm-section-desc {
+  margin: 0.45rem 0 0.75rem;
+  font-size: 0.8rem;
+  color: var(--ov-muted);
+}
+
+body.app-body.crm-dashboard .crm-mini-stats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin: 0 0 0.9rem;
+}
+
+body.app-body.crm-dashboard .crm-mini-stat {
+  min-width: 0;
+  padding: 0.75rem 0.8rem;
+  border: 1px solid var(--ov-line);
+  border-radius: 12px;
+  background: #fbfcfe;
+  text-align: left;
+}
+
+body.app-body.crm-dashboard .crm-mini-stat--success {
+  background: #f3fbf6;
+  border-color: #b7e4c7;
+}
+
+body.app-body.crm-dashboard .crm-mini-stat--warn {
+  background: #fff8e8;
+  border-color: #ffe0a8;
+}
+
+body.app-body.crm-dashboard .crm-mini-stat--muted {
+  background: #f8fafc;
+  border-color: var(--ov-line);
+}
+
+body.app-body.crm-dashboard .crm-mini-stat__val {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--ov-navy);
+  line-height: 1.15;
+}
+
+body.app-body.crm-dashboard .crm-mini-stat__lbl {
+  margin: 0.2rem 0 0;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--ov-muted);
+}
+
+body.app-body.crm-dashboard .crm-mini-stat__note {
+  margin: 0.15rem 0 0;
+  font-size: 0.66rem;
+  color: #94a3b8;
+}
+
+body.app-body.crm-dashboard .crm-dash-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 0.85rem;
+  align-items: start;
+}
+
+body.app-body.crm-dashboard .crm-dash-block-title,
+body.app-body.crm-dashboard .crm-dash-section__title {
+  margin: 0 0 0.55rem;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--ov-navy);
+}
+
+body.app-body.crm-dashboard .crm-metrics-table-wrap {
+  border: 1px solid var(--ov-line);
+  border-radius: 12px;
+  overflow: auto;
+  background: #fff;
+}
+
+body.app-body.crm-dashboard .crm-metrics-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+body.app-body.crm-dashboard .crm-metrics-table th {
+  padding: 0.55rem 0.7rem;
+  background: #f3f6fb;
+  color: var(--ov-muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: left;
+  white-space: nowrap;
+}
+
+body.app-body.crm-dashboard .crm-metrics-table td {
+  padding: 0.65rem 0.7rem;
+  border-top: 1px solid var(--ov-line);
+  font-size: 0.82rem;
+  color: var(--ov-navy);
+  vertical-align: middle;
+}
+
+body.app-body.crm-dashboard .crm-student-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+body.app-body.crm-dashboard .crm-student-cell__avatar {
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: var(--ov-blue-soft);
+  color: var(--ov-blue);
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+body.app-body.crm-dashboard .crm-student-cell__avatar img,
+body.app-body.crm-dashboard .crm-student-cell__avatar .crm-dash-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+body.app-body.crm-dashboard .crm-student-cell__name {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ov-navy);
+}
+
+body.app-body.crm-dashboard .crm-attempt-score {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.28rem;
+  min-width: 0;
+}
+
+body.app-body.crm-dashboard .crm-attempt-score__test {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #b26d00;
+  line-height: 1.25;
+  word-break: break-word;
+}
+
+body.app-body.crm-dashboard .crm-score-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.5rem;
+  padding: 0.18rem 0.5rem;
+  border-radius: 999px;
+  background: #fff4e5;
+  color: #b26d00;
+  border: 1px solid #ffe0a8;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+body.app-body.crm-dashboard .crm-type-pill,
+body.app-body.crm-dashboard .crm-status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+body.app-body.crm-dashboard .crm-fees-hero {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0.55rem 0 0.75rem;
+}
+
+body.app-body.crm-dashboard .crm-fees-hero__due,
+body.app-body.crm-dashboard .crm-fees-hero__col--main {
+  padding: 0.95rem 1rem;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fff8e8 0%, #fffdf7 100%);
+  border: 1px solid #ffe0a8;
+}
+
+body.app-body.crm-dashboard .crm-fees-hero__due--alert {
+  background: linear-gradient(180deg, #fff5f5 0%, #fff 70%);
+  border-color: #fecaca;
+}
+
+body.app-body.crm-dashboard .crm-fees-hero__amount,
+body.app-body.crm-dashboard .crm-fees-hero__due-val {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--ov-navy);
+  letter-spacing: -0.02em;
+}
+
+body.app-body.crm-dashboard .crm-action {
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+body.app-body.crm-dashboard .crm-action--primary {
+  background: var(--ov-navy);
+  color: #fff;
+  border-color: var(--ov-navy);
+}
+
+body.app-body.crm-dashboard .crm-action--primary:hover {
+  background: #0a2744;
+}
+
+body.app-body.crm-dashboard .crm-kpis--secondary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ov-gap);
+}
+
+body.app-body.crm-dashboard .crm-kpis--secondary .crm-kpi {
+  padding: 0.85rem 0.95rem;
+  border: 1px solid var(--ov-line);
+  border-radius: var(--ov-radius);
+  background: var(--ov-card);
+  box-shadow: var(--ov-shadow);
+}
+
+body.app-body.crm-dashboard .crm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ov-gap);
+}
+
+body.app-body.crm-dashboard .crm-grid .crm-card {
+  padding: 1rem 1.05rem;
+}
+
+body.app-body.crm-dashboard .crm-grid .crm-card h3 {
+  margin: 0 0 0.7rem;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--ov-navy);
+}
+
+@media (max-width: 1100px) {
+  body.app-body.crm-dashboard .crm-ops-grid,
+  body.app-body.crm-dashboard .crm-analytics-grid,
+  body.app-body.crm-dashboard .crm-dash-split,
+  body.app-body.crm-dashboard .crm-grid,
+  body.app-body.crm-dashboard .crm-kpis--secondary {
+    grid-template-columns: 1fr;
+  }
+
+  body.app-body.crm-dashboard .crm-ops .crm-insights,
+  body.app-body.crm-dashboard .crm-mini-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body.app-body.crm-dashboard .crm-card--span-2 {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  body.app-body.crm-dashboard .crm-ops .crm-insights,
+  body.app-body.crm-dashboard .crm-mini-stats {
+    grid-template-columns: 1fr;
+  }
+}

@@ -3,131 +3,119 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Login — Institute Portal</title>
+  <title>Login — Institute Portal | CLATutor</title>
   <link rel="icon" type="image/png" href="image/Clat%20Logo.png" />
   <link rel="shortcut icon" type="image/png" href="image/Clat%20Logo.png" />
   <link rel="apple-touch-icon" href="image/Clat%20Logo.png" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/app.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/login.css?v=20260417lp4" />
   <script src="js/site-protection.js" data-protection-mode="login"></script>
   <script src="js/branch-home.js"></script>
 </head>
 <body class="page-login">
-  <div class="login-top-bar">
-    <a href="index.html" class="login-back-btn login-back-btn--top" aria-label="Back to home">
-      <svg class="login-back-btn__icon" height="16" width="16" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 1024 1024" aria-hidden="true"><path d="M874.690416 495.52477c0 11.2973-9.168824 20.466124-20.466124 20.466124l-604.773963 0 188.083679 188.083679c7.992021 7.992021 7.992021 20.947078 0 28.939099-4.001127 3.990894-9.240455 5.996574-14.46955 5.996574-5.239328 0-10.478655-1.995447-14.479783-5.996574l-223.00912-223.00912c-3.837398-3.837398-5.996574-9.046027-5.996574-14.46955 0-5.433756 2.159176-10.632151 5.996574-14.46955l223.019353-223.029586c7.992021-7.992021 20.957311-7.992021 28.949332 0 7.992021 8.002254 7.992021 20.957311 0 28.949332l-188.073446 188.073446 604.753497 0C865.521592 475.058646 874.690416 484.217237 874.690416 495.52477z"></path></svg>
+  <div class="lp">
+    <div class="lp__bg" aria-hidden="true"><span class="lp__waves"></span></div>
+
+    <a href="index.html" class="lp__back" aria-label="Back to home">
+      <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
       <span>Back to home</span>
     </a>
-  </div>
-  <div class="login-page">
-    <div class="login-hero">
-      <div class="login-hero-card">
-        <div class="login-hero-card__badge" aria-hidden="true">
-          <i class="fa-solid fa-scale-balanced"></i>
-        </div>
-        <div class="login-hero-card__body">
-          <div class="login-hero-card__intro">
-            <p class="brand-tag login-hero-card__eyebrow">Institute Portal</p>
-            <h2 class="login-hero__title">Learn with clarity. Track with confidence.</h2>
-            <hr class="login-hero__rule" />
-            <p class="login-hero__text">Access your courses, materials, and announcements—or manage leads and student communication from the CRM workspace.</p>
-          </div>
-          <div class="login-hero-card__features-col">
-            <div class="login-hero__features">
-              <div class="login-hero__feat">
-                <i class="fa-solid fa-shield-halved"></i>
-                <div>
-                  <strong class="login-hero__feat-title">Secure session</strong>
-                  <span class="login-hero__feat-desc">Role-based access for students &amp; staff</span>
-                </div>
-              </div>
-              <div class="login-hero__feat">
-                <i class="fa-solid fa-chart-line"></i>
-                <div>
-                  <strong class="login-hero__feat-title">Progress &amp; CRM</strong>
-                  <span class="login-hero__feat-desc">Engagement tools aligned to your workflow</span>
-                </div>
-              </div>
-              <div class="login-hero__feat">
-                <i class="fa-solid fa-mobile-screen"></i>
-                <div>
-                  <strong class="login-hero__feat-title">Responsive UI</strong>
-                  <span class="login-hero__feat-desc">Works on desktop, tablet &amp; phone</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
 
-    <div class="login-panel">
-      <div class="login-card">
-        <h1>Welcome back</h1>
-        <div id="login-alert"></div>
-        <form id="form-login" autocomplete="on">
-          <div class="form-group">
-            <span class="text-muted" style="font-size: 0.8rem; font-weight: 600">I am signing in as</span>
-            <div class="role-grid" style="margin-top: 0.5rem">
-              <div class="role-option">
+    <div class="lp__main">
+      <section class="lp-intro" aria-label="Institute Portal">
+        <div class="lp-brand">
+          <div class="lp-brand__mark" aria-hidden="true"><i class="fa-solid fa-scale-balanced"></i></div>
+          <span class="lp-brand__divider" aria-hidden="true"></span>
+          <p class="lp-brand__text">Institute Portal</p>
+        </div>
+
+        <h1 class="lp-info__title">
+          Learn with clarity.
+          <span class="lp-info__title-accent">Track with confidence.</span>
+        </h1>
+        <div class="lp-info__rule" aria-hidden="true"><span></span><span></span></div>
+        <p class="lp-info__copy">
+          Access your courses, materials, and announcements—or manage leads and student communication from the CRM workspace.
+        </p>
+      </section>
+
+      <section class="lp-panel" aria-label="Sign in">
+        <div class="lp-card">
+          <span class="lp-card__accent" aria-hidden="true"></span>
+          <h2 class="lp-card__title">Welcome back</h2>
+          <span class="lp-card__hint">I am signing in as</span>
+          <div id="login-alert"></div>
+
+          <form id="form-login" class="lp-form" autocomplete="on">
+            <div class="lp-roles" role="radiogroup" aria-label="Sign-in role">
+              <div class="lp-role">
                 <input type="radio" name="role" id="role-student" value="student" checked />
-                <label for="role-student"><i class="fa-solid fa-user-graduate"></i> <b>Student</b></label>
+                <label for="role-student"><i class="fa-solid fa-user-graduate" aria-hidden="true"></i> Student</label>
               </div>
-              <div class="role-option">
+              <div class="lp-role">
                 <input type="radio" name="role" id="role-parent" value="parent" />
-                <label for="role-parent"><i class="fa-solid fa-people-roof"></i> <b>Parent</b></label>
+                <label for="role-parent"><i class="fa-solid fa-people-group" aria-hidden="true"></i> Parent</label>
               </div>
-              <div class="role-option">
+              <div class="lp-role">
                 <input type="radio" name="role" id="role-crm" value="crm" />
-                <label for="role-crm"><i class="fa-solid fa-headset"></i> <b>CRM</b></label>
+                <label for="role-crm"><i class="fa-solid fa-headset" aria-hidden="true"></i> CRM</label>
               </div>
             </div>
-          </div>
-          <div class="form-group form-group--float">
-            <div class="form-control form-control--login">
-              <span class="form-control__icon form-control__icon--user" aria-hidden="true">
-                <i class="fa-solid fa-id-card"></i>
-              </span>
-              <input id="login-id" name="login" type="email" autocomplete="email" placeholder=" " required />
-              <label for="login-id">
-                <span style="transition-delay: 0ms">E</span><span style="transition-delay: 50ms">m</span><span style="transition-delay: 100ms">a</span><span style="transition-delay: 150ms">i</span><span style="transition-delay: 200ms">l</span>
-              </label>
+
+            <div class="lp-field">
+              <span class="lp-field__icon" aria-hidden="true"><i class="fa-solid fa-envelope"></i></span>
+              <input id="login-id" name="login" type="email" autocomplete="email" placeholder="Email Address" required />
             </div>
-          </div>
-          <div class="form-group form-group--float">
-            <div class="form-control form-control--login form-control--password">
-              <span class="form-control__icon form-control__icon--lock" aria-hidden="true">
-                <i class="fa-solid fa-lock"></i>
-              </span>
-              <input id="password" name="password" type="password" autocomplete="current-password" placeholder=" " required />
-              <label for="password">
-                <span style="transition-delay: 0ms">P</span><span style="transition-delay: 50ms">a</span><span style="transition-delay: 100ms">s</span><span style="transition-delay: 150ms">s</span><span style="transition-delay: 200ms">w</span><span style="transition-delay: 250ms">o</span><span style="transition-delay: 300ms">r</span><span style="transition-delay: 350ms">d</span>
-              </label>
-              <button type="button" class="pw-toggle form-control__toggle" id="pw-toggle" aria-label="Show password" tabindex="0">
+
+            <div class="lp-field lp-field--password">
+              <span class="lp-field__icon" aria-hidden="true"><i class="fa-solid fa-lock"></i></span>
+              <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Password" required />
+              <button type="button" class="lp-field__toggle" id="pw-toggle" aria-label="Show password">
                 <i class="fa-solid fa-eye"></i>
               </button>
             </div>
+
+            <button type="submit" class="lp-submit">
+              <span>Continue</span>
+              <span class="lp-submit__arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+            </button>
+          </form>
+
+          <p class="lp-or">or</p>
+          <a class="lp-help" href="html_files/contactus.html">
+            <i class="fa-solid fa-headset" aria-hidden="true"></i>
+            Need help? Contact support
+          </a>
+        </div>
+      </section>
+
+      <section class="lp-feats" aria-label="Portal highlights">
+        <div class="lp-feat">
+          <span class="lp-feat__icon" aria-hidden="true"><i class="fa-solid fa-user-graduate"></i></span>
+          <div class="lp-feat__body">
+            <strong class="lp-feat__title">Secure Session</strong>
+            <span class="lp-feat__desc">Role-based access for students &amp; staff.</span>
           </div>
-          <button type="submit" class="btn-continue-pill">
-            <span>Continue</span>
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 74 74"
-              height="34"
-              width="34"
-              aria-hidden="true"
-            >
-              <circle stroke-width="3" stroke="black" r="35.5" cy="37" cx="37"></circle>
-              <path
-                fill="black"
-                d="M25 35.5C24.1716 35.5 23.5 36.1716 23.5 37C23.5 37.8284 24.1716 38.5 25 38.5V35.5ZM49.0607 38.0607C49.6464 37.4749 49.6464 36.5251 49.0607 35.9393L39.5147 26.3934C38.9289 25.8076 37.9792 25.8076 37.3934 26.3934C36.8076 26.9792 36.8076 27.9289 37.3934 28.5147L45.8787 37L37.3934 45.4853C36.8076 46.0711 36.8076 47.0208 37.3934 47.6066C37.9792 48.1924 38.9289 48.1924 39.5147 47.6066L49.0607 38.0607ZM25 38.5L48 38.5V35.5L25 35.5V38.5Z"
-              ></path>
-            </svg>
-          </button>
-        </form>
-      </div>
+          <span class="lp-feat__arrow" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+        </div>
+        <div class="lp-feat">
+          <span class="lp-feat__icon" aria-hidden="true"><i class="fa-solid fa-chart-line"></i></span>
+          <div class="lp-feat__body">
+            <strong class="lp-feat__title">Progress &amp; CRM</strong>
+            <span class="lp-feat__desc">Engagement tools aligned to your workflow.</span>
+          </div>
+          <span class="lp-feat__arrow" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+        </div>
+        <div class="lp-feat">
+          <span class="lp-feat__icon" aria-hidden="true"><i class="fa-solid fa-desktop"></i></span>
+          <div class="lp-feat__body">
+            <strong class="lp-feat__title">Responsive UI</strong>
+            <span class="lp-feat__desc">Works on desktop, tablet &amp; phone.</span>
+          </div>
+          <span class="lp-feat__arrow" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+        </div>
+      </section>
     </div>
   </div>
 
@@ -140,14 +128,15 @@
         var spinnerStyle = document.createElement('style');
         spinnerStyle.id = 'login-spinner-styles';
         spinnerStyle.textContent =
-          '.login-loader-wrap{position:relative;width:128px;height:128px;transform:perspective(206px) rotateX(45deg);margin:0 auto;}' +
-          '.login-loader-outer{box-sizing:border-box;animation:loginSpin 3s linear infinite;height:100%;}' +
-          '.login-loader-inner{position:absolute;border-radius:50%;width:64px;height:64px;}' +
-          '.login-loader-tl{top:0;left:0;border-top:8px solid #ef4444;border-left:10px solid #ef4444;animation:loginSpin 1s ease-in-out infinite;}' +
-          '.login-loader-tr{top:0;right:0;border-top:8px solid #0575E6;border-right:10px solid #0575E6;animation:loginSpin 1s ease-in-out infinite;}' +
-          '.login-loader-br{bottom:0;right:0;border-bottom:8px solid #00F260;border-right:10px solid #00F260;animation:loginSpin 1s ease-in-out infinite;}' +
-          '.login-loader-bl{bottom:0;left:0;border-bottom:8px solid #e9e93e;border-left:10px solid #e9e93e;animation:loginSpin 1s ease-in-out infinite;}' +
-          '@keyframes loginSpin{0%{transform:rotate(0deg);}100%{transform:rotate(360deg);}}';
+          '.login-loader-wrap{display:flex;align-items:center;justify-content:center;margin:0 auto;padding:0.35rem 0;}' +
+          '.login-loader{width:6em;height:6em;font-size:10px;position:relative;display:flex;align-items:center;justify-content:center;}' +
+          '.login-loader .face{position:absolute;border-radius:50%;border-style:solid;animation:loginLoaderSpin 3s linear infinite;}' +
+          '.login-loader .face:nth-child(1){width:100%;height:100%;color:gold;border-color:currentColor transparent transparent currentColor;border-width:0.2em 0.2em 0em 0em;--deg:-45deg;animation-direction:normal;}' +
+          '.login-loader .face:nth-child(2){width:70%;height:70%;color:lime;border-color:currentColor currentColor transparent transparent;border-width:0.2em 0em 0em 0.2em;--deg:-135deg;animation-direction:reverse;}' +
+          '.login-loader .face .circle{position:absolute;width:50%;height:0.1em;top:50%;left:50%;background-color:transparent;transform:rotate(var(--deg));transform-origin:left;}' +
+          '.login-loader .face .circle::before{position:absolute;top:-0.5em;right:-0.5em;content:\"\";width:1em;height:1em;background-color:currentColor;border-radius:50%;box-shadow:0 0 2em,0 0 4em,0 0 6em,0 0 8em,0 0 10em,0 0 0 0.5em rgba(255,255,0,0.1);}' +
+          '@keyframes loginLoaderSpin{to{transform:rotate(1turn);}}' +
+          '@media (prefers-reduced-motion:reduce){.login-loader .face{animation:none;}}';
         document.head.appendChild(spinnerStyle);
       }
       function showPopup(message, type, autoCloseMs) {
@@ -164,7 +153,7 @@
           '<div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:0.55rem;color:' + color + ';font-weight:700;">' +
           '<i class="fa-solid ' + (isError ? 'fa-circle-exclamation' : (isSuccess ? 'fa-circle-check' : 'fa-circle-info')) + '"></i><span>' + (isError ? 'Login Error' : (isSuccess ? 'Login Success' : 'Info')) + '</span></div>' +
           '<div style="background:' + bg + ';border:1px solid ' + border + ';border-radius:10px;padding:0.7rem;color:#111827;font-size:0.92rem;">' + message + '</div>' +
-          (autoCloseMs ? '' : '<div style="margin-top:0.8rem;display:flex;justify-content:flex-end;"><button id="popup-ok-btn" type="button" style="border:none;background:#111827;color:#fff;border-radius:8px;padding:0.5rem 0.9rem;cursor:pointer;">OK</button></div>');
+          (autoCloseMs ? '' : '<div style="margin-top:0.8rem;display:flex;justify-content:flex-end;"><button id="popup-ok-btn" type="button" style="border:none;background:#0b1b3a;color:#fff;border-radius:8px;padding:0.5rem 0.9rem;cursor:pointer;">OK</button></div>');
         overlay.appendChild(card);
         document.body.appendChild(overlay);
         var close = function () { if (overlay && overlay.parentNode) overlay.parentNode.removeChild(overlay); };
@@ -180,11 +169,9 @@
         var card = document.createElement('div');
         card.style.cssText = 'width:min(420px,100%);background:#fff;border-radius:14px;border:1px solid #dbeafe;padding:1.2rem;box-shadow:0 20px 40px rgba(0,0,0,0.25);text-align:center;';
         card.innerHTML =
-          '<div class="login-loader-wrap"><div class="login-loader-outer">' +
-          '<div class="login-loader-inner login-loader-tl"></div>' +
-          '<div class="login-loader-inner login-loader-tr"></div>' +
-          '<div class="login-loader-inner login-loader-br"></div>' +
-          '<div class="login-loader-inner login-loader-bl"></div>' +
+          '<div class="login-loader-wrap"><div class="login-loader" aria-hidden="true">' +
+          '<div class="face"><div class="circle"></div></div>' +
+          '<div class="face"><div class="circle"></div></div>' +
           '</div></div>' +
           '<div style="margin-top:0.95rem;color:#0f172a;font-weight:700;">' + (message || 'Logging in...') + '</div>' +
           '<div style="margin-top:0.2rem;color:#64748b;font-size:0.86rem;">Please wait...</div>';
@@ -199,19 +186,7 @@
       var pw = document.getElementById('password');
       var toggle = document.getElementById('pw-toggle');
       var loginInput = document.getElementById('login-id');
-      var loginLabel = document.querySelector('label[for="login-id"]');
       var roleInputs = document.querySelectorAll('input[name="role"]');
-
-      function setFloatingLabel(labelEl, text) {
-        if (!labelEl) return;
-        labelEl.textContent = '';
-        String(text || '').split('').forEach(function (ch, i) {
-          var span = document.createElement('span');
-          span.style.transitionDelay = i * 50 + 'ms';
-          span.textContent = ch === ' ' ? '\u00a0' : ch;
-          labelEl.appendChild(span);
-        });
-      }
 
       function setLoginFieldForRole(role) {
         if (!loginInput) return;
@@ -219,17 +194,17 @@
           loginInput.type = 'text';
           loginInput.autocomplete = 'username';
           loginInput.inputMode = 'numeric';
-          setFloatingLabel(loginLabel, 'Email or User ID');
+          loginInput.placeholder = 'Email or User ID';
         } else if (role === 'parent') {
           loginInput.type = 'text';
           loginInput.autocomplete = 'username';
           loginInput.removeAttribute('inputmode');
-          setFloatingLabel(loginLabel, 'Parent ID');
+          loginInput.placeholder = 'Parent ID';
         } else {
           loginInput.type = 'email';
           loginInput.autocomplete = 'email';
           loginInput.removeAttribute('inputmode');
-          setFloatingLabel(loginLabel, 'Email');
+          loginInput.placeholder = 'Email Address';
         }
       }
 
@@ -245,6 +220,7 @@
         var show = pw.type === 'password';
         pw.type = show ? 'text' : 'password';
         toggle.querySelector('i').className = show ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye';
+        toggle.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
       });
 
       document.getElementById('form-login').addEventListener('submit', async function (e) {

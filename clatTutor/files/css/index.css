@@ -1,13 +1,13 @@
 /* Homepage-only overrides */
 
-/* Preview: yellow → orange shades (index only — easy to revert) */
+/* Homepage: CLATutor logo yellow */
 body.page-public {
-  --accent: #f47b20;
-  --accent-hover: #e06a12;
-  --accent-ink: #ffffff;
+  --accent: #ffcc00;
+  --accent-hover: #e6b800;
+  --accent-ink: #0a0a0a;
 }
 
-/* CLATutor “utor” = same yellow as rest of site / gavel */
+/* CLATutor “utor” = logo yellow */
 body.page-public .logo__accent,
 body.page-public .site-header .logo__accent,
 body.page-public .site-nav .logo__accent {
@@ -54,29 +54,29 @@ body.page-public .site-header .logo--wordmark img.logo__mark {
 
 body.page-public .hero-btn-animated--ghost .circle,
 body.page-public .hero-btn-animated--primary .circle {
-  background: linear-gradient(145deg, #ffb27a 0%, var(--accent) 50%, #c44d03 100%);
+  background: linear-gradient(145deg, #ffd84a 0%, var(--accent) 50%, #c9a000 100%);
 }
 
 body.page-public .hero-btn-animated--ghost:hover {
-  border-color: #e06a12;
+  border-color: #e6b800;
 }
 
 body.page-public .enquiry-form__submit {
-  background: linear-gradient(180deg, #ff9f4d 0%, var(--accent) 55%, #e06a12 100%);
-  color: #fff;
+  background: linear-gradient(180deg, #ffd84a 0%, var(--accent) 55%, #e6b800 100%);
+  color: #0a0a0a;
 }
 
 body.page-public .badge-new {
-  background: #fff4eb;
-  color: #9a3412;
-  border-color: #fdba74;
+  background: #fffce8;
+  color: #7a5c00;
+  border-color: #ffd84a;
 }
 
-/* Footer: icons + links orange; CLATutor “utor” stays yellow; copyright bar orange */
+/* Footer: logo yellow links + copyright bar */
 body.page-public .site-footer {
-  --accent: #f47b20;
-  --accent-hover: #e06a12;
-  --accent-ink: #ffffff;
+  --accent: #ffcc00;
+  --accent-hover: #e6b800;
+  --accent-ink: #0a0a0a;
 }
 
 body.page-public .site-footer__logo-accent,
@@ -91,33 +91,33 @@ body.page-public .site-footer__contact-note,
 body.page-public .site-footer__contact-loc,
 body.page-public .site-footer__contact-loc i,
 body.page-public .site-footer__contact-loc a {
-  color: #f47b20;
+  color: #ffcc00;
 }
 
 body.page-public .site-footer__links a:hover,
 body.page-public .site-footer__contact a:hover,
 body.page-public .site-footer__contact-loc a:hover {
-  color: #ffb27a;
+  color: #ffe066;
 }
 
 body.page-public .site-footer__bar {
-  background: #f47b20;
-  color: #fff;
+  background: #ffcc00;
+  color: #0a0a0a;
   border-top: none;
 }
 
 body.page-public .site-footer__copy,
 body.page-public .site-footer__meta-line,
 body.page-public .site-footer__legal a {
-  color: #fff;
+  color: #0a0a0a;
 }
 
 body.page-public .site-footer__meta-line {
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(10, 10, 10, 0.75);
 }
 
 body.page-public .site-footer__legal a:hover {
-  color: #fff4eb;
+  color: #5c4500;
   text-decoration: underline;
 }
 
@@ -131,8 +131,8 @@ body.page-public .site-footer__legal a:hover {
   --ws-ink: #0b1f44;
   --ws-blue: #1d4ed8;
   --ws-blue-soft: #3b82f6;
-  --ws-gold: #f47b20;
-  --ws-gold-hot: #ff8c3a;
+  --ws-gold: #ffcc00;
+  --ws-gold-hot: #ffd84a;
   --ws-muted: #64748b;
   --ws-card: #ffffff;
   position: relative;
@@ -572,7 +572,7 @@ body.page-public .site-footer__legal a:hover {
 }
 
 .ws-home-side__fact--gold {
-  background: #fff4eb;
+  background: #fffce8;
 }
 
 .ws-home-side__fact--blue {
@@ -597,7 +597,8 @@ body.page-public .site-footer__legal a:hover {
 }
 
 .ws-home-side__fact--gold .ws-home-side__icon {
-  background: linear-gradient(180deg, #ff9f4d, #e06a12);
+  background: linear-gradient(180deg, #ffd84a, #e6b800);
+  color: #0a0a0a;
 }
 
 .ws-home-side__fact--blue .ws-home-side__icon {
@@ -732,7 +733,7 @@ body.page-public .site-footer__legal a:hover {
 }
 
 .ws-home-side__session--hero .ws-home-side__session-place {
-  color: #ffb27a;
+  color: #ffd84a;
 }
 
 .ws-home-side__session-day {
@@ -915,7 +916,7 @@ body.page-public .site-footer__legal a:hover {
   border-radius: 8px;
   font-size: 0.68rem;
   color: #0b1f44;
-  background: linear-gradient(160deg, #ffb27a, var(--ws-gold));
+  background: linear-gradient(160deg, #ffd84a, var(--ws-gold));
 }
 
 .ws-home-offer__float-text {

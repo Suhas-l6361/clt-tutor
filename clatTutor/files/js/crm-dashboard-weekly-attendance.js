@@ -236,7 +236,7 @@
     }
 
     var days = weekDayColumns();
-    listEl.style.setProperty('--wk-cols', 'minmax(132px, 1.4fr) repeat(' + days.length + ', 30px) 42px 36px 28px');
+    listEl.style.setProperty('--wk-cols', 'minmax(148px, 1.55fr) repeat(' + days.length + ', 28px) 40px 28px');
     var head =
       '<div class="wk-att__row wk-att__row--head">' +
       '<span>Student</span>' +
@@ -245,7 +245,7 @@
           return '<span class="wk-att__dow"><b>' + esc(day.label) + '</b><i>' + esc(day.num) + '</i></span>';
         })
         .join('') +
-      '<span>In</span><span>%</span><span></span></div>';
+      '<span>In</span><span></span></div>';
 
     listEl.innerHTML =
       head +
@@ -278,6 +278,11 @@
             esc(person.name) +
             '</strong>' +
             (meta ? '<span class="wk-att__meta">' + esc(meta) + '</span>' : '') +
+            '<span class="wk-att__pct' +
+            (person.low ? ' wk-att__pct--low' : '') +
+            '">' +
+            esc(String(person.pct)) +
+            '%</span>' +
             '</div></div>' +
             days
               .map(function (day) {
@@ -289,11 +294,6 @@
             '/' +
             esc(String(person.total)) +
             '</span>' +
-            '<span class="wk-att__pct' +
-            (person.low ? ' wk-att__pct--low' : '') +
-            '">' +
-            esc(String(person.pct)) +
-            '%</span>' +
             '<span class="wk-att__act">' +
             call +
             '</span></article>'

@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Shrikhand&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/app.css" />
   <link rel="stylesheet" href="../css/crm-shell.css?v=20261202imgmulti2" />
+  <link rel="stylesheet" href="../css/crm-overview.css?v=20261217ov16" />
   <link rel="stylesheet" href="../css/enrollment.css?v=20261003pd1" />
   <link rel="stylesheet" href="../css/friendly-popup.css" />
   <script src="../js/site-protection.js" data-protection-mode="app"></script>
@@ -18,49 +19,11 @@
 <body class="app-body crm-dashboard">
   <div id="stock" style="display: none">
     <div class="crm-wrap" id="crm-analytics-root">
-      <section id="crm-birthdays" class="crm-bday" hidden aria-label="Birthdays today"></section>
-
-      <section class="qf-alert" id="qf-alert" aria-label="Queation report">
-        <div class="qf-alert__head">
-          <div class="qf-alert__title-wrap">
-            <span class="qf-alert__icon" aria-hidden="true"><i class="fa-solid fa-triangle-exclamation"></i></span>
-            <div>
-              <h3 class="qf-alert__title">Question report</h3>
-              <p class="qf-alert__sub" id="qf-alert-sub">Student issues from online tests. Tick Solved when the issue is fixed.</p>
-            </div>
-          </div>
-          <span class="qf-alert__count" id="qf-alert-count" hidden>0 open</span>
-        </div>
-        <p class="qf-alert__loading" id="qf-alert-loading">Loading question reports…</p>
-        <p class="qf-alert__error" id="qf-alert-error" hidden></p>
-        <div class="qf-alert__list" id="qf-alert-list" hidden></div>
-        <p class="qf-alert__empty" id="qf-alert-empty" hidden>
-          <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
-          No question report yet.
-        </p>
-      </section>
-
-      <section class="fd-req" id="fd-req" hidden aria-label="Fee delete requests">
-        <div class="fd-req__head">
-          <div class="fd-req__title-wrap">
-            <span class="fd-req__icon" aria-hidden="true"><i class="fa-solid fa-trash-can"></i></span>
-            <div>
-              <h3 class="fd-req__title">Delete requests</h3>
-              <p class="fd-req__sub" id="fd-req-sub">Staff asked to delete these fee receipts.</p>
-            </div>
-          </div>
-          <span class="fd-req__count" id="fd-req-count" hidden>0</span>
-        </div>
-        <p class="fd-req__loading" id="fd-req-loading">Loading delete requests…</p>
-        <p class="fd-req__error" id="fd-req-error" hidden></p>
-        <div class="fd-req__list" id="fd-req-list" hidden></div>
-        <p class="fd-req__empty" id="fd-req-empty" hidden>No delete requests.</p>
-      </section>
-
-      <section class="crm-hero">
+      <!-- Mockup block (matches design image) — keep first -->
+      <section class="crm-hero crm-ov-welcome" aria-label="Welcome">
         <div>
-          <h2 id="crm-hero-title">Welcome, CRM Staff</h2>
-          <p>Institute overview — students, tests, attendance, fees, installments, and course activity at a glance.</p>
+          <h2 id="crm-hero-title">Welcome back, CRM Staff</h2>
+          <p class="crm-ov-welcome__sub">Here’s what’s happening with your institute today.</p>
           <div class="crm-branch-filter" id="crm-branch-filter" hidden>
             <label for="crm-branch-filter-select">Select branch</label>
             <select id="crm-branch-filter-select" aria-label="Filter dashboard by branch">
@@ -72,8 +35,192 @@
             </select>
           </div>
         </div>
-        <div class="crm-pill"><i class="fa-regular fa-clock"></i><span id="crm-date">Today</span></div>
+        <div class="crm-pill"><i class="fa-regular fa-calendar" aria-hidden="true"></i><span id="crm-date">Today</span></div>
       </section>
+
+      <section class="crm-kpis crm-ov-kpis" id="crm-analytics-kpis" aria-label="Key metrics">
+        <a class="crm-kpi crm-ov-kpi crm-ov-kpi--blue" href="retrival.html#student" aria-label="Open student retrieval">
+          <span class="crm-ov-kpi__icon" aria-hidden="true"><i class="fa-solid fa-users"></i></span>
+          <div class="crm-ov-kpi__body">
+            <p class="lbl">Total Students</p>
+            <p class="num" id="k-students">—</p>
+            <p class="crm-ov-kpi__trend"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i> Live</p>
+          </div>
+          <div class="crm-ov-kpi__chart" aria-hidden="true">
+            <div class="crm-ov-kpi__chart-lines"><span></span><span></span><span></span><span></span></div>
+            <svg class="crm-ov-kpi__chart-svg" viewBox="0 0 320 90" preserveAspectRatio="none" fill="none">
+              <path d="M2 78 C18 70 28 48 44 52 C62 56 70 78 88 66 C104 56 118 28 138 34 C158 40 168 62 188 54 C208 46 220 22 242 30 C262 38 278 58 298 46 C308 40 314 36 318 34" stroke="url(#kpiLineBlue)" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="520"></path>
+              <defs><linearGradient id="kpiLineBlue" x1="0" y1="45" x2="320" y2="45" gradientUnits="userSpaceOnUse"><stop stop-color="#2f6bff" stop-opacity="0.15"/><stop offset="0.5" stop-color="#2f6bff"/><stop offset="1" stop-color="#2f6bff" stop-opacity="0.2"/></linearGradient></defs>
+            </svg>
+          </div>
+        </a>
+        <a class="crm-kpi crm-ov-kpi crm-ov-kpi--yellow" href="addTest.html" aria-label="Open add test">
+          <span class="crm-ov-kpi__icon" aria-hidden="true"><i class="fa-solid fa-file-lines"></i></span>
+          <div class="crm-ov-kpi__body">
+            <p class="lbl">Total Tests</p>
+            <p class="num" id="k-tests-total">—</p>
+            <p class="crm-ov-kpi__trend"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i> Live</p>
+          </div>
+          <div class="crm-ov-kpi__chart" aria-hidden="true">
+            <div class="crm-ov-kpi__chart-lines"><span></span><span></span><span></span><span></span></div>
+            <svg class="crm-ov-kpi__chart-svg" viewBox="0 0 320 90" preserveAspectRatio="none" fill="none">
+              <path d="M2 70 C20 62 30 40 48 46 C66 52 74 74 92 60 C110 46 124 24 144 32 C162 40 172 66 192 54 C212 42 226 18 246 28 C264 36 280 58 300 44 C310 38 316 34 318 32" stroke="url(#kpiLineYellow)" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="520"></path>
+              <defs><linearGradient id="kpiLineYellow" x1="0" y1="45" x2="320" y2="45" gradientUnits="userSpaceOnUse"><stop stop-color="#e6a800" stop-opacity="0.15"/><stop offset="0.5" stop-color="#e6a800"/><stop offset="1" stop-color="#e6a800" stop-opacity="0.2"/></linearGradient></defs>
+            </svg>
+          </div>
+        </a>
+        <a class="crm-kpi crm-ov-kpi crm-ov-kpi--green" href="fees.html" aria-label="Open fees">
+          <span class="crm-ov-kpi__icon" aria-hidden="true"><i class="fa-solid fa-indian-rupee-sign"></i></span>
+          <div class="crm-ov-kpi__body">
+            <p class="lbl">Overdue Fees</p>
+            <p class="num" id="k-fees-month">—</p>
+            <p class="crm-ov-kpi__trend"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i> Live</p>
+          </div>
+          <div class="crm-ov-kpi__chart" aria-hidden="true">
+            <div class="crm-ov-kpi__chart-lines"><span></span><span></span><span></span><span></span></div>
+            <svg class="crm-ov-kpi__chart-svg" viewBox="0 0 320 90" preserveAspectRatio="none" fill="none">
+              <path d="M2 74 C22 66 34 42 52 48 C70 54 78 72 96 58 C114 44 128 20 148 28 C166 36 176 64 196 52 C214 42 228 16 248 26 C266 34 282 56 300 42 C310 36 316 32 318 30" stroke="url(#kpiLineGreen)" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="520"></path>
+              <defs><linearGradient id="kpiLineGreen" x1="0" y1="45" x2="320" y2="45" gradientUnits="userSpaceOnUse"><stop stop-color="#12a05c" stop-opacity="0.15"/><stop offset="0.5" stop-color="#12a05c"/><stop offset="1" stop-color="#12a05c" stop-opacity="0.2"/></linearGradient></defs>
+            </svg>
+          </div>
+        </a>
+        <a class="crm-kpi crm-ov-kpi crm-ov-kpi--purple" href="attendance.html" aria-label="Open attendance">
+          <span class="crm-ov-kpi__icon" aria-hidden="true"><i class="fa-solid fa-clipboard-check"></i></span>
+          <div class="crm-ov-kpi__body">
+            <p class="lbl">Attendance Today</p>
+            <p class="num" id="k-attendance-pct">—</p>
+            <p class="crm-ov-kpi__trend"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i> Live</p>
+          </div>
+          <div class="crm-ov-kpi__chart" aria-hidden="true">
+            <div class="crm-ov-kpi__chart-lines"><span></span><span></span><span></span><span></span></div>
+            <svg class="crm-ov-kpi__chart-svg" viewBox="0 0 320 90" preserveAspectRatio="none" fill="none">
+              <path d="M2 76 C18 68 30 46 46 52 C64 58 74 76 92 64 C110 52 122 26 142 34 C160 42 172 68 192 56 C210 46 224 20 244 30 C262 38 278 60 298 48 C308 42 314 38 318 36" stroke="url(#kpiLinePurple)" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="520"></path>
+              <defs><linearGradient id="kpiLinePurple" x1="0" y1="45" x2="320" y2="45" gradientUnits="userSpaceOnUse"><stop stop-color="#7a45e0" stop-opacity="0.15"/><stop offset="0.5" stop-color="#7a45e0"/><stop offset="1" stop-color="#7a45e0" stop-opacity="0.2"/></linearGradient></defs>
+            </svg>
+          </div>
+        </a>
+        <article class="crm-kpi crm-ov-kpi crm-ov-kpi--hidden" hidden>
+          <div><p class="num" id="k-test-attempts">—</p><p class="lbl">Test attempts</p></div>
+        </article>
+        <article class="crm-kpi crm-ov-kpi crm-ov-kpi--hidden" hidden>
+          <div><p class="num" id="k-installments">—</p><p class="lbl">This month dues</p></div>
+        </article>
+      </section>
+
+      <div class="crm-ov-grid">
+        <div class="crm-ov-left">
+          <section class="qf-alert crm-ov-qreport" id="qf-alert" aria-label="Question report">
+            <div class="qf-alert__head">
+              <div class="qf-alert__title-wrap">
+                <span class="qf-alert__icon" aria-hidden="true"><i class="fa-solid fa-circle-question"></i></span>
+                <div>
+                  <h3 class="qf-alert__title">Question Report</h3>
+                  <p class="qf-alert__sub" id="qf-alert-sub">Student issues from online tests. Tick Solved when fixed.</p>
+                </div>
+              </div>
+              <span class="qf-alert__count" id="qf-alert-count" hidden>0 open</span>
+            </div>
+            <p class="qf-alert__loading" id="qf-alert-loading">Loading question reports…</p>
+            <p class="qf-alert__error" id="qf-alert-error" hidden></p>
+            <div class="qf-alert__list" id="qf-alert-list" hidden></div>
+            <p class="qf-alert__empty" id="qf-alert-empty" hidden>
+              <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+              No question report yet.
+            </p>
+          </section>
+
+          <section class="fd-req crm-ov-fdreq" id="fd-req" hidden aria-label="Fee delete requests">
+            <div class="fd-req__head">
+              <div class="fd-req__title-wrap">
+                <span class="fd-req__icon" aria-hidden="true"><i class="fa-solid fa-trash-can"></i></span>
+                <div>
+                  <h3 class="fd-req__title">Delete requests</h3>
+                  <p class="fd-req__sub" id="fd-req-sub">Staff asked to delete these fee receipts.</p>
+                </div>
+              </div>
+              <span class="fd-req__count" id="fd-req-count" hidden>0</span>
+            </div>
+            <p class="fd-req__loading" id="fd-req-loading">Loading delete requests…</p>
+            <p class="fd-req__error" id="fd-req-error" hidden></p>
+            <div class="fd-req__list" id="fd-req-list" hidden></div>
+            <p class="fd-req__empty" id="fd-req-empty" hidden>No delete requests.</p>
+          </section>
+        </div>
+
+        <div class="crm-ov-fees">
+          <section class="crm-overdue-fees" id="crm-overdue-fees" aria-label="Overdue unpaid installments">
+            <div class="crm-overdue-fees__glow" aria-hidden="true"></div>
+            <div class="crm-overdue-fees__head">
+              <div class="crm-overdue-fees__title-wrap">
+                <span class="crm-overdue-fees__pulse" aria-hidden="true"><i class="fa-solid fa-triangle-exclamation"></i></span>
+                <div>
+                  <h3 class="crm-overdue-fees__title">Overdue Fees – Action Needed</h3>
+                  <p class="crm-overdue-fees__sub" id="crm-overdue-fees-sub">Overdue unpaid + this month only</p>
+                </div>
+              </div>
+              <div class="crm-overdue-fees__head-actions">
+                <div class="crm-overdue-fees__stats" id="crm-overdue-fees-stats" hidden>
+                  <span class="crm-overdue-fees__stat">
+                    <span class="crm-overdue-fees__stat-num" id="crm-overdue-fees-total-amt">—</span>
+                    <span class="crm-overdue-fees__stat-lbl">due now</span>
+                  </span>
+                </div>
+                <span class="crm-overdue-fees__count" id="crm-overdue-fees-count" hidden></span>
+                <a href="fees.html" class="crm-overdue-fees__link">View details</a>
+              </div>
+            </div>
+            <p class="crm-overdue-fees__loading" id="crm-overdue-fees-loading">Checking overdue installments…</p>
+            <p class="crm-overdue-fees__error" id="crm-overdue-fees-error" hidden></p>
+            <div class="crm-overdue-fees__grid-wrap" id="crm-overdue-fees-grid-wrap" hidden>
+              <div class="crm-overdue-fees__grid" id="crm-overdue-fees-grid" aria-live="polite"></div>
+            </div>
+            <p class="crm-overdue-fees__empty" id="crm-overdue-fees-empty" hidden>
+              <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+              All clear — every student is up to date on installments.
+            </p>
+          </section>
+
+          <section class="crm-due-fees" id="crm-due-fees" aria-label="Upcoming due fees">
+            <div class="crm-due-fees__head">
+              <div>
+                <h3 class="crm-due-fees__title">Upcoming Due Fees</h3>
+                <p class="crm-due-fees__sub" id="crm-due-fees-sub">Next unpaid installment (today or later).</p>
+              </div>
+              <div class="crm-due-fees__head-actions">
+                <span class="crm-due-fees__hint">Hover to pause</span>
+                <span class="crm-due-fees__count" id="crm-due-fees-count" hidden></span>
+                <a href="fees.html" class="crm-due-fees__link">Open Fees</a>
+              </div>
+            </div>
+            <p class="crm-due-fees__loading" id="crm-due-fees-loading">Loading due fees…</p>
+            <p class="crm-due-fees__error" id="crm-due-fees-error" hidden></p>
+            <div class="crm-due-fees__marquee-wrap" id="crm-due-fees-marquee-wrap" hidden>
+              <div class="crm-due-fees__marquee" id="crm-due-fees-marquee">
+                <div class="crm-due-fees__track" id="crm-due-fees-track" aria-live="polite"></div>
+              </div>
+            </div>
+            <p class="crm-due-fees__empty" id="crm-due-fees-empty" hidden>All clear — no upcoming dues.</p>
+          </section>
+        </div>
+      </div>
+
+      <div class="crm-ov-bottom">
+        <section class="crm-marquee-section crm-ov-scores" id="crm-marquee-section" aria-label="Latest test scores">
+          <div class="crm-marquee-section__head">
+            <span class="crm-marquee-section__title">Latest Test Scores</span>
+          </div>
+          <div class="crm-marquee" id="crm-marquee">
+            <div class="crm-marquee__track" id="crm-marquee-track"></div>
+          </div>
+        </section>
+        <aside class="crm-ov-cta" aria-label="Reports">
+          <h3 class="crm-ov-cta__title">Track Performance<br />Achieve More.</h3>
+          <a class="crm-ov-cta__btn" href="testAnalysis.html">View Reports <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </aside>
+      </div>
+      <!-- End mockup block -->
+
+      <section id="crm-birthdays" class="crm-bday" hidden aria-label="Birthdays today"></section>
 
       <section class="crm-workshop-overview" id="crm-workshop-overview" aria-label="Dashboard actions">
         <div class="crm-workshop-overview__head">
@@ -107,38 +254,6 @@
         </div>
       </section>
 
-      <section class="crm-overdue-fees" id="crm-overdue-fees" hidden aria-label="Overdue unpaid installments">
-        <div class="crm-overdue-fees__glow" aria-hidden="true"></div>
-        <div class="crm-overdue-fees__head">
-          <div class="crm-overdue-fees__title-wrap">
-            <span class="crm-overdue-fees__pulse" aria-hidden="true"><i class="fa-solid fa-triangle-exclamation"></i></span>
-            <div>
-              <h3 class="crm-overdue-fees__title">Overdue fees — action needed</h3>
-              <p class="crm-overdue-fees__sub" id="crm-overdue-fees-sub">Overdue unpaid + this month only · later months hidden</p>
-            </div>
-          </div>
-          <div class="crm-overdue-fees__head-actions">
-            <div class="crm-overdue-fees__stats" id="crm-overdue-fees-stats" hidden>
-              <span class="crm-overdue-fees__stat">
-                <span class="crm-overdue-fees__stat-num" id="crm-overdue-fees-total-amt">—</span>
-                <span class="crm-overdue-fees__stat-lbl">due now</span>
-              </span>
-            </div>
-            <span class="crm-overdue-fees__count" id="crm-overdue-fees-count" hidden></span>
-            <a href="fees.html" class="crm-overdue-fees__link"><i class="fa-solid fa-receipt" aria-hidden="true"></i> Collect fees</a>
-          </div>
-        </div>
-        <p class="crm-overdue-fees__loading" id="crm-overdue-fees-loading">Checking overdue installments…</p>
-        <p class="crm-overdue-fees__error" id="crm-overdue-fees-error" hidden></p>
-        <div class="crm-overdue-fees__grid-wrap" id="crm-overdue-fees-grid-wrap" hidden>
-          <div class="crm-overdue-fees__grid" id="crm-overdue-fees-grid" aria-live="polite"></div>
-        </div>
-        <p class="crm-overdue-fees__empty" id="crm-overdue-fees-empty" hidden>
-          <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
-          All clear — every student is up to date on installments.
-        </p>
-      </section>
-
       <div
         id="crm-overdue-branch-modal"
         class="crm-overdue-branch-modal"
@@ -162,101 +277,46 @@
         </div>
       </div>
 
-      <section class="crm-due-fees" id="crm-due-fees" hidden aria-label="Upcoming due fees">
-        <div class="crm-due-fees__head">
-          <div>
-            <h3 class="crm-due-fees__title"><i class="fa-solid fa-indian-rupee-sign" aria-hidden="true"></i> Upcoming due fees</h3>
-            <p class="crm-due-fees__sub" id="crm-due-fees-sub">Next unpaid installment (today or later).</p>
-          </div>
-          <div class="crm-due-fees__head-actions">
-            <span class="crm-due-fees__hint">Hover to pause</span>
-            <span class="crm-due-fees__count" id="crm-due-fees-count" hidden></span>
-            <a href="fees.html" class="crm-due-fees__link"><i class="fa-solid fa-receipt" aria-hidden="true"></i> Open Fees</a>
-          </div>
-        </div>
-        <p class="crm-due-fees__loading" id="crm-due-fees-loading">Loading due fees…</p>
-        <p class="crm-due-fees__error" id="crm-due-fees-error" hidden></p>
-        <div class="crm-due-fees__marquee-wrap" id="crm-due-fees-marquee-wrap" hidden>
-          <div class="crm-due-fees__marquee" id="crm-due-fees-marquee">
-            <div class="crm-due-fees__track" id="crm-due-fees-track" aria-live="polite"></div>
-          </div>
-        </div>
-        <p class="crm-due-fees__empty" id="crm-due-fees-empty" hidden>All clear — no upcoming dues.</p>
-      </section>
-
-      <section class="wk-att" id="wk-att" aria-label="2-week attendance report">
-        <div class="wk-att__head">
-          <div class="wk-att__title-wrap">
-            <span class="wk-att__icon" aria-hidden="true"><i class="fa-solid fa-calendar-week"></i></span>
-            <div>
-              <h3 class="wk-att__title">2-week attendance</h3>
-              <p class="wk-att__sub" id="wk-att-sub">Last 2 weeks</p>
+      <div class="crm-ops" id="crm-ops">
+        <div class="crm-ops-grid">
+          <section class="wk-att" id="wk-att" aria-label="2-week attendance report">
+            <div class="wk-att__head">
+              <div class="wk-att__title-wrap">
+                <span class="wk-att__icon" aria-hidden="true"><i class="fa-solid fa-calendar-week"></i></span>
+                <div>
+                  <h3 class="wk-att__title">2-week attendance</h3>
+                  <p class="wk-att__sub" id="wk-att-sub">Last 2 weeks</p>
+                </div>
+              </div>
+              <div class="wk-att__stats">
+                <span class="wk-att__avg" id="wk-att-avg" hidden></span>
+                <span class="wk-att__flag" id="wk-att-flag" hidden>0 low</span>
+              </div>
             </div>
-          </div>
-          <div class="wk-att__stats">
-            <span class="wk-att__avg" id="wk-att-avg" hidden></span>
-            <span class="wk-att__flag" id="wk-att-flag" hidden>0 low</span>
-          </div>
+            <p class="wk-att__loading" id="wk-att-loading">Loading the last 2 weeks…</p>
+            <p class="wk-att__error" id="wk-att-error" hidden></p>
+            <div class="wk-att__list" id="wk-att-list" hidden></div>
+            <p class="wk-att__empty" id="wk-att-empty" hidden>No attendance has been marked in the last 2 weeks.</p>
+          </section>
+
+          <section class="crm-pending-requests" id="crm-pending-requests" hidden aria-label="Pending enquiry responses">
+            <div class="crm-pending-requests__head">
+              <div>
+                <h3 class="crm-pending-requests__title"><i class="fa-solid fa-inbox" aria-hidden="true"></i> Pending responses</h3>
+                <p class="crm-pending-requests__sub">Unresponded website requests — click to review</p>
+              </div>
+              <span class="crm-pending-requests__total" id="crm-pending-requests-total" hidden></span>
+            </div>
+            <div class="crm-pending-requests__grid" id="crm-pending-requests-grid" aria-live="polite"></div>
+          </section>
         </div>
-        <p class="wk-att__loading" id="wk-att-loading">Loading the last 2 weeks…</p>
-        <p class="wk-att__error" id="wk-att-error" hidden></p>
-        <div class="wk-att__list" id="wk-att-list" hidden></div>
-        <p class="wk-att__empty" id="wk-att-empty" hidden>No attendance has been marked in the last 2 weeks.</p>
-      </section>
 
-      <section class="crm-pending-requests" id="crm-pending-requests" hidden aria-label="Pending enquiry responses">
-        <div class="crm-pending-requests__head">
-          <div>
-            <h3 class="crm-pending-requests__title"><i class="fa-solid fa-inbox" aria-hidden="true"></i> Pending responses</h3>
-            <p class="crm-pending-requests__sub">Unresponded requests from the public website — click to review</p>
-          </div>
-          <span class="crm-pending-requests__total" id="crm-pending-requests-total" hidden></span>
-        </div>
-        <div class="crm-pending-requests__grid" id="crm-pending-requests-grid" aria-live="polite"></div>
-      </section>
+        <p class="crm-analytics-loading" id="crm-analytics-loading">Loading institute insights…</p>
+        <p class="crm-tests-loading" id="crm-tests-loading" hidden>Updating test attempts…</p>
+        <p class="crm-analytics-error" id="crm-analytics-error" hidden></p>
 
-      <section class="crm-marquee-section" id="crm-marquee-section" hidden aria-label="Latest test scores">
-        <div class="crm-marquee-section__head">
-          <span class="crm-marquee-section__title"><i class="fa-solid fa-trophy"></i> Latest test scores</span>
-          <span class="crm-marquee-section__hint">Hover to pause</span>
-        </div>
-        <div class="crm-marquee" id="crm-marquee">
-          <div class="crm-marquee__track" id="crm-marquee-track"></div>
-        </div>
-      </section>
-
-      <p class="crm-analytics-loading" id="crm-analytics-loading">Loading institute insights…</p>
-      <p class="crm-tests-loading" id="crm-tests-loading" hidden>Updating test attempts…</p>
-      <p class="crm-analytics-error" id="crm-analytics-error" hidden></p>
-
-      <section class="crm-kpis" id="crm-analytics-kpis">
-        <article class="crm-kpi">
-          <i class="fa-solid fa-graduation-cap"></i>
-          <div><p class="num" id="k-students">—</p><p class="lbl">Active students</p></div>
-        </article>
-        <article class="crm-kpi">
-          <i class="fa-solid fa-file-circle-check"></i>
-          <div><p class="num" id="k-tests-total">—</p><p class="lbl">Tests live</p></div>
-        </article>
-        <article class="crm-kpi">
-          <i class="fa-solid fa-pen-to-square"></i>
-          <div><p class="num" id="k-test-attempts">—</p><p class="lbl">Test attempts</p></div>
-        </article>
-        <article class="crm-kpi">
-          <i class="fa-solid fa-clipboard-check"></i>
-          <div><p class="num" id="k-attendance-pct">—</p><p class="lbl">Attendance (30 days)</p></div>
-        </article>
-        <article class="crm-kpi">
-          <i class="fa-solid fa-indian-rupee-sign"></i>
-          <div><p class="num" id="k-fees-month">—</p><p class="lbl">Due fees</p></div>
-        </article>
-        <article class="crm-kpi">
-          <i class="fa-solid fa-calendar-check"></i>
-          <div><p class="num" id="k-installments">—</p><p class="lbl">This month dues</p></div>
-        </article>
-      </section>
-
-      <section class="crm-insights" id="crm-insights" hidden></section>
+        <section class="crm-insights" id="crm-insights" hidden></section>
+      </div>
 
       <section class="crm-analytics-grid" id="crm-analytics-grid" hidden>
         <div class="crm-card crm-card--metrics crm-card--span-2">
@@ -851,12 +911,12 @@
   <script src="../js/student-chrome.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="../js/crm-dashboard-branch-filter.js"></script>
-  <script src="../js/crm-dashboard-question-feedback.js?v=20261009qf1"></script>
+  <script src="../js/crm-dashboard-question-feedback.js?v=20261217ov7"></script>
   <script src="../js/crm-dashboard-fee-delete-requests.js?v=20261003fd3"></script>
-  <script src="../js/crm-dashboard-weekly-attendance.js?v=20261003wk3"></script>
-  <script src="../js/crm-dashboard-metrics.js?v=20260827fees1"></script>
+  <script src="../js/crm-dashboard-weekly-attendance.js?v=20261217ov11"></script>
+  <script src="../js/crm-dashboard-metrics.js?v=20261217ov10"></script>
   <script src="../js/crm-dashboard-overdue-fees.js?v=20260829photo1"></script>
-  <script src="../js/crm-dashboard-due-fees.js?v=20260829up2"></script>
+  <script src="../js/crm-dashboard-due-fees.js?v=20261217ov3"></script>
   <script src="../js/crm-dashboard-pending-requests.js"></script>
   <script src="../js/friendly-popup.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
@@ -893,7 +953,7 @@
       var storagePrefix = window.APP_CONFIG && window.APP_CONFIG.STORAGE_PREFIX ? window.APP_CONFIG.STORAGE_PREFIX : 'edportal_';
       var profileStorageKey = storagePrefix + 'crm_profile';
       var heroTitle = document.getElementById('crm-hero-title');
-      if (heroTitle) heroTitle.textContent = 'Welcome, ' + crmName;
+      if (heroTitle) heroTitle.textContent = 'Welcome back, ' + crmName;
 
       document.getElementById('k-stage-new').textContent = '0 New leads';
       document.getElementById('k-stage-contacted').textContent = '0 Contacted';
@@ -973,7 +1033,7 @@
       var applyIdentity = function (name) {
         var displayName = name || 'CRM Staff';
         var hero = document.getElementById('crm-hero-title');
-        if (hero) hero.textContent = 'Welcome, ' + displayName;
+        if (hero) hero.textContent = 'Welcome back, ' + displayName;
         var nameEl = document.querySelector('.user-meta strong');
         if (nameEl) nameEl.textContent = displayName;
         var avatarEl = document.querySelector('.user-avatar');

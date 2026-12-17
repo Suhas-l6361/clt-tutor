@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <title>The CLATutor Blog — Experienced Faculty, Mocks &amp; Quality Learning</title>
+  <title>CLATutor Knowledge Hub — CLAT Prep, Subjects &amp; NLU Guide</title>
   <meta
     name="description"
-    content="CLATutor blog: experienced faculty including NLSIU mentors, rigorous mock tests, practice-intensive materials, plus CLAT guides and law entrance resources."
+    content="CLATutor Knowledge Hub: CLAT preparation guides, subject-wise resources, CLAT 2027 updates, mock tests and a guide to all participating NLUs."
   />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="CLATutor" />
@@ -17,13 +17,13 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="CLATutor" />
   <meta property="og:locale" content="en_IN" />
-  <meta property="og:title" content="The CLATutor Blog — Experienced Faculty, Mocks &amp; Quality Learning" />
-  <meta property="og:description" content="CLATutor blog: experienced faculty including NLSIU mentors, rigorous mock tests, practice-intensive materials, plus CLAT guides and law entrance resources." />
+  <meta property="og:title" content="CLATutor Knowledge Hub — CLAT Prep, Subjects &amp; NLU Guide" />
+  <meta property="og:description" content="CLATutor Knowledge Hub: CLAT preparation guides, subject-wise resources, CLAT 2027 updates, mock tests and a guide to all participating NLUs." />
   <meta property="og:url" content="https://clatutor.com/blog.html" />
   <meta property="og:image" content="https://clatutor.com/image/Clat%20Logo.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="The CLATutor Blog — Experienced Faculty, Mocks &amp; Quality Learning" />
-  <meta name="twitter:description" content="CLATutor blog: experienced faculty including NLSIU mentors, rigorous mock tests, practice-intensive materials, plus CLAT guides and law entrance resources." />
+  <meta name="twitter:title" content="CLATutor Knowledge Hub — CLAT Prep, Subjects &amp; NLU Guide" />
+  <meta name="twitter:description" content="CLATutor Knowledge Hub: CLAT preparation guides, subject-wise resources, CLAT 2027 updates, mock tests and a guide to all participating NLUs." />
   <meta name="twitter:image" content="https://clatutor.com/image/Clat%20Logo.png" />
   <link rel="icon" type="image/png" href="image/Clat%20Logo.png" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="css/app.css" />
   <link rel="stylesheet" href="css/header-nav.css" />
   <link rel="stylesheet" href="css/index.css" />
-  <link rel="stylesheet" href="css/blog.css?v=20261214orange9" />
+  <link rel="stylesheet" href="css/blog.css?v=20261217navy2" />
   <!-- Google tag (gtag.js) AW-762412452 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=AW-762412452"></script>
   <script>
@@ -45,20 +45,43 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Blog",
-    "name": "CLATutor Law Entrance Blog",
-    "description": "Experienced faculty, rigorous mocks and quality learning — plus CLAT guides and law entrance resources.",
-    "url": "https://clatutor.com/blog.html",
-    "publisher": {
-      "@type": "Organization",
-      "name": "CLATutor",
-      "url": "https://clatutor.com/",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://clatutor.com/image/Clat%20Logo.png"
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://clatutor.com/#organization",
+        "name": "CLATutor",
+        "url": "https://clatutor.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://clatutor.com/image/Clat%20Logo.png"
+        },
+        "description": "CLATutor is a Bangalore law-entrance institute. Its Knowledge Hub publishes CLAT preparation guides, subject resources, CLAT 2027 updates and the list of participating NLUs."
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://clatutor.com/#website",
+        "name": "CLATutor",
+        "url": "https://clatutor.com/",
+        "publisher": { "@id": "https://clatutor.com/#organization" },
+        "description": "CLATutor Knowledge Hub: CLAT prep, subjects, mock tests, CLAT 2027 updates and the NLU list.",
+        "inLanguage": "en-IN",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://clatutor.com/html_files/blog-all-articles.html?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      },
+      {
+        "@type": ["CollectionPage", "Blog"],
+        "@id": "https://clatutor.com/blog.html#hub",
+        "name": "CLATutor Knowledge Hub",
+        "description": "CLAT preparation guides, subject-wise resources, CLAT 2027 updates, mock tests and a guide to participating NLUs.",
+        "url": "https://clatutor.com/blog.html",
+        "isPartOf": { "@id": "https://clatutor.com/#website" },
+        "publisher": { "@id": "https://clatutor.com/#organization" },
+        "inLanguage": "en-IN"
       }
-    },
-    "inLanguage": "en-IN"
+    ]
   }
   </script>
 </head>
@@ -97,10 +120,11 @@
     <section class="blog-hero" aria-labelledby="blog-hero-heading">
       <div class="blog-hero__grid">
         <div class="blog-hero__copy">
-          <h1 class="blog-hero__title" id="blog-hero-heading">The CLATutor blog</h1>
+          <h1 class="blog-hero__title" id="blog-hero-heading">CLATutor Knowledge Hub</h1>
           <p class="blog-hero__deck">
-            Plain-English guides for CLAT, AILET, SLAT and other law entrances: preparation plans, section-wise practice, current affairs and NLU admission updates.
+            Your one-stop guide to CLAT preparation: class-wise plans, subject guides, mock-test help, CLAT 2027 updates and every participating NLU.
           </p>
+          <hr class="blog-hero__rule" aria-hidden="true" />
         </div>
         <div class="blog-hero__search-wrap">
           <form class="blog-search" role="search" action="html_files/blog-all-articles.html" method="get">
@@ -117,43 +141,39 @@
               <button class="blog-search__btn" type="submit">Search</button>
             </div>
           </form>
-          <div class="blog-hero__tags" aria-label="Quick topics">
-            <a class="blog-chip" href="html_files/blog-clat.html">CLAT updates</a>
-            <a class="blog-chip" href="html_files/blog-english.html">English</a>
-            <a class="blog-chip" href="html_files/blog-legal-reasoning.html">Legal reasoning</a>
-            <a class="blog-chip" href="html_files/blog-logical-reasoning.html">Logical</a>
-            <a class="blog-chip" href="html_files/blog-quantitative.html">Quant</a>
-            <a class="blog-chip" href="html_files/blog-mock-tests.html">Mock tests</a>
-            <a class="blog-chip" href="html_files/blog-nlus.html">NLUs</a>
-          </div>
         </div>
       </div>
     </section>
 
     <div class="blog-shell">
-      <a class="blog-feature" id="blog-hero-card" href="html_files/blog-preparation.html">
-        <span class="blog-feature__badge" id="blog-hero-tag">Featured · How we teach</span>
-        <h2 class="blog-feature__title" id="blog-hero-title">Experienced Faculty. Rigorous Preparation. Quality Learning.</h2>
-        <p class="blog-feature__deck" id="blog-hero-excerpt">
-          At CLATutor, experienced mentorship, quality mock tests and intensive practice come together to help students prepare with confidence.
-        </p>
-        <p class="blog-updated"><time datetime="2026-12-15">Last updated 15 Dec 2026</time></p>
-        <span class="blog-feature__go" id="blog-hero-go">Read the full approach →</span>
-        <span class="blog-sr-only" id="blog-hero-meta"></span>
-      </a>
-
-      <nav class="blog-filters" aria-label="Blog categories">
-        <a class="blog-filter is-active" href="blog.html">All</a>
-        <a class="blog-filter" href="html_files/blog-clat.html">CLAT</a>
-        <a class="blog-filter" href="html_files/blog-ailet.html">AILET</a>
-        <a class="blog-filter" href="html_files/blog-english.html">English Language</a>
-        <a class="blog-filter" href="html_files/blog-current-affairs.html">Current Affairs &amp; GK</a>
-        <a class="blog-filter" href="html_files/blog-legal-reasoning.html">Legal Reasoning</a>
-        <a class="blog-filter" href="html_files/blog-logical-reasoning.html">Logical Reasoning</a>
-        <a class="blog-filter" href="html_files/blog-quantitative.html">Quantitative Techniques</a>
-        <a class="blog-filter" href="html_files/blog-mock-tests.html">Mock Tests</a>
-        <a class="blog-filter" href="html_files/blog-nlus.html">NLUs</a>
+      <nav class="kh-nav" aria-label="Blog categories">
+        <a class="kh-nav__link is-active" href="blog.html" aria-current="page"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> All</a>
+        <a class="kh-nav__link" href="html_files/blog-clat.html"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> CLAT</a>
+        <a class="kh-nav__link" href="html_files/blog-ailet.html"><i class="fa-solid fa-building-columns" aria-hidden="true"></i> AILET</a>
+        <a class="kh-nav__link" href="html_files/blog-english.html"><i class="fa-solid fa-book-open" aria-hidden="true"></i> English Language</a>
+        <a class="kh-nav__link" href="html_files/blog-current-affairs.html"><i class="fa-solid fa-newspaper" aria-hidden="true"></i> Current Affairs &amp; GK</a>
+        <a class="kh-nav__link" href="html_files/blog-legal-reasoning.html"><i class="fa-solid fa-gavel" aria-hidden="true"></i> Legal Reasoning</a>
+        <a class="kh-nav__link" href="html_files/blog-logical-reasoning.html"><i class="fa-solid fa-brain" aria-hidden="true"></i> Logical Reasoning</a>
+        <a class="kh-nav__link" href="html_files/blog-quantitative.html"><i class="fa-solid fa-calculator" aria-hidden="true"></i> Quantitative Techniques</a>
+        <a class="kh-nav__link" href="html_files/blog-mock-tests.html"><i class="fa-solid fa-stopwatch" aria-hidden="true"></i> Mock Tests</a>
+        <a class="kh-nav__link" href="html_files/hub-participating-universities.html"><i class="fa-solid fa-university" aria-hidden="true"></i> NLUs</a>
+        <a class="kh-nav__link" href="html_files/hub-nlu-college-info.html"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> NLU &amp; College Info</a>
+        <a class="kh-nav__link" href="html_files/hub-other-law-exams.html"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i> Other Law Exams</a>
+        <a class="kh-nav__link" href="html_files/hub-clat-2027-updates.html"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i> CLAT 2027 Updates</a>
       </nav>
+
+      <section id="clat-prep" class="kh-block" aria-label="Featured guide">
+        <a class="blog-feature" id="blog-hero-card" href="html_files/blog-preparation.html">
+          <span class="blog-feature__badge" id="blog-hero-tag"><i class="fa-solid fa-star" aria-hidden="true"></i> Featured</span>
+          <h2 class="blog-feature__title" id="blog-hero-title">Experienced Faculty. Rigorous Preparation. Quality Learning.</h2>
+          <p class="blog-feature__deck" id="blog-hero-excerpt">
+            At CLATutor, experienced mentorship, quality mock tests and intensive practice come together to help students prepare with confidence.
+          </p>
+          <p class="blog-updated"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2026-12-15">Last updated 15 Dec 2026</time></p>
+          <span class="blog-feature__go" id="blog-hero-go">Read the full approach →</span>
+          <span class="blog-sr-only" id="blog-hero-meta"></span>
+        </a>
+      </section>
 
       <div id="blog-live-feature" class="blog-live-slot" hidden>
         <div id="blog-live-image-1" hidden></div>
@@ -161,121 +181,275 @@
         <div id="blog-live-table" hidden></div>
       </div>
 
-      <section class="blog-sec blog-sec--pillars" id="how-we-prepare" aria-labelledby="blog-pillars-heading">
+      <section class="blog-sec kh-browse" id="browse-class" aria-labelledby="kh-class-heading">
         <div class="blog-sec__head">
           <div>
-            <p class="blog-sec__eyebrow">CLATutor difference</p>
-            <h2 class="blog-sec__title" id="blog-pillars-heading">How we prepare students</h2>
+            <p class="blog-sec__eyebrow">Find your starting point</p>
+            <h2 class="blog-sec__title" id="kh-class-heading">Browse by Class</h2>
           </div>
-          <a class="blog-sec__link" href="html_files/blog-preparation.html">Full approach →</a>
         </div>
-        <div class="blog-pillars">
-          <a class="blog-pillar blog-pillar--faculty" href="html_files/blog-preparation.html#faculty">
-            <span class="blog-pillar__num" aria-hidden="true">01</span>
-            <div class="blog-pillar__content">
-              <span class="blog-pillar__tag">Faculty</span>
-              <h3 class="blog-pillar__title">Experienced Faculty</h3>
-              <p class="blog-pillar__body">
-                At CLATutor, students are guided by a highly experienced faculty team, including several mentors from National Law School of India University (NLSIU), Bengaluru. Their academic expertise and practical insights help students develop a strong understanding of the subjects and build confidence for competitive law entrance examinations.
-              </p>
-              <span class="blog-pillar__go">Read more →</span>
-            </div>
-          </a>
-          <a class="blog-pillar blog-pillar--mocks" href="html_files/blog-preparation.html#mocks">
-            <span class="blog-pillar__num" aria-hidden="true">02</span>
-            <div class="blog-pillar__content">
-              <span class="blog-pillar__tag">Mocks</span>
-              <h3 class="blog-pillar__title">Rigorous Preparation</h3>
-              <p class="blog-pillar__body">
-                They place great emphasis on the quality of our mock tests. CLATutor conducts carefully designed, high-quality mock examinations that help students experience the actual examination pattern, improve accuracy, manage time effectively and develop strong test-taking strategies.
-              </p>
-              <span class="blog-pillar__go">Read more →</span>
-            </div>
-          </a>
-          <a class="blog-pillar blog-pillar--materials" href="html_files/blog-preparation.html#materials">
-            <span class="blog-pillar__num" aria-hidden="true">03</span>
-            <div class="blog-pillar__content">
-              <span class="blog-pillar__tag">Materials</span>
-              <h3 class="blog-pillar__title">Quality Learning</h3>
-              <p class="blog-pillar__body">
-                Their study materials are comprehensive and practice-intensive, with extensive exercises, questions and revision resources. The focus is not merely on learning concepts but on applying them effectively through consistent practice.
-              </p>
-              <span class="blog-pillar__go">Read more →</span>
-            </div>
-          </a>
+        <div class="kh-chips" role="tablist" aria-label="Browse by class">
+          <button class="kh-chip" type="button" role="tab" id="kh-tab-class-10" data-kh-group="class" data-kh-target="kh-class-10" aria-controls="kh-class-10" aria-selected="false">Class 10</button>
+          <button class="kh-chip" type="button" role="tab" id="kh-tab-class-11" data-kh-group="class" data-kh-target="kh-class-11" aria-controls="kh-class-11" aria-selected="false">Class 11</button>
+          <button class="kh-chip" type="button" role="tab" id="kh-tab-class-12" data-kh-group="class" data-kh-target="kh-class-12" aria-controls="kh-class-12" aria-selected="false">Class 12</button>
+          <button class="kh-chip" type="button" role="tab" id="kh-tab-class-dropper" data-kh-group="class" data-kh-target="kh-class-dropper" aria-controls="kh-class-dropper" aria-selected="false">Dropper</button>
         </div>
-        <p class="blog-close">
-          At CLATutor, experienced mentorship, quality mock tests and intensive practice come together to help students prepare with confidence.
-        </p>
+
+        <div class="kh-panel" id="kh-class-10" data-kh-panel="class" role="tabpanel" aria-labelledby="kh-tab-class-10" hidden>
+          <p class="kh-panel__copy">Class 10: build the foundation now. Strong reading habits and a calm, early start make later CLAT preparation far easier.</p>
+          <ul class="kh-links">
+            <li><a href="html_files/blog-guide-english.html">English Language guide — build your early reading habit</a></li>
+            <li><a href="html_files/blog-winning-strategy.html">Winning CLAT preparation strategy — see the big picture</a></li>
+            <li><a href="html_files/blog-guide-current-affairs-gk.html">Current Affairs &amp; GK — start a simple news notebook</a></li>
+            <li><a href="html_files/law-entrance-exams-india-2027.html">Law entrance exams in India — know your options</a></li>
+          </ul>
+        </div>
+
+        <div class="kh-panel" id="kh-class-11" data-kh-panel="class" role="tabpanel" aria-labelledby="kh-tab-class-11" hidden>
+          <p class="kh-panel__copy">Class 11: this is the ideal time to follow a structured roadmap and aim for CLAT 2028 without pressure.</p>
+          <ul class="kh-links">
+            <li><a href="html_files/clat-ailet-1-year-roadmap.html">1-year CLAT &amp; AILET roadmap — month-by-month plan</a></li>
+            <li><a href="html_files/blog-clat.html">CLAT guides — CLAT 2028 preparation reads</a></li>
+            <li><a href="html_files/blog-guide-legal-reasoning.html">Legal Reasoning guide — begin section practice</a></li>
+            <li><a href="html_files/courses.html">CLATutor courses — find a batch for Class 11</a></li>
+          </ul>
+        </div>
+
+        <div class="kh-panel" id="kh-class-12" data-kh-panel="class" role="tabpanel" aria-labelledby="kh-tab-class-12" hidden>
+          <p class="kh-panel__copy">Class 12: balance boards with CLAT. Go intensive on strategy, take regular mocks and use focused crash-style revision.</p>
+          <ul class="kh-links">
+            <li><a href="html_files/blog-winning-strategy.html">Intensive preparation strategy — plan your final stretch</a></li>
+            <li><a href="html_files/blog-mock-tests.html">Mock tests — build speed and accuracy</a></li>
+            <li><a href="html_files/blog-analyse-mocks.html">Analyse mocks effectively — fix errors fast</a></li>
+            <li><a href="html_files/courses.html">Crash &amp; intensive courses — revision-focused batches</a></li>
+          </ul>
+        </div>
+
+        <div class="kh-panel" id="kh-class-dropper" data-kh-panel="class" role="tabpanel" aria-labelledby="kh-tab-class-dropper" hidden>
+          <p class="kh-panel__copy">Dropper / repeater: a second attempt works best with honest mock analysis, a tighter plan and expert counselling.</p>
+          <ul class="kh-links">
+            <li><a href="html_files/blog-analyse-mocks.html">Analyse your mocks — find what cost you marks</a></li>
+            <li><a href="html_files/blog-mock-tests.html">Mock tests — full-length practice under exam conditions</a></li>
+            <li><a href="html_files/blog-winning-strategy.html">Repeater strategy — rebuild a winning plan</a></li>
+            <li><a href="html_files/admission.html">Counselling &amp; admission — choose the right batch</a></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="blog-sec kh-browse" id="browse-subjects" aria-labelledby="kh-subject-heading">
+        <span id="legal-gk" class="kh-anchor" data-kh-open="kh-sub-legal"></span>
+        <div class="blog-sec__head">
+          <div>
+            <p class="blog-sec__eyebrow">Section-wise prep</p>
+            <h2 class="blog-sec__title" id="kh-subject-heading">Browse by Subject</h2>
+          </div>
+        </div>
+        <div class="kh-chips" role="tablist" aria-label="Browse by subject">
+          <button class="kh-chip" type="button" role="tab" id="kh-tab-sub-legal" data-kh-group="subject" data-kh-target="kh-sub-legal" aria-controls="kh-sub-legal" aria-selected="false">Legal</button>
+          <button class="kh-chip" type="button" role="tab" id="kh-tab-sub-logical" data-kh-group="subject" data-kh-target="kh-sub-logical" aria-controls="kh-sub-logical" aria-selected="false">Logical</button>
+          <button class="kh-chip" type="button" role="tab" id="kh-tab-sub-english" data-kh-group="subject" data-kh-target="kh-sub-english" aria-controls="kh-sub-english" aria-selected="false">English</button>
+          <button class="kh-chip" type="button" role="tab" id="kh-tab-sub-quant" data-kh-group="subject" data-kh-target="kh-sub-quant" aria-controls="kh-sub-quant" aria-selected="false">Quant</button>
+          <button class="kh-chip" type="button" role="tab" id="kh-tab-sub-gk" data-kh-group="subject" data-kh-target="kh-sub-gk" aria-controls="kh-sub-gk" aria-selected="false">GK</button>
+        </div>
+
+        <div class="kh-panel" id="kh-sub-legal" data-kh-panel="subject" role="tabpanel" aria-labelledby="kh-tab-sub-legal" hidden>
+          <p class="kh-panel__copy">Legal Reasoning: learn the principle → facts → answer method with passage practice.</p>
+          <ul class="kh-links">
+            <li><a href="html_files/blog-legal-reasoning.html">Legal Reasoning hub — all articles</a></li>
+            <li><a href="html_files/blog-guide-legal-reasoning.html">Legal Reasoning guide — step-by-step approach</a></li>
+          </ul>
+        </div>
+
+        <div class="kh-panel" id="kh-sub-logical" data-kh-panel="subject" role="tabpanel" aria-labelledby="kh-tab-sub-logical" hidden>
+          <p class="kh-panel__copy">Logical Reasoning: critical reasoning, arguments and inference — accuracy over speed first.</p>
+          <ul class="kh-links">
+            <li><a href="html_files/blog-logical-reasoning.html">Logical Reasoning hub — all articles</a></li>
+            <li><a href="html_files/blog-guide-logical-reasoning.html">Logical Reasoning guide — question types and tips</a></li>
+          </ul>
+        </div>
+
+        <div class="kh-panel" id="kh-sub-english" data-kh-panel="subject" role="tabpanel" aria-labelledby="kh-tab-sub-english" hidden>
+          <p class="kh-panel__copy">English Language: reading comprehension, vocabulary in context and steady daily reading.</p>
+          <ul class="kh-links">
+            <li><a href="html_files/blog-english.html">English Language hub — all articles</a></li>
+            <li><a href="html_files/blog-guide-english.html">English Language guide — how to improve</a></li>
+          </ul>
+        </div>
+
+        <div class="kh-panel" id="kh-sub-quant" data-kh-panel="subject" role="tabpanel" aria-labelledby="kh-tab-sub-quant" hidden>
+          <p class="kh-panel__copy">Quantitative Techniques: data interpretation based on Class 10 maths — easy marks with practice.</p>
+          <ul class="kh-links">
+            <li><a href="html_files/blog-quantitative.html">Quantitative Techniques hub — all articles</a></li>
+            <li><a href="html_files/blog-guide-quantitative.html">Quantitative Techniques guide — what to practise</a></li>
+          </ul>
+        </div>
+
+        <div class="kh-panel" id="kh-sub-gk" data-kh-panel="subject" role="tabpanel" aria-labelledby="kh-tab-sub-gk" hidden>
+          <p class="kh-panel__copy">Current Affairs &amp; GK: follow the right sources, keep notes and revise regularly.</p>
+          <ul class="kh-links">
+            <li><a href="html_files/blog-current-affairs.html">Current Affairs &amp; GK hub — all articles</a></li>
+            <li><a href="html_files/blog-guide-current-affairs-gk.html">Current Affairs &amp; GK guide — how to prepare</a></li>
+            <li><a href="html_files/clatgk&amp;ck.html">CLAT GK &amp; CA — notes and resources</a></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="blog-sec" aria-labelledby="kh-updates-heading">
+        <a class="kh-updates-card" href="html_files/hub-clat-2027-updates.html">
+          <span class="kh-updates-card__badge">Updates</span>
+          <h2 class="kh-updates-card__title" id="kh-updates-heading">CLAT 2027 Updates</h2>
+          <p class="kh-updates-card__copy">Exam, result and counselling timeline in one place — plus what to do next if you appeared, and how Class 11 students can start CLAT 2028.</p>
+          <span class="kh-updates-card__go">See the latest updates →</span>
+        </a>
       </section>
 
       <section class="blog-sec blog-sec--latest" aria-labelledby="blog-latest-heading">
         <div class="blog-sec__head">
           <div>
-            <p class="blog-sec__eyebrow">Fresh reads</p>
-            <h2 class="blog-sec__title" id="blog-latest-heading">Latest articles</h2>
+            <h2 class="blog-sec__title" id="blog-latest-heading">Latest Articles</h2>
           </div>
-          <a class="blog-sec__link" href="html_files/blog-all-articles.html">View all articles →</a>
+          <a class="blog-sec__link" href="html_files/blog-all-articles.html">View all →</a>
         </div>
         <div class="blog-articles">
-          <a class="blog-article" href="html_files/blog-crack-legal-reasoning.html">
-            <span class="blog-article__tag">Legal reasoning</span>
-            <h3 class="blog-article__title">Crack Legal Reasoning with Confidence</h3>
-            <p class="blog-article__excerpt">Principle, facts, answer — a clear method for passage-based legal reasoning.</p>
+          <a class="blog-article" href="html_files/blog-preparation.html">
+            <span class="blog-article__tag"><i class="fa-regular fa-calendar" aria-hidden="true"></i> Dec 12, 2026</span>
+            <h3 class="blog-article__title">CLAT 2027: Complete Preparation Strategy</h3>
+            <p class="blog-article__excerpt">A clear roadmap for Class 11, 12 and droppers — what to study, when to mock, and how to stay consistent.</p>
             <span class="blog-article__foot">
-              <span class="blog-article__meta">6 min read</span>
-              <span class="blog-article__go">Open →</span>
+              <span class="blog-article__meta">Read more →</span>
+              <span class="blog-article__go" aria-hidden="true"></span>
             </span>
           </a>
           <a class="blog-article" href="html_files/blog-analyse-mocks.html">
-            <span class="blog-article__tag">Mock tests</span>
+            <span class="blog-article__tag"><i class="fa-regular fa-calendar" aria-hidden="true"></i> Dec 10, 2026</span>
             <h3 class="blog-article__title">How to Analyse Mock Tests Effectively</h3>
-            <p class="blog-article__excerpt">Turn every mock into accuracy, speed and strategy gains — not just a score.</p>
+            <p class="blog-article__excerpt">Turn every mock into accuracy, speed and strategy gains — not just a score on a sheet.</p>
             <span class="blog-article__foot">
-              <span class="blog-article__meta">7 min read</span>
-              <span class="blog-article__go">Open →</span>
+              <span class="blog-article__meta">Read more →</span>
+              <span class="blog-article__go" aria-hidden="true"></span>
             </span>
           </a>
-          <a class="blog-article" href="html_files/blog-ca-for-clat.html">
-            <span class="blog-article__tag">Current affairs</span>
-            <h3 class="blog-article__title">Important Current Affairs for CLAT</h3>
-            <p class="blog-article__excerpt">What to follow, how to note it, and how to revise CA without drowning in news.</p>
+          <a class="blog-article" href="html_files/blog-guide-legal-reasoning.html">
+            <span class="blog-article__tag"><i class="fa-regular fa-calendar" aria-hidden="true"></i> Dec 8, 2026</span>
+            <h3 class="blog-article__title">Legal Reasoning for Beginners</h3>
+            <p class="blog-article__excerpt">Principle, facts, answer — a calm method for passage-based legal reasoning when you are starting out.</p>
             <span class="blog-article__foot">
-              <span class="blog-article__meta">5 min read</span>
-              <span class="blog-article__go">Open →</span>
+              <span class="blog-article__meta">Read more →</span>
+              <span class="blog-article__go" aria-hidden="true"></span>
             </span>
           </a>
         </div>
       </section>
 
-      <section class="blog-trend" aria-labelledby="blog-trend-heading">
-        <h2 class="blog-trend__title" id="blog-trend-heading">Trending this week</h2>
-        <ol class="blog-trend__list">
-          <li>
-            <a href="html_files/blog-preparation.html">
-              <span class="blog-trend__num">1</span>
-              <span class="blog-trend__label">Experienced Faculty. Rigorous Preparation. Quality Learning.</span>
-            </a>
+      <section class="blog-sec kh-uni-teaser" id="nlus" aria-labelledby="kh-uni-heading">
+        <div class="blog-sec__head">
+          <div>
+            <p class="blog-sec__eyebrow">CLAT 2027</p>
+            <h2 class="blog-sec__title" id="kh-uni-heading">Participating Universities</h2>
+          </div>
+        </div>
+        <p class="kh-uni-teaser__intro">27 National Law Universities offer admission through CLAT 2027. A few of them:</p>
+        <ul class="kh-uni-teaser__grid">
+          <li class="kh-uni-mini">
+            <div class="kh-uni-mini__logo"><img src="https://consortiumofnlus.ac.in/clat-2027/nlus/logo/NLSIU.png" alt="" width="72" height="72" loading="lazy" /></div>
+            <div class="kh-uni-mini__info">
+              <span class="kh-uni-mini__name">NLSIU</span>
+              <span class="kh-uni-mini__city">Bengaluru</span>
+              <div class="kh-uni-mini__actions">
+                <a href="https://www.nls.ac.in/" target="_blank" rel="noopener noreferrer"><i class="fa fa-globe" aria-hidden="true"></i> Website</a>
+                <a class="kh-uni-mini__brochure" href="https://consortiumofnlus.ac.in/clat-2027/nlus/brochure/NLSIU.pdf" target="_blank" rel="noopener noreferrer"><i class="fa fa-file-pdf" aria-hidden="true"></i> Brochure</a>
+              </div>
+            </div>
           </li>
-          <li>
-            <a href="html_files/blog-winning-strategy.html">
-              <span class="blog-trend__num">2</span>
-              <span class="blog-trend__label">How to Build a Winning CLAT Preparation Strategy</span>
-            </a>
+          <li class="kh-uni-mini">
+            <div class="kh-uni-mini__logo"><img src="https://consortiumofnlus.ac.in/clat-2027/nlus/logo/NALSAR.png" alt="" width="72" height="72" loading="lazy" /></div>
+            <div class="kh-uni-mini__info">
+              <span class="kh-uni-mini__name">NALSAR</span>
+              <span class="kh-uni-mini__city">Hyderabad</span>
+              <div class="kh-uni-mini__actions">
+                <a href="https://www.nalsar.ac.in/" target="_blank" rel="noopener noreferrer"><i class="fa fa-globe" aria-hidden="true"></i> Website</a>
+                <a class="kh-uni-mini__brochure" href="https://consortiumofnlus.ac.in/clat-2027/nlus/brochure/NALSAR.pdf" target="_blank" rel="noopener noreferrer"><i class="fa fa-file-pdf" aria-hidden="true"></i> Brochure</a>
+              </div>
+            </div>
           </li>
-          <li>
-            <a href="html_files/blog-analyse-mocks.html">
-              <span class="blog-trend__num">3</span>
-              <span class="blog-trend__label">How to Analyse Mock Tests Effectively</span>
-            </a>
+          <li class="kh-uni-mini">
+            <div class="kh-uni-mini__logo"><img src="https://consortiumofnlus.ac.in/clat-2027/nlus/logo/NLIU.png" alt="" width="72" height="72" loading="lazy" /></div>
+            <div class="kh-uni-mini__info">
+              <span class="kh-uni-mini__name">NLIU</span>
+              <span class="kh-uni-mini__city">Bhopal</span>
+              <div class="kh-uni-mini__actions">
+                <a href="https://www.nliu.ac.in/" target="_blank" rel="noopener noreferrer"><i class="fa fa-globe" aria-hidden="true"></i> Website</a>
+                <a class="kh-uni-mini__brochure" href="https://consortiumofnlus.ac.in/clat-2027/nlus/brochure/NLIU.pdf" target="_blank" rel="noopener noreferrer"><i class="fa fa-file-pdf" aria-hidden="true"></i> Brochure</a>
+              </div>
+            </div>
           </li>
-          <li>
-            <a href="html_files/blog-crack-legal-reasoning.html">
-              <span class="blog-trend__num">4</span>
-              <span class="blog-trend__label">Crack Legal Reasoning with Confidence</span>
-            </a>
+          <li class="kh-uni-mini">
+            <div class="kh-uni-mini__logo"><img src="https://consortiumofnlus.ac.in/clat-2027/nlus/logo/WBNUJS.png" alt="" width="72" height="72" loading="lazy" /></div>
+            <div class="kh-uni-mini__info">
+              <span class="kh-uni-mini__name">WBNUJS</span>
+              <span class="kh-uni-mini__city">Kolkata</span>
+              <div class="kh-uni-mini__actions">
+                <a href="http://www.nujs.edu/" target="_blank" rel="noopener noreferrer"><i class="fa fa-globe" aria-hidden="true"></i> Website</a>
+                <a class="kh-uni-mini__brochure" href="https://consortiumofnlus.ac.in/clat-2027/nlus/brochure/WBNUJS.pdf" target="_blank" rel="noopener noreferrer"><i class="fa fa-file-pdf" aria-hidden="true"></i> Brochure</a>
+              </div>
+            </div>
           </li>
-        </ol>
+          <li class="kh-uni-mini">
+            <div class="kh-uni-mini__logo"><img src="https://consortiumofnlus.ac.in/clat-2027/nlus/logo/NLU.png" alt="" width="72" height="72" loading="lazy" /></div>
+            <div class="kh-uni-mini__info">
+              <span class="kh-uni-mini__name">NLU</span>
+              <span class="kh-uni-mini__city">Jodhpur</span>
+              <div class="kh-uni-mini__actions">
+                <a href="http://www.nlujodhpur.ac.in/" target="_blank" rel="noopener noreferrer"><i class="fa fa-globe" aria-hidden="true"></i> Website</a>
+                <a class="kh-uni-mini__brochure" href="https://consortiumofnlus.ac.in/clat-2027/nlus/brochure/NLU.pdf" target="_blank" rel="noopener noreferrer"><i class="fa fa-file-pdf" aria-hidden="true"></i> Brochure</a>
+              </div>
+            </div>
+          </li>
+          <li class="kh-uni-mini">
+            <div class="kh-uni-mini__logo"><img src="https://consortiumofnlus.ac.in/clat-2027/nlus/logo/HNLU.png" alt="" width="72" height="72" loading="lazy" /></div>
+            <div class="kh-uni-mini__info">
+              <span class="kh-uni-mini__name">HNLU</span>
+              <span class="kh-uni-mini__city">Raipur</span>
+              <div class="kh-uni-mini__actions">
+                <a href="https://www.hnlu.ac.in/" target="_blank" rel="noopener noreferrer"><i class="fa fa-globe" aria-hidden="true"></i> Website</a>
+                <a class="kh-uni-mini__brochure" href="https://consortiumofnlus.ac.in/clat-2027/nlus/brochure/HNLU.pdf" target="_blank" rel="noopener noreferrer"><i class="fa fa-file-pdf" aria-hidden="true"></i> Brochure</a>
+              </div>
+            </div>
+          </li>
+        </ul>
+        <p class="kh-uni-teaser__foot">
+          <a class="kh-uni-teaser__link" href="html_files/hub-participating-universities.html">View all 27 universities →</a>
+          <span class="kh-uni-teaser__note">Source: Consortium of NLUs, CLAT 2027.</span>
+        </p>
+      </section>
+
+      <section class="blog-sec" aria-labelledby="kh-more-hubs-heading">
+        <div class="blog-sec__head">
+          <div>
+            <p class="blog-sec__eyebrow">More in the hub</p>
+            <h2 class="blog-sec__title" id="kh-more-hubs-heading">Colleges and other exams</h2>
+          </div>
+        </div>
+        <div class="blog-articles kh-pair">
+          <a class="blog-article" href="html_files/hub-nlu-college-info.html">
+            <span class="blog-article__tag"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> NLUs</span>
+            <h3 class="blog-article__title">NLU &amp; College Info</h3>
+            <p class="blog-article__excerpt">What an NLU is, how CLAT counselling works, and how to shortlist colleges without chasing unofficial rankings.</p>
+            <span class="blog-article__foot">
+              <span class="blog-article__meta">Read more →</span>
+              <span class="blog-article__go" aria-hidden="true"></span>
+            </span>
+          </a>
+          <a class="blog-article" href="html_files/hub-other-law-exams.html">
+            <span class="blog-article__tag"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i> Exams</span>
+            <h3 class="blog-article__title">Other Law Exams</h3>
+            <p class="blog-article__excerpt">AILET, SLAT, Jindal, NMIMS LAT, MH CET Law, CUET and other university tests — one panel at a time.</p>
+            <span class="blog-article__foot">
+              <span class="blog-article__meta">Read more →</span>
+              <span class="blog-article__go" aria-hidden="true"></span>
+            </span>
+          </a>
+        </div>
       </section>
 
       <section class="blog-resources" aria-labelledby="blog-resources-heading">
@@ -302,6 +476,12 @@
             <span class="blog-resource__copy">Core principles and practice sets for passage-based legal reasoning.</span>
           </a>
         </div>
+      </section>
+
+      <section class="kh-cta" aria-labelledby="kh-cta-heading">
+        <h2 class="kh-cta__title" id="kh-cta-heading">Need help planning your CLAT preparation?</h2>
+        <p class="kh-cta__copy">Talk to a CLATutor counsellor about the right batch, study plan and timeline for your class.</p>
+        <a class="kh-cta__btn" href="html_files/admission.html">Book counselling</a>
       </section>
     </div>
   </main>
@@ -424,5 +604,6 @@
   <script src="js/blog-content.js?v=20261210seo2"></script>
   <script src="js/blog-hub-latest.js?v=20261214excel1"></script>
   <script src="js/main-dropdown.js"></script>
+  <script src="js/knowledge-hub.js?v=20260417kh1"></script>
 </body>
 </html>

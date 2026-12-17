@@ -3216,7 +3216,52 @@
         window.requestAnimationFrame(updateRetrivalTableHScroll);
       });
 
-      setRoleMode('');
+      function roleFromUrl() {
+        var hash = String(location.hash || '').replace(/^#/, '').toLowerCase();
+        var q = '';
+        try {
+          q = String(new URLSearchParams(location.search).get('role') || '').toLowerCase();
+        } catch (_) {}
+        var role = hash || q;
+        var allowed = {
+          student: 1,
+          faculty: 1,
+          achievers: 1,
+          ca: 1,
+          classroom: 1,
+          notes: 1,
+          coursevideo: 1,
+          onlinetest: 1
+        };
+        return allowed[role] ? role : '';
+      }
+
+      function branchFromUrl() {
+        try {
+          return String(new URLSearchParams(location.search).get('branch') || '').trim();
+        } catch (_) {
+          return '';
+        }
+      }
+
+      function applyBranchFromUrl() {
+        var branch = branchFromUrl();
+        if (!branch || !branchFilterSelect) return false;
+        var matched = '';
+        Array.prototype.forEach.call(branchFilterSelect.options || [], function (opt) {
+          if (String(opt.value || '').toLowerCase() === branch.toLowerCase()) matched = opt.value;
+        });
+        if (!matched) return false;
+        branchFilterSelect.value = matched;
+        return true;
+      }
+
+      applyBranchFromUrl();
+      setRoleMode(roleFromUrl());
+      window.addEventListener('hashchange', function () {
+        applyBranchFromUrl();
+        setRoleMode(roleFromUrl());
+      });
     });
   </script>
 </body>

@@ -31,7 +31,7 @@
   --em-blue: #3b82f6;
   --em-blue-soft: #e8f1ff;
   --em-gold: #ffcc00;
-  --em-orange: #f47b20;
+  --em-orange: #ffcc00;
   --em-muted: #64748b;
   --em-line: #e8edf5;
   position: relative !important;
@@ -261,14 +261,14 @@
   padding: 0.75rem 1.2rem !important;
   border-radius: 999px !important;
   border: none !important;
-  background: linear-gradient(90deg, #f47b20 0%, #ff9f4d 100%) !important;
-  color: #111 !important;
+  background: linear-gradient(90deg, #e6b800 0%, #ffcc00 50%, #ffd84a 100%) !important;
+  color: #0a0a0a !important;
   font-size: 0.9rem !important;
   font-weight: 800 !important;
   letter-spacing: 0.04em !important;
   text-transform: uppercase !important;
   text-decoration: none !important;
-  box-shadow: 0 10px 22px rgba(244, 123, 32, 0.28) !important;
+  box-shadow: 0 10px 22px rgba(230, 184, 0, 0.28) !important;
   transition: filter 0.15s ease, transform 0.15s ease !important;
 }
 
