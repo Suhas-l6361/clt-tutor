@@ -1,0 +1,350 @@
+/* CLATutor — homepage faculty counselling banner */
+
+.fac-cta {
+  --fac-ink: #141414;
+  --fac-red: #e11d2e;
+  --fac-red-deep: #c41222;
+  --fac-yellow: #ffcc00;
+  --fac-yellow-hot: #ffe566;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: #fff;
+}
+
+.fac-cta__board {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.78fr);
+  min-height: clamp(280px, 32vw, 380px);
+}
+
+.fac-cta__visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: clamp(1.35rem, 3.2vw, 2.35rem) clamp(1.2rem, 4.5vw, 3.6rem);
+  background:
+    radial-gradient(520px 280px at 10% 18%, rgba(255, 204, 0, 0.42), transparent 60%),
+    radial-gradient(460px 260px at 92% 80%, rgba(225, 29, 46, 0.16), transparent 58%),
+    linear-gradient(125deg, #fff8e6 0%, #f7efe4 46%, #f3e4e0 100%);
+  color: var(--fac-ink);
+}
+
+.fac-cta__content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  width: min(760px, 100%);
+}
+
+.fac-cta__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.95rem;
+}
+
+.fac-cta__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.42rem 0.95rem;
+  border-radius: 999px;
+  background: linear-gradient(145deg, var(--fac-yellow-hot), var(--fac-yellow));
+  color: var(--fac-ink);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 0 8px 18px rgba(255, 204, 0, 0.3);
+}
+
+.fac-cta__kicker {
+  margin: 0;
+  font-size: clamp(0.78rem, 1.3vw, 0.9rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(20, 20, 20, 0.55);
+}
+
+.fac-cta__title {
+  margin: 0;
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.62rem 1.15rem 0.7rem;
+  border-radius: 1rem;
+  background: linear-gradient(155deg, #ff3142 0%, var(--fac-red) 48%, var(--fac-red-deep) 100%);
+  color: #fff;
+  font-size: clamp(1.45rem, 3.3vw, 2.45rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  box-shadow:
+    0 14px 28px rgba(185, 16, 31, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.fac-cta__card {
+  width: min(620px, 100%);
+  padding: 1.05rem 1.15rem 1.1rem;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 14px 32px rgba(20, 20, 20, 0.08);
+}
+
+.fac-cta__card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.7rem;
+  margin-bottom: 0.75rem;
+}
+
+.fac-cta__card-title {
+  margin: 0;
+  font-size: clamp(1.05rem, 2vw, 1.28rem);
+  font-weight: 800;
+  color: var(--fac-ink);
+}
+
+.fac-cta__card-title em {
+  font-style: normal;
+  color: var(--fac-red);
+}
+
+.fac-cta__pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  background: var(--fac-yellow);
+  color: var(--fac-ink);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.fac-cta__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.42rem 1.15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fac-cta__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  min-width: 0;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: #3f3f46;
+}
+
+.fac-cta__list i {
+  flex: 0 0 auto;
+  margin-top: 0.18rem;
+  color: var(--fac-red);
+  font-size: 0.72rem;
+}
+
+.fac-cta__pane {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  padding: clamp(1.35rem, 3vw, 2.1rem) clamp(1.1rem, 3vw, 2.2rem);
+  background:
+    radial-gradient(280px 180px at 72% 22%, rgba(255, 204, 0, 0.18), transparent 64%),
+    linear-gradient(165deg, #1a1a1a 0%, #0a0a0a 100%);
+  color: #fff;
+  text-align: center;
+}
+
+.fac-cta__pane::before {
+  content: '';
+  position: absolute;
+  inset: 12% auto 12% 0;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(255, 204, 0, 0.5), transparent);
+}
+
+.fac-cta__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.fac-cta__brand img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+}
+
+.fac-cta__brand span {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.fac-cta__anytime {
+  margin: 0;
+  font-size: clamp(0.88rem, 1.6vw, 1.05rem);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.fac-cta__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: min(100%, 320px);
+  padding: 0.85rem 1.15rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--fac-yellow-hot), var(--fac-yellow));
+  color: var(--fac-ink) !important;
+  font-size: clamp(0.72rem, 1.15vw, 0.86rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+  text-align: center;
+  text-transform: uppercase;
+  text-decoration: none !important;
+  box-shadow: 0 12px 24px rgba(255, 204, 0, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fac-cta__btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 16px 30px rgba(255, 204, 0, 0.38);
+}
+
+.fac-cta__btn:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.fac-cta__book {
+  margin: 0.15rem 0 0;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fac-yellow);
+}
+
+.fac-cta__phone {
+  margin: 0;
+  color: #fff !important;
+  font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-decoration: none !important;
+}
+
+.fac-cta__phone:hover {
+  color: var(--fac-yellow) !important;
+}
+
+.fac-cta__centres {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem 1.35rem;
+  padding: 0.95rem 1.15rem 1.05rem;
+  background: #fff;
+  border-top: 1px solid #f0e7d4;
+}
+
+.fac-cta__centres-label {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.38rem 0.9rem;
+  border-radius: 999px;
+  background: var(--fac-red);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.fac-cta__centre {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--fac-red) !important;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none !important;
+}
+
+.fac-cta__centre i {
+  font-size: 0.78rem;
+}
+
+.fac-cta__centre:hover {
+  color: var(--fac-red-deep) !important;
+}
+
+@media (max-width: 900px) {
+  .fac-cta__board {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .fac-cta__visual {
+    padding: 1.25rem 1.15rem 1.2rem;
+  }
+
+  .fac-cta__content {
+    width: 100%;
+  }
+
+  .fac-cta__list {
+    grid-template-columns: 1fr;
+  }
+
+  .fac-cta__pane {
+    padding: 1.4rem 1.15rem 1.55rem;
+  }
+
+  .fac-cta__pane::before {
+    inset: 0 8% auto;
+    width: auto;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 204, 0, 0.5), transparent);
+  }
+
+  .fac-cta__btn {
+    max-width: min(100%, 360px);
+  }
+}
+
+@media (max-width: 520px) {
+  .fac-cta__meta {
+    justify-content: flex-start;
+  }
+
+  .fac-cta__centres {
+    justify-content: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fac-cta__btn {
+    transition: none;
+  }
+}

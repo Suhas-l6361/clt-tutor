@@ -1326,6 +1326,25 @@ body.crm-overdue-branch-modal-open {
   filter: brightness(0.95);
   transform: translateY(-1px);
 }
+.crm-counselling-table a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.crm-counselling-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #3f3a32;
+  white-space: nowrap;
+}
+.crm-counselling-check input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: #166534;
+}
 .crm-mock-reg-table a {
   color: #1d4ed8;
   font-weight: 600;

@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Shrikhand&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/app.css" />
-  <link rel="stylesheet" href="../css/crm-shell.css?v=20261202imgmulti2" />
+  <link rel="stylesheet" href="../css/crm-shell.css?v=20261219cs1" />
   <link rel="stylesheet" href="../css/crm-overview.css?v=20261217ov16" />
   <link rel="stylesheet" href="../css/enrollment.css?v=20261003pd1" />
   <link rel="stylesheet" href="../css/friendly-popup.css" />
@@ -227,13 +227,13 @@
           <button
             type="button"
             class="enrollment-btn enrollment-btn--accent"
-            id="crm-scholorship-btn"
+            id="crm-counselling-btn"
             aria-haspopup="dialog"
-            aria-controls="crm-scholorship-modal"
+            aria-controls="crm-counselling-modal"
             aria-expanded="false"
           >
-            <i class="fa-solid fa-award" aria-hidden="true"></i>
-            <span>Scholarship request data</span>
+            <i class="fa-solid fa-comments" aria-hidden="true"></i>
+            <span>Counselling session data</span>
           </button>
           <button type="button" class="enrollment-btn" id="crm-batch-btn-create" aria-haspopup="dialog" aria-controls="crm-batch-modal" aria-expanded="false">
             <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
@@ -584,32 +584,32 @@
   </div>
 
   <div
-    id="crm-scholorship-modal"
-    class="crm-workshop-modal crm-scholorship-modal"
+    id="crm-counselling-modal"
+    class="crm-workshop-modal crm-counselling-modal"
     hidden
     role="dialog"
     aria-modal="true"
-    aria-labelledby="crm-scholorship-modal-title"
+    aria-labelledby="crm-counselling-modal-title"
   >
-    <div class="crm-workshop-modal__backdrop" data-crm-scholorship-close tabindex="-1"></div>
+    <div class="crm-workshop-modal__backdrop" data-crm-counselling-close tabindex="-1"></div>
     <div class="crm-workshop-modal__dialog">
       <div class="crm-workshop-modal__head">
         <div class="crm-workshop-modal__head-text">
           <p class="crm-workshop-modal__eyebrow">
-            <i class="fa-solid fa-award" aria-hidden="true"></i>
-            Scholarship test
+            <i class="fa-solid fa-comments" aria-hidden="true"></i>
+            Counselling session
           </p>
-          <h3 class="crm-workshop-modal__title" id="crm-scholorship-modal-title">Scholarship request data</h3>
-          <p class="crm-workshop-modal__lead">All registrations from the All India Scholarship Test form. Enter a respond message and click Save after you follow up.</p>
+          <h3 class="crm-workshop-modal__title" id="crm-counselling-modal-title">Counselling session data</h3>
+          <p class="crm-workshop-modal__lead">Requests from the senior faculty counselling form. Tick Responded and click Save after you follow up.</p>
         </div>
-        <button type="button" class="crm-workshop-modal__close" data-crm-scholorship-close aria-label="Close">
+        <button type="button" class="crm-workshop-modal__close" data-crm-counselling-close aria-label="Close">
           <i class="fa-solid fa-xmark" aria-hidden="true"></i>
         </button>
       </div>
       <div class="crm-workshop-modal__body">
-        <p id="crm-scholorship-loading" class="enrollment-loading" hidden>Loading scholarship requests…</p>
-        <p id="crm-scholorship-error" class="enrollment-error" hidden></p>
-        <div id="crm-scholorship-list" class="crm-workshop-modal__list"></div>
+        <p id="crm-counselling-loading" class="enrollment-loading" hidden>Loading counselling session requests…</p>
+        <p id="crm-counselling-error" class="enrollment-error" hidden></p>
+        <div id="crm-counselling-list" class="crm-workshop-modal__list"></div>
       </div>
     </div>
   </div>
@@ -871,7 +871,7 @@
     </div>
   </div>
 
-  <script src="../js/config.js?v=20261202blogimg1"></script>
+  <script src="../js/config.js?v=20261219cs1"></script>
   <script src="../js/data-store.js"></script>
   <script src="../js/auth.js?v=20261129mail1"></script>
   <script src="../js/crm-branch-scope.js?v=20260726yel1"></script>
@@ -924,7 +924,7 @@
   <script src="../js/crm-dashboard-attendance-reminder.js?v=20261203att1"></script>
   <script src="../js/crm-dashboard-batches.js?v=20260730batchbig1"></script>
   <script src="../js/crm-dashboard-workshop.js?v=20260921sepws"></script>
-  <script src="../js/crm-dashboard-scholorship.js?v=20261118wa2"></script>
+  <script src="../js/crm-dashboard-counselling.js?v=20261219cs1"></script>
   <script src="../js/crm-dashboard-mock-registrations.js?v=20260917mock1"></script>
   <script src="../js/crm-dashboard-course-fee.js?v=20261012fee1"></script>
   <script src="../js/crm-dashboard-blog.js?v=20261208final1"></script>

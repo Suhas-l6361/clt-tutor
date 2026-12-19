@@ -95,8 +95,8 @@
   <link rel="stylesheet" href="css/app.css?v=20261217yellow1" />
   <link rel="stylesheet" href="css/header-nav.css" />
   <link rel="stylesheet" href="css/index.css?v=20261217yellow1" />
-  <link rel="stylesheet" href="css/scholarship.css?v=20261217yellow1" />
-  <link rel="stylesheet" href="css/modal.css?v=20261217yellow1" />
+  <link rel="stylesheet" href="css/faculty-cta.css?v=20261219fac1" />
+  <link rel="stylesheet" href="css/modal.css?v=20261219btn1" />
   <link rel="stylesheet" href="css/pyq-modal.css?v=20261217yellow2" />
   <link rel="stylesheet" href="css/pyq-book-loader.css" />
   <link rel="stylesheet" href="css/friendly-popup.css" />
@@ -255,7 +255,6 @@
               <option value="2028">2028</option>
             </select>
           </div>
-
           <button type="submit" class="pyq-modal__button-submit">
             <img src="image/submit.png" alt="" class="pyq-modal__button-submit-icon" width="20" height="20" loading="lazy" />
             <span class="pyq-modal__button-submit-text">Submit</span>
@@ -358,26 +357,50 @@
     <div class="site-nav-backdrop" id="site-nav-backdrop" hidden aria-hidden="true"></div>
   </header>
 
-  <section class="schol-ad" aria-label="All India Scholarship Test">
-    <a class="schol-ad__link" href="scholarship_test.html">
-      <div class="schol-ad__visual">
-        <div class="schol-ad__content">
-          <div class="schol-ad__top">
-            <span class="schol-ad__badge">Upto <strong>100%</strong> Discount</span>
-            <p class="schol-ad__kicker">For students in Class X &amp; XI</p>
+  <section class="fac-cta" aria-label="Meet our expert faculty">
+    <div class="fac-cta__board">
+      <div class="fac-cta__visual">
+        <div class="fac-cta__content">
+          <div class="fac-cta__meta">
+            <span class="fac-cta__badge">20+ years of teaching</span>
+            <p class="fac-cta__kicker">CLAT · AILET · Law entrances</p>
           </div>
-          <div class="schol-ad__title-block">
-            <h2 class="schol-ad__title">CLAT 2028 &amp; 29</h2>
-            <p class="schol-ad__sub">All India Scholarship Test</p>
+          <h2 class="fac-cta__title">Meet Our Expert Faculty</h2>
+          <div class="fac-cta__card">
+            <div class="fac-cta__card-head">
+              <h3 class="fac-cta__card-title">Get <em>Free</em> Career Counselling</h3>
+              <span class="fac-cta__pill">Prior appointment only</span>
+            </div>
+            <ul class="fac-cta__list">
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i> Which course and subjects should I choose?</li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i> When is the right time to start CLAT preparation?</li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i> CLAT, AILET and other law entrance guidance</li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i> A personalised preparation strategy</li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i> Guidance from 20+ years experienced faculty</li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i> All your queries answered</li>
+            </ul>
           </div>
         </div>
       </div>
-      <div class="schol-ad__cta-pane">
-        <p class="schol-ad__anytime">Any time. Any day.</p>
-        <span class="schol-ad__btn">Take the test <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-        <p class="schol-ad__hint">Free to register · Under a minute</p>
+      <div class="fac-cta__pane">
+        <div class="fac-cta__brand">
+          <img src="image/Clat%20Logo.png" alt="" width="42" height="42" />
+          <span>CLATutor</span>
+        </div>
+        <p class="fac-cta__anytime">Any time. Any day.</p>
+        <a class="fac-cta__btn" href="counciling-session.html">CLICK FOR COUNSELLING SESSION WITH OUR SENIOR FACULTY</a>
+        <p class="fac-cta__book">Book · Call / WhatsApp</p>
+        <a class="fac-cta__phone" href="tel:+918150884422">81508 84422</a>
       </div>
-    </a>
+    </div>
+    <div class="fac-cta__centres">
+      <span class="fac-cta__centres-label">Our centres</span>
+      <a class="fac-cta__centre" href="clat-jayanagar.html"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Jayanagar</a>
+      <a class="fac-cta__centre" href="clat-malleshwaram.html"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Malleswaram</a>
+      <a class="fac-cta__centre" href="clat-yelahanka.html"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Yelahanka</a>
+      <a class="fac-cta__centre" href="clat-indiranagar.html"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Indiranagar</a>
+      <a class="fac-cta__centre" href="clat-whitefield.html"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Whitefield</a>
+    </div>
   </section>
 
   <section class="ws-home-offer" aria-label="CLAT 2028 batch — exam December 2027">
@@ -1712,7 +1735,7 @@
           '    </aside>' +
           '    <div class="enroll-modal__panel">' +
           '      <span class="enroll-modal__pill"><i class="fa-regular fa-calendar" aria-hidden="true"></i> New Batch Opens</span>' +
-          '      <p class="enroll-modal__when"><strong>1st January 2027</strong> <span>· CLAT Dec 2027</span></p>' +
+          '      <p class="enroll-modal__when"><strong>1st January 2027</strong><span>CLAT Dec 2027</span></p>' +
           '      <ul class="enroll-modal__list">' +
           '        <li><span class="enroll-modal__ico" aria-hidden="true"><i class="fa-solid fa-play"></i></span><span>Turn intention into action — this is your moment.</span></li>' +
           '        <li><span class="enroll-modal__ico" aria-hidden="true"><i class="fa-solid fa-users"></i></span><span>Seats are filling fast. Take the first step today.</span></li>' +

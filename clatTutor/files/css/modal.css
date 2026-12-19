@@ -36,8 +36,10 @@
   --em-line: #e8edf5;
   position: relative !important;
   z-index: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
   width: min(760px, 100%) !important;
-  max-height: min(92vh, 100%) !important;
+  max-height: calc(100dvh - 1.5rem) !important;
   overflow: hidden !important;
   border-radius: 18px !important;
   background: #fff !important;
@@ -86,8 +88,11 @@
 .enroll-modal__split {
   display: grid !important;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr) !important;
+  grid-template-rows: minmax(0, 1fr) !important;
+  flex: 1 1 auto !important;
   min-height: 0 !important;
-  max-height: inherit !important;
+  max-height: 100% !important;
+  overflow: hidden !important;
 }
 
 .enroll-modal__brand {
@@ -96,6 +101,7 @@
   flex-direction: column !important;
   justify-content: center !important;
   gap: 0.85rem !important;
+  min-height: 0 !important;
   padding: 2rem 1.75rem 2.1rem !important;
   color: #fff !important;
   background:
@@ -175,11 +181,11 @@
 .enroll-modal__panel {
   display: flex !important;
   flex-direction: column !important;
-  gap: 0.95rem !important;
-  padding: 1.85rem 1.75rem 1.6rem !important;
-  background: #fff !important;
-  overflow-y: auto !important;
+  gap: 0.85rem !important;
   min-height: 0 !important;
+  padding: 1.55rem 1.6rem 1.25rem !important;
+  background: #fff !important;
+  overflow: hidden !important;
 }
 
 .enroll-modal__pill {
@@ -201,26 +207,41 @@
 }
 
 .enroll-modal__when {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: baseline !important;
+  column-gap: 0.4rem !important;
+  row-gap: 0.05rem !important;
   margin: 0 !important;
-  font-size: clamp(1.2rem, 2.4vw, 1.45rem) !important;
+  font-size: clamp(1.15rem, 2.2vw, 1.4rem) !important;
   font-weight: 800 !important;
   letter-spacing: -0.02em !important;
   line-height: 1.25 !important;
   color: var(--em-ink) !important;
 }
 
-.enroll-modal__when span {
+.enroll-modal__when strong::after {
+  content: " ·" !important;
   font-weight: 650 !important;
   color: #7c8aa5 !important;
 }
 
+.enroll-modal__when span {
+  font-weight: 650 !important;
+  color: #7c8aa5 !important;
+  white-space: nowrap !important;
+}
+
 .enroll-modal__list {
   list-style: none !important;
-  margin: 0.15rem 0 0.25rem !important;
-  padding: 0 !important;
+  margin: 0.1rem 0 0 !important;
+  padding: 0 0.15rem 0.15rem 0 !important;
   display: flex !important;
   flex-direction: column !important;
-  gap: 0.85rem !important;
+  gap: 0.7rem !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
 }
 
 .enroll-modal__list li {
@@ -256,9 +277,10 @@
   align-items: center !important;
   justify-content: center !important;
   gap: 0.55rem !important;
+  flex-shrink: 0 !important;
   min-height: 3rem !important;
-  margin-top: 0.25rem !important;
-  padding: 0.75rem 1.2rem !important;
+  margin-top: 0.15rem !important;
+  padding: 0.8rem 1.2rem !important;
   border-radius: 999px !important;
   border: none !important;
   background: linear-gradient(90deg, #e6b800 0%, #ffcc00 50%, #ffd84a 100%) !important;
@@ -294,7 +316,9 @@
 }
 
 .enroll-modal__hint {
+  flex-shrink: 0 !important;
   margin: 0 !important;
+  padding-bottom: 0.1rem !important;
   text-align: center !important;
   font-size: 0.76rem !important;
   font-weight: 500 !important;
@@ -332,13 +356,14 @@
 
   .enroll-modal__dialog {
     width: min(440px, 100%) !important;
-    max-height: min(94vh, 100%) !important;
+    max-height: calc(100dvh - 1rem) !important;
     border-radius: 16px !important;
   }
 
   .enroll-modal__split {
     grid-template-columns: 1fr !important;
-    overflow-y: auto !important;
+    grid-template-rows: auto minmax(0, 1fr) !important;
+    overflow: hidden !important;
   }
 
   .enroll-modal__brand {
@@ -366,8 +391,9 @@
   }
 
   .enroll-modal__panel {
-    padding: 1.25rem 1.2rem 1.3rem !important;
-    gap: 0.8rem !important;
+    padding: 1.05rem 1.15rem 1.1rem !important;
+    gap: 0.7rem !important;
+    overflow: hidden !important;
   }
 
   .enroll-modal__close {
@@ -385,7 +411,7 @@
 
 @media (max-width: 380px) {
   .enroll-modal__panel {
-    padding: 1.1rem 1rem 1.15rem !important;
+    padding: 1rem 1rem 1.05rem !important;
   }
 
   .enroll-modal__list li {
@@ -395,5 +421,35 @@
   .enroll-modal__cta-btn {
     min-height: 2.85rem !important;
     font-size: 0.84rem !important;
+  }
+}
+
+@media (max-height: 560px) {
+  .enroll-modal__brand {
+    padding: 1.15rem 1.25rem 1.2rem !important;
+    gap: 0.5rem !important;
+  }
+
+  .enroll-modal__title {
+    font-size: 1.45rem !important;
+  }
+
+  .enroll-modal__panel {
+    padding: 1rem 1.25rem 0.95rem !important;
+    gap: 0.55rem !important;
+  }
+
+  .enroll-modal__list {
+    gap: 0.45rem !important;
+  }
+
+  .enroll-modal__ico {
+    width: 1.85rem !important;
+    height: 1.85rem !important;
+  }
+
+  .enroll-modal__cta-btn {
+    min-height: 2.7rem !important;
+    padding: 0.62rem 1rem !important;
   }
 }

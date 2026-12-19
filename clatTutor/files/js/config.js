@@ -96,6 +96,9 @@ const APP_CONFIG = {
   DAM_API: 'https://9d0v8dli3c.execute-api.ap-south-1.amazonaws.com/dev/dam',
   /** Public / CRM — enrollment leads. Deploy: Backend/extra_quries enroll */
   ENROLL_API: 'https://9d0v8dli3c.execute-api.ap-south-1.amazonaws.com/dev/enroll',
+  /** Public / CRM — counselling session requests. Deploy: Backend/extra_quries councilingsession */
+  COUNSELLING_SESSION_API:
+    'https://9d0v8dli3c.execute-api.ap-south-1.amazonaws.com/dev/councilingsession',
   /** Public / CRM — scholarship test registrations. Deploy: Backend/extra_quries scholorship */
   SCHOLORSHIP_API: 'https://9d0v8dli3c.execute-api.ap-south-1.amazonaws.com/dev/scholorship',
   SCHOLORSHIP_TEST_PAPER_API:

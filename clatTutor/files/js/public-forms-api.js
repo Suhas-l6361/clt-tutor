@@ -384,6 +384,46 @@
         other_class: String(studentClass).toLowerCase() === 'other' ? otherClass : null,
       });
     },
+    postCounsellingSession: function (payload) {
+      var u = C.COUNSELLING_SESSION_API;
+      if (!u) {
+        return Promise.resolve({
+          ok: false,
+          status: 0,
+          data: { message: 'COUNSELLING_SESSION_API not configured' },
+        });
+      }
+      var body = payload && typeof payload === 'object' ? Object.assign({}, payload) : {};
+      var name = sanitizePlainText(body.name, 100);
+      var email = sanitizePlainText(body.email, 100).toLowerCase();
+      if (!name || name.length < 2) {
+        return Promise.resolve({
+          ok: false,
+          status: 400,
+          data: { message: 'Enter your full name (2–100 characters).' },
+        });
+      }
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        return Promise.resolve({
+          ok: false,
+          status: 400,
+          data: { message: 'Enter a valid email address.' },
+        });
+      }
+      var mobileDigits = normalizeIndianMobile10(body.number != null ? body.number : body.phone);
+      if (!INDIAN_MOBILE_10_RE.test(mobileDigits)) {
+        return Promise.resolve({
+          ok: false,
+          status: 400,
+          data: { message: 'Enter a valid 10-digit mobile starting with 6, 7, 8, or 9.' },
+        });
+      }
+      return postJson(u, {
+        name: name,
+        email: email,
+        number: Number(mobileDigits),
+      });
+    },
   };
 })();
 
