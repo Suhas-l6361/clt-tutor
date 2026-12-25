@@ -241,6 +241,7 @@ const pages = [
       <p class="ba-lead">Every CLATutor guide in one place — strategy, mocks, current affairs, exam hubs and how we coach students for NLU admissions.</p>
       <p class="ba-meta"><time datetime="2026-12-15">Updated 15 Dec 2026</time></p>
       <div class="ba-grid">
+          ${card('blog-clat-2027-controversy.html', 'CLAT 2027', 'The controversy, the result, and your next move', 'Counselling is on hold until at least 7 January 2027. What happened, what the rank means, and the steps to take this week.')}
           ${card('blog-winning-strategy.html', 'CLAT', 'Winning CLAT preparation strategy', 'Build a year-long plan that protects reading, CA and timed practice — without burning out before the real paper.')}
           ${card('blog-crack-legal-reasoning.html', 'Legal Reasoning', 'Crack Legal Reasoning with confidence', 'A repeatable principle → facts → answer habit so you stop guessing and start applying the passage rule.')}
           ${card('blog-analyse-mocks.html', 'Mock Tests', 'Analyse mock tests effectively', 'Turn every score into an error log, a timing fix and a concrete drill for the next 48 hours.')}
@@ -264,6 +265,7 @@ const pages = [
       <p class="ba-lead">Strategy, pattern, roadmap and the preparation notes that matter for the Common Law Admission Test — written for students who want clarity, not noise.</p>
       <p class="ba-meta"><time datetime="2026-12-15">Updated 15 Dec 2026</time></p>
       <div class="ba-grid">
+          ${card('blog-clat-2027-controversy.html', 'CLAT 2027', 'The controversy, the result, and your next move', 'Counselling is on hold until at least 7 January 2027. What happened, what the rank means, and the steps to take this week.')}
           ${card('blog-winning-strategy.html', 'Strategy', 'Winning CLAT preparation strategy', 'A full-year shape: skills CLAT actually tests, time blocks that stick, and metrics worth tracking.')}
           ${card('blog-latest.html', 'Latest', 'Latest CLAT article', 'Fresh notes from the newest published CLAT post on the blog.')}
           ${card('clat-overview.html', 'Overview', 'CLAT overview', 'Exam basics, NLU pathway and what the paper is really selecting for.')}

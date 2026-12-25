@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Enquiry Form Scan — Test | CLATutor</title>
+  <link rel="icon" type="image/png" href="image/Clat%20Logo.png" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/enquiry-form-scan.css" />
+</head>
+<body>
+  <header class="scan-header">
+    <a class="scan-brand" href="index.html">
+      <img src="image/Clat%20Logo.png" alt="" width="36" height="36" />
+      <span>CLAT<span>utor</span></span>
+    </a>
+    <p class="scan-header__tag">Website test · Page 1 of 2</p>
+  </header>
+
+  <main class="scan-main">
+    <section class="scan-card">
+      <p class="scan-kicker">Check only</p>
+      <h1>Upload filled enquiry form</h1>
+      <p class="scan-lead">
+        Upload a photo of the paper enquiry form. The page will read the filled details
+        and open a popup so you can edit anything that was missed.
+        For this check, start <code>start-enquiry-form-scan.bat</code> first, then open
+        <code>http://127.0.0.1:8787/enquiry-form-scan.html</code>.
+      </p>
+
+      <label class="scan-drop" id="scan-drop" for="scan-file">
+        <input id="scan-file" type="file" accept="image/*" hidden />
+        <i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i>
+        <strong>Drop the form photo here, or click to upload</strong>
+        <span>JPG, PNG, or phone photo of the filled sheet</span>
+      </label>
+
+      <div class="scan-preview" id="scan-preview" hidden>
+        <img id="scan-preview-img" alt="Uploaded enquiry form" />
+        <div class="scan-preview__meta">
+          <p id="scan-file-name"></p>
+          <button type="button" class="scan-btn scan-btn--ghost" id="scan-clear">Remove photo</button>
+        </div>
+      </div>
+
+      <div class="scan-actions">
+        <button type="button" class="scan-btn scan-btn--primary" id="scan-read" disabled>
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          Read form and open popup
+        </button>
+      </div>
+      <p class="scan-status" id="scan-status" role="status"></p>
+    </section>
+  </main>
+
+  <div class="scan-modal" id="scan-modal" hidden>
+    <div class="scan-modal__backdrop" data-close-modal></div>
+    <div class="scan-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="scan-modal-title">
+      <div class="scan-sheet">
+        <div class="scan-sheet__top">
+          <div class="scan-sheet__brand">
+            <img src="image/Clat%20Logo.png" alt="" width="42" height="42" />
+            <strong>CLATutor</strong>
+          </div>
+          <div class="scan-sheet__title">
+            <h2 id="scan-modal-title">Enquiry Form</h2>
+            <p>PAGE 1 OF 2 · edit any missed field, then save</p>
+          </div>
+          <button type="button" class="scan-modal__close" data-close-modal aria-label="Close popup">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="scan-banner">BEST RESULTS | STRONGEST FACULTY TEAM | LARGEST NETWORK OF CENTRES</div>
+
+        <form id="scan-form" class="scan-form">
+          <div class="scan-form__row">
+            <section class="scan-block">
+              <h3><span>1</span> Student details</h3>
+              <label>Student name <input name="studentName" type="text" /></label>
+              <label>School <input name="school" type="text" /></label>
+              <div class="scan-split">
+                <label>Class <input name="className" type="text" /></label>
+                <label>Area coming from <input name="areaComingFrom" type="text" /></label>
+              </div>
+              <div class="scan-split">
+                <label>Student mobile <input name="studentMobile" type="text" inputmode="tel" /></label>
+                <label>Parent mobile <input name="parentMobile" type="text" inputmode="tel" /></label>
+              </div>
+              <fieldset>
+                <legend>Board</legend>
+                <label class="scan-check"><input type="checkbox" name="board" value="ICSE" /> ICSE</label>
+                <label class="scan-check"><input type="checkbox" name="board" value="CBSE" /> CBSE</label>
+                <label class="scan-check"><input type="checkbox" name="board" value="State" /> State</label>
+                <label class="scan-check"><input type="checkbox" name="board" value="IB" /> IB</label>
+                <label class="scan-check"><input type="checkbox" name="board" value="Other" /> Other</label>
+              </fieldset>
+            </section>
+
+            <div class="scan-form__side">
+              <section class="scan-block">
+                <h3><span>2</span> Academics</h3>
+                <fieldset>
+                  <legend>Stream</legend>
+                  <label class="scan-check"><input type="checkbox" name="stream" value="Science" /> Science</label>
+                  <label class="scan-check"><input type="checkbox" name="stream" value="Commerce" /> Commerce</label>
+                  <label class="scan-check"><input type="checkbox" name="stream" value="Arts" /> Arts</label>
+                </fieldset>
+                <fieldset>
+                  <legend>Mathematics</legend>
+                  <label class="scan-check"><input type="checkbox" name="mathematics" value="Y" /> Y</label>
+                  <label class="scan-check"><input type="checkbox" name="mathematics" value="N" /> N</label>
+                </fieldset>
+              </section>
+
+              <section class="scan-block">
+                <h3><span>3</span> Parents' profession</h3>
+                <label>Father's profession <input name="fatherProfession" type="text" /></label>
+                <label>Mother's profession <input name="motherProfession" type="text" /></label>
+                <fieldset>
+                  <legend>Lawyer in family?</legend>
+                  <label class="scan-check"><input type="checkbox" name="lawyerInFamily" value="Y" /> Y</label>
+                  <label class="scan-check"><input type="checkbox" name="lawyerInFamily" value="N" /> N</label>
+                </fieldset>
+              </section>
+            </div>
+          </div>
+
+          <section class="scan-block">
+            <h3><span>4</span> How did you hear about CLATutor?</h3>
+            <div class="scan-checks">
+              <label class="scan-check"><input type="checkbox" name="heardAbout" value="Friend" /> Friend</label>
+              <label class="scan-check"><input type="checkbox" name="heardAbout" value="Google" /> Google</label>
+              <label class="scan-check"><input type="checkbox" name="heardAbout" value="ChatGPT" /> ChatGPT</label>
+              <label class="scan-check"><input type="checkbox" name="heardAbout" value="Front Board" /> Front Board</label>
+              <label class="scan-check"><input type="checkbox" name="heardAbout" value="Instagram" /> Instagram</label>
+              <label class="scan-check"><input type="checkbox" name="heardAbout" value="YouTube" /> YouTube</label>
+              <label class="scan-check"><input type="checkbox" name="heardAbout" value="Seminar" /> Seminar</label>
+              <label class="scan-check"><input type="checkbox" name="heardAbout" value="WhatsApp" /> WhatsApp</label>
+              <label class="scan-check"><input type="checkbox" name="heardAbout" value="Flyer" /> Flyer</label>
+              <label class="scan-check"><input type="checkbox" name="heardAbout" value="Others" /> Others</label>
+            </div>
+          </section>
+
+          <section class="scan-block">
+            <h3><span>5</span> CLAT research done so far</h3>
+            <div class="scan-checks">
+              <label class="scan-check"><input type="checkbox" name="researchDone" value="Paper Pattern" /> Paper Pattern</label>
+              <label class="scan-check"><input type="checkbox" name="researchDone" value="NLUs" /> NLUs</label>
+              <label class="scan-check"><input type="checkbox" name="researchDone" value="Exam Dates" /> Exam Dates</label>
+              <label class="scan-check"><input type="checkbox" name="researchDone" value="Syllabus" /> Syllabus</label>
+              <label class="scan-check"><input type="checkbox" name="researchDone" value="Previous Papers" /> Previous Papers</label>
+              <label class="scan-check"><input type="checkbox" name="researchDone" value="Cut-offs & Ranks" /> Cut-offs &amp; Ranks</label>
+              <label class="scan-check"><input type="checkbox" name="researchDone" value="AILET / SLAT etc." /> AILET / SLAT etc.</label>
+              <label class="scan-check"><input type="checkbox" name="researchDone" value="Career Scope" /> Career Scope</label>
+            </div>
+          </section>
+
+          <section class="scan-block">
+            <h3><span>6</span> Centre &amp; batch preference</h3>
+            <div class="scan-centres">
+              <label class="scan-centre"><b>1</b> Malleswaram <input type="checkbox" name="centres" value="Malleswaram" /></label>
+              <label class="scan-centre"><b>2</b> Jayanagar <input type="checkbox" name="centres" value="Jayanagar" /></label>
+              <label class="scan-centre"><b>3</b> Yelahanka <input type="checkbox" name="centres" value="Yelahanka" /></label>
+              <label class="scan-centre"><b>4</b> Whitefield <input type="checkbox" name="centres" value="Whitefield" /></label>
+              <label class="scan-centre"><b>5</b> Indiranagar <input type="checkbox" name="centres" value="Indiranagar" /></label>
+              <label class="scan-centre"><b>6</b> Vijayanagar <input type="checkbox" name="centres" value="Vijayanagar" /></label>
+            </div>
+            <fieldset>
+              <legend>Preferred batch</legend>
+              <label class="scan-check"><input type="checkbox" name="preferredBatch" value="Weekdays Batch" /> Weekdays Batch</label>
+              <label class="scan-check"><input type="checkbox" name="preferredBatch" value="Weekend Batch" /> Weekend Batch</label>
+            </fieldset>
+          </section>
+
+          <section class="scan-block">
+            <h3><span>7</span> Contact preference</h3>
+            <fieldset>
+              <legend>Convenient time to call</legend>
+              <label class="scan-check"><input type="checkbox" name="callTime" value="Morning" /> Morning</label>
+              <label class="scan-check"><input type="checkbox" name="callTime" value="Afternoon" /> Afternoon</label>
+              <label class="scan-check"><input type="checkbox" name="callTime" value="Evening" /> Evening</label>
+              <label class="scan-check"><input type="checkbox" name="callTime" value="Weekend" /> Weekend</label>
+            </fieldset>
+            <fieldset>
+              <legend>Preferred mode of contact</legend>
+              <label class="scan-check"><input type="checkbox" name="contactMode" value="Phone Call" /> Phone Call</label>
+              <label class="scan-check"><input type="checkbox" name="contactMode" value="WhatsApp" /> WhatsApp</label>
+              <label class="scan-check"><input type="checkbox" name="contactMode" value="SMS" /> SMS</label>
+            </fieldset>
+          </section>
+        </form>
+
+        <div class="scan-sheet__footer">
+          <p id="scan-save-status"></p>
+          <pre id="scan-saved-json" class="scan-saved-json" hidden></pre>
+          <div class="scan-sheet__buttons">
+            <button type="button" class="scan-btn scan-btn--ghost" data-close-modal>Close</button>
+            <button type="submit" form="scan-form" class="scan-btn scan-btn--primary">Save edits</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/enquiry-form-scan.js"></script>
+</body>
+</html>

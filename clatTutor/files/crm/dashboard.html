@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Shrikhand&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/app.css" />
   <link rel="stylesheet" href="../css/crm-shell.css?v=20261219cs1" />
-  <link rel="stylesheet" href="../css/crm-overview.css?v=20261217ov16" />
+  <link rel="stylesheet" href="../css/crm-overview.css?v=20261224scan8" />
   <link rel="stylesheet" href="../css/enrollment.css?v=20261003pd1" />
   <link rel="stylesheet" href="../css/friendly-popup.css" />
   <script src="../js/site-protection.js" data-protection-mode="app"></script>
@@ -36,6 +36,35 @@
           </div>
         </div>
         <div class="crm-pill"><i class="fa-regular fa-calendar" aria-hidden="true"></i><span id="crm-date">Today</span></div>
+      </section>
+
+      <section class="crm-enquiry-scan" aria-label="Upload enquiry form">
+        <div class="crm-enquiry-scan__copy">
+          <span class="crm-enquiry-scan__icon" aria-hidden="true"><i class="fa-solid fa-file-arrow-up"></i></span>
+          <div>
+            <h3>Upload enquiry form</h3>
+            <p>Upload the front page, then upload the back page. Both open in the same popup.</p>
+          </div>
+        </div>
+        <div class="crm-enquiry-scan__actions">
+          <input id="crm-enquiry-scan-front" type="file" accept="image/*" hidden />
+          <input id="crm-enquiry-scan-back" type="file" accept="image/*" hidden />
+          <input id="crm-enquiry-camera-front" type="file" accept="image/*" capture="environment" hidden />
+          <input id="crm-enquiry-camera-back" type="file" accept="image/*" capture="environment" hidden />
+          <button type="button" class="crm-enquiry-scan__btn" id="crm-enquiry-scan-front-btn">
+            <i class="fa-solid fa-camera" aria-hidden="true"></i> Upload front page
+          </button>
+          <button type="button" class="crm-enquiry-scan__btn crm-enquiry-scan__btn--back" id="crm-enquiry-scan-back-btn">
+            <i class="fa-solid fa-clone" aria-hidden="true"></i> Upload back page
+          </button>
+          <button type="button" class="crm-enquiry-scan__btn crm-enquiry-scan__btn--scan" id="crm-enquiry-scan-front-camera-btn">
+            <i class="fa-solid fa-camera" aria-hidden="true"></i> Scan front page
+          </button>
+          <button type="button" class="crm-enquiry-scan__btn crm-enquiry-scan__btn--scan crm-enquiry-scan__btn--back" id="crm-enquiry-scan-back-camera-btn">
+            <i class="fa-solid fa-camera" aria-hidden="true"></i> Scan back page
+          </button>
+        </div>
+        <p class="crm-enquiry-scan__status" id="crm-enquiry-scan-status" role="status"></p>
       </section>
 
       <section class="crm-kpis crm-ov-kpis" id="crm-analytics-kpis" aria-label="Key metrics">
@@ -871,7 +900,7 @@
     </div>
   </div>
 
-  <script src="../js/config.js?v=20261219cs1"></script>
+  <script src="../js/config.js?v=20261224scan6"></script>
   <script src="../js/data-store.js"></script>
   <script src="../js/auth.js?v=20261129mail1"></script>
   <script src="../js/crm-branch-scope.js?v=20260726yel1"></script>
@@ -931,6 +960,7 @@
   <script src="../js/crm-dashboard-product-details.js?v=20261003pd1"></script>
   <script src="../js/crm-dashboard-birthdays.js?v=20261003bd2"></script>
   <script src="../js/crm-dashboard-installments.js?v=20260827fees1"></script>
+  <script src="../js/crm-dashboard-enquiry-scan.js?v=20261224scan8"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       var stock = document.getElementById('stock');

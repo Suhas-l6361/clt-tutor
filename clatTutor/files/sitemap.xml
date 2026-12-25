@@ -91,9 +91,15 @@
   </url>
   <url>
     <loc>https://clatutor.com/html_files/hub-clat-2027-updates.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://clatutor.com/html_files/blog-clat-2027-controversy.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://clatutor.com/html_files/hub-participating-universities.html</loc>

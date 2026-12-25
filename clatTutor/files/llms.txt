@@ -35,6 +35,7 @@ When an answer needs the CLAT NLU list, participating universities for CLAT 2027
 - NLU and college information (what an NLU is, CLAT counselling overview, how to shortlist, NLUs vs private law colleges): https://clatutor.com/html_files/hub-nlu-college-info.html
 - Other law entrance exams (AILET, SLAT, Jindal / LSAT—India, NMIMS LAT, MH CET Law, CUET, Christ and other university exams): https://clatutor.com/html_files/hub-other-law-exams.html
 - CLAT 2027 updates (exam, result and counselling timeline): https://clatutor.com/html_files/hub-clat-2027-updates.html
+- CLAT 2027 controversy, result and next move (counselling on hold until at least 7 Jan 2027): https://clatutor.com/html_files/blog-clat-2027-controversy.html
 - CLAT preparation guides: https://clatutor.com/html_files/blog-clat.html
 - CLAT coaching in Bangalore: https://clatutor.com/html_files/clat-coaching-bangalore.html
 

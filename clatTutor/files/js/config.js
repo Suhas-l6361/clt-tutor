@@ -90,6 +90,12 @@ const APP_CONFIG = {
   BIRTHDAY_API: 'https://9d0v8dli3c.execute-api.ap-south-1.amazonaws.com/dev/birthdayWish',
   /** CRM — Test GPT chat (POST JSON { message, history? }). Deploy: Backend/extra_quries testGpt */
   TEST_GPT_API: 'https://9d0v8dli3c.execute-api.ap-south-1.amazonaws.com/dev/testGpt',
+  /** CRM — scan paper enquiry form photo (POST JSON { imageDataUrl }). Deploy: enquiryFormScan */
+  ENQUIRY_FORM_SCAN_API:
+    'https://9d0v8dli3c.execute-api.ap-south-1.amazonaws.com/dev/enquiryFormScan',
+  /** CRM — save enquiry form front/back into enquire_form. Deploy: enquiryForm */
+  ENQUIRY_FORM_API:
+    'https://9d0v8dli3c.execute-api.ap-south-1.amazonaws.com/dev/enquiryForm',
   /** Student — All-India CLAT analysis after exam submit (POST). Deployed: extra_quries examAnalysis */
   EXAM_ANALYSIS_API: 'https://9d0v8dli3c.execute-api.ap-south-1.amazonaws.com/dev/examAnalysis',
   /** CRM — DAM documents (S3 dam-clatutor). Deploy: Backend/extra_quries dam */
